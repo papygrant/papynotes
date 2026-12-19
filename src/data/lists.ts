@@ -4,7 +4,7 @@
 // élément existant sans prévoir la migration des seeds déjà enregistrées.
 
 // Zones du jeu (colonne Path, Barren, lieux)
-export const REGIONS = [
+export const REGIONS: string[] = [
   "Kokiri Forest",
   "Lost Woods",
   "Sacred Forest Meadow",
@@ -42,7 +42,7 @@ export const REGIONS = [
 ];
 
 // Checks connus (Always, Sometimes, lieux)
-export const CHECKS = [
+export const CHECKS: string[] = [
   "Horseback Archery 1000 Points",
   "Horseback Archery 1500 Points",
   "House of Skulltula 10",
@@ -123,7 +123,7 @@ export const CHECKS = [
   "Gold Skulltula behind the Water Temple Gate",
 ];
 
-export const DUALS = [
+export const DUALS: string[] = [
   "Bombchu Bowling Rewards",
   "Zora's Domain Child Checks",
   "Lake Hylia Adult Bean Checks",
@@ -146,7 +146,7 @@ export const DUALS = [
   "Dampé Race Rewards",
 ];
 
-export const ITEMS = [
+export const ITEMS: string[] = [
   "Nothing (junk)",
   "Kokiri Sword",
   "Biggoron's Sword",
@@ -209,7 +209,7 @@ export const ITEMS = [
   "Prelude of Light",
 ];
 
-export const SONGS = [
+export const SONGS: string[] = [
   "Zelda's Lullaby",
   "Saria's Song",
   "Epona's Song",
@@ -225,7 +225,7 @@ export const SONGS = [
 ];
 
 // Donjons qui ont des petites clés
-export const KEYDUNG = [
+export const KEYDUNG: string[] = [
   "Forest Temple",
   "Fire Temple",
   "Water Temple",
@@ -236,7 +236,7 @@ export const KEYDUNG = [
   "Ganon's Castle",
 ];
 
-export const SOULS_BOSS = [
+export const SOULS_BOSS: string[] = [
   "Gohma",
   "King Dodongo",
   "Barinade",
@@ -247,7 +247,7 @@ export const SOULS_BOSS = [
   "Twinrova",
 ];
 
-export const SOULS_AREA = [
+export const SOULS_AREA: string[] = [
   "Deku Tree",
   "Dodongo's Cavern",
   "Jabu Jabu's Belly",
@@ -269,7 +269,7 @@ export const SOULS_AREA = [
   "Zora Area",
 ];
 
-export const SOULS_ENEMY = [
+export const SOULS_ENEMY: string[] = [
   "Anubis",
   "Armos",
   "Baby Dodongo",
@@ -311,7 +311,7 @@ export const SOULS_ENEMY = [
   "Wolfos",
 ];
 
-export const OCA = [
+export const OCA: string[] = [
   "A Button",
   "C Up",
   "C Down",
@@ -319,7 +319,7 @@ export const OCA = [
   "C Right",
 ];
 
-export const SILVER = [
+export const SILVER: string[] = [
   "Shadow Temple Shortcut",
   "Shadow Temple Huge Pit",
   "Shadow Temple Invisible Spikes",
@@ -338,7 +338,7 @@ export const SILVER = [
   "Ganon's Castle Light Trial",
 ];
 
-export const BROOMS = [
+export const BROOMS: string[] = [
   "Deku Tree Boss Room",
   "Dodongo's Cavern Boss Room",
   "Jabu Jabu's Belly Boss Room",
@@ -350,7 +350,7 @@ export const BROOMS = [
 ];
 
 // Intérieurs et grottes (« Zone: lieu »)
-export const INTERIORS = [
+export const INTERIORS: string[] = [
   "Kokiri Forest: Link's House",
   "Kokiri Forest: Mido's House",
   "Kokiri Forest: Saria's House",
@@ -444,7 +444,7 @@ export const INTERIORS = [
 ];
 
 // Passages entre zones
-export const ENT_FROM = [
+export const ENT_FROM: string[] = [
   "Kokiri Forest to Lost Woods",
   "Kokiri Forest to Lost Woods Bridge",
   "Lost Woods Bridge to Kokiri Forest",
@@ -500,7 +500,7 @@ export const ENT_FROM = [
 ];
 
 // Buts des Paths (noms des boss seulement)
-export const GOALS = [
+export const GOALS: string[] = [
   "Way of the Hero",
   "Gohma",
   "King Dodongo",
@@ -514,7 +514,7 @@ export const GOALS = [
   "Rainbow Bridge",
 ];
 
-export const DUNG = [
+export const DUNG: string[] = [
   "Deku Tree",
   "Dodongo's Cavern",
   "Jabu Jabu's Belly",
@@ -529,7 +529,7 @@ export const DUNG = [
   "Ganon's Castle",
 ];
 
-export const BOSS = [
+export const BOSS: string[] = [
   "Gohma",
   "King Dodongo",
   "Barinade",
@@ -540,7 +540,7 @@ export const BOSS = [
   "Twinrova",
 ];
 
-export const REWARDS = [
+export const REWARDS: string[] = [
   "Kokiri Emerald",
   "Goron Ruby",
   "Zora Sapphire",
@@ -552,7 +552,7 @@ export const REWARDS = [
   "Spirit Medallion",
 ];
 
-export const SHOPS = [
+export const SHOPS: string[] = [
   "Kokiri Shop",
   "Market Bazaar (child)",
   "Kakariko Bazaar (adult)",

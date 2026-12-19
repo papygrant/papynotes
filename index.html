@@ -7,46 +7,9 @@
 <meta name="claude:search" content="Carnet de notes compact pour Ocarina of Time Randomizer, sur un fond sombre, qui tient sur un seul écran. On choisit une fiche (Standard, Tournoi, League, RSL, Mix Pool, Coop, Allsanity, fiche vierge ou fiche enregistrée), on ajoute ou retire des blocs et des lignes, puis on enregistre la fiche sous un nom. Chaque bloc se remplit avec des menus déroulants de lieux, d'objets et de boss, comme une feuille de notes de tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
- <h1>Notes de seed</h1>
- <select id="preset" aria-label="Fiche" title="Fiche"></select>
- <button id="new" class="gold" title="Vide les notes et repart de la fiche choisie (Annuler pour revenir)">Nouvelle seed</button>
- <button id="saveTpl" title="Enregistrer les blocs et les lignes comme fiche">Enregistrer la fiche</button>
- <button id="openCfg">Settings</button>
- <button id="undo" title="Annuler (Ctrl+Z)">Annuler</button>
- <span id="status" title="Les fiches et les ajouts aux listes sont gardés dans ce navigateur. La seed en cours n'est pas enregistrée : elle disparaît quand tu fermes l'onglet.">Seed non enregistrée</span>
- <div id="findBox"><input id="find" type="search" placeholder="Où est… (objet, lieu, boss)" aria-label="Rechercher"><div id="found" aria-live="polite"></div></div>
-</header>
-<main>
- <div class="blocks" id="blocks"></div>
-</main>
-
-<dialog id="cfgDlg">
- <h2>Settings de la seed</h2>
- <p class="hint">Coche les settings de ta seed : les blocs correspondants apparaissent. Pour garder ce choix la prochaine fois, utilise « Enregistrer la fiche ».</p>
- <h3>Indices</h3><div class="toggles" id="tgHints"></div>
- <h3>Randomisation</h3><div class="toggles" id="tgRando"></div>
- <h3>Partie</h3><div class="toggles" id="tgGame"></div>
- <div class="two" id="playersBox" style="margin-top:8px"><div><label class="hint" for="p1">Nom de J1</label><input id="p1"></div><div><label class="hint" for="p2">Nom de J2</label><input id="p2"></div></div>
- <div style="margin-top:8px"><label class="hint" for="stext">Résumé des settings</label><textarea id="stext" rows="2" placeholder="Ex. 6 Med Bridge / Blue Fire Arrows / 3 Cuccos / CAMC / 4 Foolish à ToT"></textarea></div>
- <div class="act2"><button class="gold" data-close>OK</button></div>
-</dialog>
-
-<dialog id="tplDlg" style="width:min(440px,calc(100% - 24px))">
- <h2>Enregistrer la fiche</h2>
- <p class="hint">La fiche garde les blocs affichés et les lignes de chaque bloc (checks Always, objets, entrées…), sans les réponses de cette seed.</p>
- <div style="margin-top:10px"><label class="hint" for="tplName">Nom de la fiche</label><input id="tplName" list="dl-tpl" style="margin-top:4px"></div>
- <p class="hint" id="tplWarn" hidden>Une fiche porte déjà ce nom : elle sera remplacée.</p>
- <div class="act2"><button id="tplDel" hidden></button><button id="tplRestore" hidden title="Remet Standard, RSL… que tu as supprimées">Rétablir les fiches d'origine</button><button data-close>Annuler</button><button id="tplOk" class="gold">Enregistrer</button></div>
- <p class="hint" id="tplConfirm" hidden>Touche encore pour confirmer.</p>
-</dialog>
-
-<datalist id="dl-tpl"></datalist>
-<div id="picker" role="dialog" aria-label="Choisir un objet" hidden></div>
-
-<script type="module" src="js/main.js"></script>
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+{
+  "name": "papynotes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Carnet de notes pour les seeds d'Ocarina of Time Randomizer",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.3"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

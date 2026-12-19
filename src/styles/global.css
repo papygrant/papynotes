@@ -1,3 +1,4 @@
+#app{display:contents}
 :root{color-scheme:dark;--bg:#14151a;--panel:#1d1f26;--ink:#ece9e0;--mute:#9a9ca8;--line:#2e313b;--band:#0d0e12;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--field:#111217;--h:30px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
