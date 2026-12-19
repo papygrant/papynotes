@@ -3,7 +3,8 @@
 import { computed, ref } from "vue";
 import type { BlockDefinition, Seed } from "../domain/types";
 import { addRow, moveBlock, notebook, showBlock, typeSeedText } from "../stores/notebook";
-import { longestOptionLength, optionsFor } from "../domain/options";
+import { isGrouped, optionsFor } from "../domain/options";
+import { textWidth } from "../ui/textWidth";
 import { draggedBlockId } from "../stores/ui";
 import { focusCell } from "../ui/focus";
 import NoteRowView from "./NoteRowView.vue";
@@ -12,17 +13,25 @@ const props = defineProps<{ block: BlockDefinition; seed: Seed }>();
 
 const ITEM_COLUMN_WIDTH = "36px";
 const rows = computed(() => props.seed.rowsByBlock[props.block.id] || []);
-// chaque case a la largeur du plus long nom de sa liste (plus la place des boutons du menu)
+// chaque case a la largeur du plus long nom qu'on peut y choisir, plus la place
+// des boutons du menu (effacer, flèche) ; au plus MAX_MENU_WIDTH
+const MENU_BUTTONS_WIDTH = 50, MAX_MENU_WIDTH = 340;
 function columnWidth(column: BlockDefinition["columns"][number]): string {
   if (column.source === "ITEM") return ITEM_COLUMN_WIDTH;
-  if (column.source === "num") return "minmax(0,7ch)";
-  if (column.source === "fixed") return `minmax(0,${Math.max(...(props.block.fixedRows || [""]).map(label => label.length), 4) + 2}ch)`;
-  const longest = Math.min(Math.max(longestOptionLength(optionsFor(column.source, notebook.library.customOptions)), column.label.length, 6), 44);
-  return `minmax(0,calc(${longest}ch + 56px))`;
+  if (column.source === "num") return "56px";
+  const headerWidth = textWidth(column.label, 12);
+  if (column.source === "fixed") {
+    const labels = props.block.fixedRows || [];
+    return Math.ceil(Math.max(headerWidth, ...labels.map(label => textWidth(label, 14, 600))) + 8) + "px";
+  }
+  const list = optionsFor(column.source, notebook.library.customOptions);
+  const options = isGrouped(list) ? list.flatMap(([, groupOptions]) => groupOptions) : (list as string[]);
+  const longest = Math.max(headerWidth, 24, ...options.map(option => textWidth(option, 12)));
+  return `minmax(0,${Math.ceil(Math.min(longest + MENU_BUTTONS_WIDTH, MAX_MENU_WIDTH))}px)`;
 }
 const gridColumns = computed(() =>
   props.block.columns.map(columnWidth).join(" ")
-  + (props.seed.twoPlayers ? " minmax(0,.55fr)" : "") + " auto");
+  + (props.seed.twoPlayers ? " 72px" : ""));
 
 // déplacer un bloc : maintenir son titre et le lâcher sur un autre bloc
 const dropHere = ref(false);
@@ -66,7 +75,6 @@ function addRowAndFocus() {
       <div v-if="rows.length" class="cols" :style="{ gridTemplateColumns: gridColumns }">
         <span v-for="column in block.columns" :key="column.key">{{ column.label }}</span>
         <span v-if="seed.twoPlayers">Joueur</span>
-        <span class="w-[58px]"></span>
       </div>
       <div class="rows">
         <NoteRowView v-for="row in rows" :key="row.id" :block="block" :row="row" :grid-columns="gridColumns" :two-players="seed.twoPlayers" />

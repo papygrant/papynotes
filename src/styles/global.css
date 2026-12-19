@@ -149,7 +149,7 @@ h2 {
   padding: 1px 0;
 }
 
-.r.done > :not(.act) {
+.r.done > * {
   opacity: 0.45;
 }
 
@@ -191,14 +191,10 @@ h2 {
     border-top: 1px solid var(--ui-border);
   }
 
-  .r > :first-child,
-  .r .act {
+  .r > :first-child {
     grid-column: 1 / -1;
   }
 
-  .r .act {
-    justify-content: flex-end;
-  }
 
   .search-box {
     max-width: none;
