@@ -4,310 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes de seed OoTR</title>
-<meta name="claude:search" content="Carnet de notes pour Ocarina of Time Randomizer : on y consigne les indices des pierres à potins pendant une seed. Une grille de régions se colore en Way of the Hero, Barren ou Path, avec Always, Sometimes, duals, spawns, objets, chants, récompenses, donjons ER et MQ, shops, toutes les entrées Mix Pool, clés et âmes. Les sections affichées dépendent du type de settings choisi, avec une colonne J1/J2 pour commenter ou jouer à plusieurs, comme un tracker d'indices, sur un fond sombre.">
+<meta name="claude:search" content="Carnet de notes pour Ocarina of Time Randomizer, sur un fond sombre. On choisit un type de notes (Standard, Tournoi, League, RSL, Mix Pool, Coop, Allsanity) ou ses propres settings, et seuls les blocs utiles apparaissent : Path et WotH, Barren, Always, Sometimes, Duals, spawns, entrées, shops, clés, âmes. Chaque bloc se remplit ligne par ligne avec des menus déroulants de lieux, d'objets et de boss, comme une feuille de notes de tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
 --bg:#14151a;--panel:#1d1f26;--ink:#ece9e0;--mute:#9a9ca8;
---line:#2e313b;--band:#0d0e12;--bandink:#f1ede2;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--barren:#2a2c33;--field:#111217}
+--line:#2e313b;--band:#0d0e12;--bandink:#f1ede2;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--field:#111217}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#23252d;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);width:100%}
-textarea{min-height:120px;resize:vertical}
+select{padding-right:4px}
+textarea{min-height:90px;resize:vertical}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 header{background:var(--band);color:var(--bandink);padding-block:18px 14px}
 header .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 header .top{justify-content:space-between;margin-bottom:12px}
-header select,header input{background:#16171d;border-color:#353844;color:var(--bandink)}
-header button{background:#23252d;border-color:#353844;color:var(--bandink)}
-header button.primary{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:600}
+header select,header input{background:#16171d;border-color:#353844}
+.gold{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:600}
 #status{font-size:13px;color:#a9abb6}
 #sess{flex:1 1 220px;max-width:340px}
-#preset{flex:0 1 190px}
+#preset{flex:0 1 200px}
 #find{flex:1 1 200px}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:10px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--panel)}
-section{padding-block:22px;border-bottom:1px solid var(--line)}
-[hidden]{display:none!important}
-.head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
-.modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.modes button{min-height:40px;padding:0 11px}
-.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.tile{text-align:left;min-height:74px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tile b{font-weight:600;font-size:15px}
-.tile.woth{background:var(--gold);color:var(--goldink);border-color:#b98f12}
-.tile.barren{background:var(--barren);color:var(--mute)}
-.tile.barren b{text-decoration:line-through}
-.tile.done{opacity:.55}
-.match{box-shadow:0 0 0 3px var(--red)!important}
-.tags{display:flex;flex-wrap:wrap;gap:4px}
-.tag{font-size:13px;line-height:1;padding:4px 6px;border-radius:6px;background:rgba(127,127,127,.18)}
-.tag.p{background:var(--red);color:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-.rows{display:grid;gap:8px}
-.grp{margin-top:18px}.grp:first-child{margin-top:0}
-.grp .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.grp .gh h3{margin:0}
-.grp .gh button{min-height:38px;font-size:14px}
-.rowx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px 44px;gap:8px;align-items:center;padding:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.rowx.pl{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5em 44px 44px}
-.rowx.isdone{opacity:.55}
-.ic{width:44px;padding:0;display:grid;place-items:center}
-.ic.on{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
-@media(max-width:600px){.rowx,.rowx.pl{grid-template-columns:minmax(0,1fr) 44px 44px}.rowx>input:first-child{grid-column:1/-1}.rowx.pl>input:nth-child(3){grid-column:1/-1}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
-.kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center}
-.kv label,.kv span{font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 12px;border-radius:999px;font-size:14px}
-.chip[aria-pressed=true]{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:600}
-.paths{display:grid;gap:6px}
-.path{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
-.path b{color:var(--red)}
-.path span{color:var(--mute)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.card{display:grid;gap:6px;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.card b{font-weight:600;font-size:15px}
-.card .l{display:flex;gap:6px;align-items:center}
-.key output{min-width:2ch;text-align:center;font-weight:700}
-.ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 18px}
-.ent{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px;align-items:center}
-.ent label{font-size:14px;font-weight:600}
-.ent.x input{color:var(--mute)}
-.ent.set input{border-color:var(--gold)}
-h3{font-size:15px;margin:16px 0 8px;font-weight:600}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);width:min(520px,calc(100% - 24px));padding:18px}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
-.gold{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
-.stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stepper output{font-size:22px;font-weight:700;min-width:2ch;text-align:center}
 .found{margin-top:8px;font-size:14px}
 .found:empty{display:none}
 .found div{padding:4px 0;border-top:1px solid #353844}
-.empty{color:var(--mute);font-size:14px;padding:6px 0}
-.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
-.mods label{display:flex;gap:8px;align-items:center;min-height:40px}
-.mods input,.cb{width:22px;min-height:22px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:10px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--panel)}
+[hidden]{display:none!important}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+details.cfg{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+details.cfg summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.cfg summary::after{content:"▾";color:var(--mute)}
+details.cfg[open] summary::after{content:"▴"}
+.cfgbody{padding:0 16px 16px;display:grid;gap:16px}
+.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px}
+.toggles label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.toggles input{width:20px;min-height:20px;flex:none;accent-color:var(--gold)}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;padding-block:20px}
+.block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start}
+.block.wide{grid-column:1/-1}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.bh button{min-height:38px;font-size:14px}
+.cols,.r{display:grid;gap:6px;align-items:center}
+.cols{font-size:13px;color:var(--mute);padding:0 2px 4px}
+.r{padding:4px 0;border-top:1px solid var(--line)}
+.r.done>:not(.act){opacity:.5}
+.r .act{display:flex;gap:4px}
+.ic{width:40px;min-height:40px;padding:0;display:grid;place-items:center}
+.ic.on{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
+.r select,.r input{min-height:40px;padding:6px 8px}
+.fixed{font-size:15px;font-weight:600;padding-inline:4px}
+.empty{color:var(--mute);font-size:14px;padding:6px 2px}
+.match{box-shadow:0 0 0 2px var(--red);border-radius:10px}
+@media(max-width:600px){.cols{display:none}.r{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r>:first-child{grid-column:1/-1}.r .act{grid-column:1/-1;justify-content:flex-end}}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);width:min(460px,calc(100% - 24px));padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .act2{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <div class="row top">
-   <h1>Notes de seed</h1>
-   <span id="status">Sauvegarde locale</span>
-  </div>
+  <div class="row top"><h1>Notes de seed</h1><span id="status">Sauvegarde locale</span></div>
   <div class="row">
    <select id="sess" aria-label="Seed en cours"></select>
-   <select id="preset" aria-label="Type de settings"></select>
-   <button id="new" class="primary">Nouvelle seed</button>
-   <button id="opts">Sections</button>
+   <select id="preset" aria-label="Type de notes"></select>
+   <button id="new" class="gold">Nouvelle seed</button>
+   <button id="seedOpts">Seed</button>
    <button id="undo" title="Annuler (Ctrl+Z)">Annuler</button>
   </div>
-  <div class="row" style="margin-top:10px">
-   <input id="find" type="search" placeholder="Où est… (objet, lieu, check, entrée)" aria-label="Rechercher">
-  </div>
+  <div class="row" style="margin-top:10px"><input id="find" type="search" placeholder="Où est… (objet, lieu, boss)" aria-label="Rechercher"></div>
   <div id="found" class="found" aria-live="polite"></div>
  </div>
 </header>
 <nav class="scroll wrap" id="nav"></nav>
 <main class="wrap">
- <section id="m-settings" data-m="settings">
-  <div class="two">
-   <div><h2>Settings</h2><p class="hint">Bridge, GBK, spawns aléatoires, Blue Fire Arrows, cuccos…</p><textarea id="settings" style="margin-top:12px;min-height:96px" placeholder="Ex. 6 Med Bridge / Blue Fire Arrows / 3 Cuccos / CAMC / 4 Foolish à ToT"></textarea></div>
-   <div id="playersBox"><h2>Joueurs</h2><p class="hint">Pour commenter une course ou jouer en Coop/Multi.</p><div class="kv" style="margin-top:12px"><label for="p1">J1</label><input id="p1" placeholder="Nom du joueur 1"><label for="p2">J2</label><input id="p2" placeholder="Nom du joueur 2"></div></div>
+ <details class="cfg" id="cfg">
+  <summary><span>Settings de la seed <span class="hint" id="cfgSum"></span></span></summary>
+  <div class="cfgbody">
+   <p class="hint" style="margin:0">Coche les settings de ta seed : les blocs de notes correspondants apparaissent. Choisir un type de notes en haut coche les settings habituels de ce type.</p>
+   <div><h3>Indices</h3><div class="toggles" id="tgHints"></div></div>
+   <div><h3>Randomisation</h3><div class="toggles" id="tgRando"></div></div>
+   <div><h3>Partie</h3><div class="toggles" id="tgGame"></div></div>
+   <div class="players" id="playersBox"><div><label class="hint" for="p1">Nom de J1</label><input id="p1"></div><div><label class="hint" for="p2">Nom de J2</label><input id="p2"></div></div>
+   <div><label class="hint" for="stext">Résumé des settings</label><textarea id="stext" placeholder="Ex. 6 Med Bridge / Blue Fire Arrows / 3 Cuccos / CAMC / 4 Foolish à ToT" style="margin-top:6px"></textarea></div>
   </div>
- </section>
- <section id="m-regions" data-m="regions">
-  <div class="head"><div><h2>Régions</h2><p class="hint">Choisis un mode puis touche les régions. Le mode Éditer ouvre la fiche (objets trouvés, important checks, note).</p></div></div>
-  <div class="modes" id="modes"></div>
-  <div class="grid" id="grid"></div>
-  <div class="legend"><span><i style="background:var(--gold)"></i>WotH (nombre d'indices)</span><span><i style="background:var(--barren)"></i>Barren</span><span><i style="background:var(--red)"></i>Path</span><span>IC : important checks</span><span>Grisé : région vidée</span></div>
- </section>
- <section id="m-paths" data-m="paths">
-  <div class="head"><h2>Paths</h2></div>
-  <div class="paths" id="paths"></div>
- </section>
- <section id="m-hints" data-m="hints">
-  <div class="head"><div><h2>Checks hintés</h2><p class="hint">Always, Sometimes, Duals (écris « x - x »), Paths sur un check.</p></div></div>
-  <div id="hints"></div>
- </section>
- <section id="m-fixed" data-m="fixed">
-  <div class="head"><div><h2>Spawns et indices fixes</h2><p class="hint">Spawns enfant/adulte, LA (Ganondorf), journal de Dampé…</p></div><button id="addFixed">Ajouter une ligne</button></div>
-  <div class="rows" id="fixed"></div>
- </section>
- <section id="m-items" data-m="items">
-  <div class="head"><div><h2>Objets</h2><p class="hint">Où tu as trouvé ou appris chaque objet.</p></div></div>
-  <div class="ents" id="items"></div>
- </section>
- <section id="m-songs" data-m="songs">
-  <div class="two">
-   <div data-m="songs" id="songsBox"><h2>Chants</h2><p class="hint">Où se trouve chaque chant.</p><div class="kv" id="songs" style="margin-top:12px"></div></div>
-   <div data-m="rewards" id="m-rewards"><h2>Récompenses</h2><p class="hint">Où se trouve chaque pierre et médaillon.</p><div class="kv" id="rewards" style="margin-top:12px"></div></div>
-  </div>
- </section>
- <section id="m-dungeons" data-m="dungeons">
-  <div class="head"><div><h2>Donjons</h2><p class="hint">ER : ce que cache chaque entrée. Boss de la salle, MQ ou vanilla.</p></div></div>
-  <div class="cards" id="dungeons"></div>
- </section>
- <section id="m-shops" data-m="shops">
-  <div class="head"><div><h2>Shops</h2><p class="hint">Objets et prix (ex. « Scale 115 / HS 80 »).</p></div></div>
-  <div class="ents" id="shops"></div>
- </section>
- <section id="m-entrances" data-m="entrances">
-  <div class="head"><div><h2>Entrées</h2><p class="hint">Note où mène chaque entrée. « x » si elle ne mène à rien d'intéressant.</p></div><input id="entFilter" type="search" placeholder="Filtrer (ex. HF, Kak, grotte)" aria-label="Filtrer les entrées" style="max-width:280px"></div>
-  <div id="entrances"></div>
- </section>
- <section id="m-keys" data-m="keys">
-  <h2>Clés</h2><p class="hint">Petites clés trouvées, trousseau et clé du boss.</p>
-  <div class="cards" id="keys" style="margin-top:12px"></div>
- </section>
- <section id="m-souls" data-m="souls">
-  <h2>Âmes</h2><p class="hint">Touche une âme quand tu l'as trouvée.</p>
-  <h3>Boss</h3><div class="chips" id="soulsBoss"></div>
-  <h3>Régions</h3><div class="chips" id="soulsArea"></div>
-  <h3>Ennemis</h3><div class="chips" id="soulsEnemy"></div>
- </section>
- <section id="m-oca" data-m="oca">
-  <h2>Notes d'ocarina</h2>
-  <div class="chips" id="oca" style="margin-top:12px"></div>
- </section>
- <section id="m-silver" data-m="silver">
-  <h2>Rubis d'argent</h2>
-  <div class="chips" id="silver" style="margin-top:12px"></div>
- </section>
- <section id="m-bosses" data-m="bosses">
-  <h2>Boss vaincus</h2>
-  <div class="chips" id="bosses" style="margin-top:12px"></div>
- </section>
- <section id="m-notes" data-m="notes">
-  <h2>Notes libres</h2>
-  <textarea id="notes" style="margin-top:12px" placeholder="Tout le reste : routing, trucs à vérifier…"></textarea>
- </section>
- <p class="hint" id="where" style="padding-block:18px">Tes seeds sont enregistrées dans ce navigateur.</p>
+ </details>
+ <div class="blocks" id="blocks"></div>
+ <p class="hint" id="where" style="padding-block:6px 24px">Tes seeds sont enregistrées dans ce navigateur.</p>
 </main>
-
-<dialog id="dlg">
- <h2 id="dTitle">Région</h2>
- <div style="display:grid;gap:14px;margin-top:14px">
-  <div><div class="hint" style="margin:0 0 6px">Indices WotH</div><div class="stepper"><button id="dMinus" class="ic" aria-label="Moins">−</button><output id="dWoth">0</output><button id="dPlus" class="ic" aria-label="Plus">+</button><button id="dBarren" class="chip" aria-pressed="false" style="margin-left:auto">Barren</button><button id="dDone" class="chip" aria-pressed="false">Vidée</button></div></div>
-  <div><div class="hint" style="margin:0 0 6px">Paths</div><div class="chips" id="dPaths"></div></div>
-  <div class="two" style="gap:10px"><div><label class="hint" for="dItems">Objets trouvés (séparés par des virgules)</label><input id="dItems" list="dl-items" style="margin-top:6px"></div><div><label class="hint" for="dIc">Important checks</label><input id="dIc" type="number" min="0" inputmode="numeric" style="margin-top:6px"></div></div>
-  <div class="two" style="gap:10px"><div><label class="hint" for="dNote">Note</label><input id="dNote" style="margin-top:6px"></div><div id="dPlBox"><label class="hint" for="dPl">Joueur</label><select id="dPl" style="margin-top:6px"><option value="">—</option><option>J1</option><option>J2</option><option>J1+J2</option></select></div></div>
- </div>
- <div class="act"><button id="dReset">Effacer</button><button id="dClose" class="gold">OK</button></div>
-</dialog>
 
 <dialog id="optDlg">
  <h2>Seed</h2>
- <div style="display:grid;gap:12px;margin-top:14px">
-  <div><label class="hint" for="oName">Nom</label><input id="oName" style="margin-top:6px"></div>
-  <div><div class="hint" style="margin-bottom:6px">Sections affichées</div><div class="mods" id="oMods"></div></div>
-  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="oPlayers" class="cb"> Colonne joueur (Com, Coop, Multi)</label>
- </div>
- <div class="act"><button id="oDel">Supprimer la seed</button><button id="oDup">Dupliquer</button><button id="oClose" class="gold">OK</button></div>
+ <div style="margin-top:14px"><label class="hint" for="oName">Nom</label><input id="oName" style="margin-top:6px"></div>
+ <div class="act2"><button id="oDel">Supprimer la seed</button><button id="oDup">Dupliquer</button><button id="oClose" class="gold">OK</button></div>
  <p id="oConfirm" class="hint" hidden>Touche encore « Supprimer » pour confirmer.</p>
 </dialog>
 
-<datalist id="dl-items"></datalist><datalist id="dl-checks"></datalist><datalist id="dl-duals"></datalist><datalist id="dl-loc"></datalist><datalist id="dl-to"></datalist><datalist id="dl-dung"></datalist><datalist id="dl-boss"></datalist>
-
 <script>
 {
-const REGIONS=["BotW","Coloss","Deku","DMC","DMT","Dodongo Cavern","Domain","Fire","Forest","Fortress","Fountain","Ganon Castle","Goron City","Graveyard","GTG","Hyrule Castle","Hyrule Field","Ice Cavern","Jabu","KAK","Kokiri forest","Lake","Lost Wood","Market","OGC","Ranch","River","SFM","Shadow","Spirit","TOT","Valley","Wasteland","Water"];
-const PATHS=[["GO","Gohma"],["KD","King Dodongo"],["BA","Barinade"],["PG","Phantom Ganon"],["VO","Volvagia"],["MO","Morpha"],["BB","Bongo Bongo"],["TR","Twinrova"],["EVI","Evil's Bane (BK Ganon)"],["HER","Path of the Hero"],["BRI","Pont arc-en-ciel"]];
-const CHECKS=["1500","20 GS","OGC","Archery Kak","Big Poe","Biggoron","Bolero","Boom Chest","Bowling","Burning Kak","Central Pillar","Child Fishing","CMG","Cocottes","Compo Chest","Compo Song","Darunia","Dead Hand","Din's","Floormaster","Frogs 1","GC Hammer","GC Pot","Gilded Chest","GTG Final","Hammer Chest","IB chest","Icy Waters","KZ","Lab Dive","Left Hand","Links Cow","Minuet","Pierre","Prelude","Requiem","Right Hand","River Chest","Scrub DMC","Serenade","Shadow Pot","Shadow Trials 2","Skull Kid","Skull Mask","SMG","Sun","Sun Tomb","Target in LW","Toilettes","Valley Hammer","Wasteland","Compo grave","Peches","Lake Adult","Valley Child","Horseback Archery","Saria's checks","Domain Child","Fire Pierre and Hammer","Water River Loop Chests","Spirit Colossus Hands","Spirit Child Lower","BOTW Dead Hand Room","Ice Cavern Final Room","Cow behind web","Cow in Gerudo Valley","Skull HC SoS Grotto","Skull Above Icy Waters","Skull in Wasteland","Skull DMC in Crate","Skull Water Behind Gate"];
-const DUALS=["Bowling Prizes","Domain child","Lake Adult","Valley Child","HBA 1000 & 1500","HC & OGC","Fire Basement","Water DL / River","Spirit Colossus Hands","Spirit Child","Spirit Adult","Shadow Invisible Blades","Shadow Wooden Walls","BOTW DH checks","IGC Spirit Trial"];
-const ITEMS=["x","BGS","Big Poe","BK","Bolero","Bomb bag","Boom","Bottle","Bow","Claim check","Compass","Deku Shield","Din's","Epona","FA","Farore","Force","Goron T","Gouttes","Hammer","HB","HS","Hylian Shield","IA","IB","Key","KS","LA","Lens","Magie","Map","Minuet","MS","Nocturne","Ocarina","Prelude","Prescription","Requiem","RL","Saria","Scale","Serenade","Shus","Slingshot","SoS","SoT","Sun Song","Token","Wallet","Weird Egg","Zelda's Letter","ZL","Zora T"];
-const SONGS=["ZL","Saria","Epona","SOT","Sun Song","SOS","Minuet","Bolero","Serenade","Nocturne","Requiem","Prelude"];
-const KEYDUNG=["Forest","Fire","Water","Shadow","Spirit","GTG","BOTW","G Castle"];
-const SOULS_BOSS=["Gohma","KD","Barinade","PG","Volvagia","Morpha","Bongo","Twinrova"];
-const SOULS_AREA=["Deku Tree","DC","Jabu","Forest","Fire","Water","Shadow","Spirit","BOTW","Ice Cavern","GTG","G Castle","Forest Area","Lake Hylia","Gerudo Area","Grottos Enemy","Kakariko Area","Goron Area","Zora Area"];
-const SOULS_ENEMY=["Anubis","Armos","Baby Dodongo","Beamos","Biri and Bari","Bubble","Dark Link","Dead hand","Deku Baba","Deku Scrub","Dodongo","Flare Dancer","Floormaster","Flying Pot","Freezard","Gohma Larvae","Guay","Iron Knuckle","Jabu Tentacle","Keese","Like-like","Liz / Din","Moblin","Octorok","Peahat","Redead / Gibdo","Shabom","Shell Blade","Skull Kid","Skulltula","Skullwalltula","Spike Enemy","Stalfos","Stinger","Tailpasaran","Tektite","Torch Slug","Wallmaster","Wolfos"];
-const OCA=["A","C Haut","C Bas","C Gauche","C Droite"];
-const SILVER=["Sh Shortcut","Sh Huge Pit","Sh Invisible Spikes","Sp Child Torches","Sp Sun Block","Sp Adult Boulders","BOTW","IC Spining","IC Push Block","GTG Slopes","GTG Lava","GTG Water","GC Forest","GC Fire","GC Spirit","GC Light"];
-const BOSSES=["Gohma","King Dodongo","Barinade","Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova","Ganon"];
-const ENT_FROM=["KF -> LW","KF -> LW Bridge","LW Bridge -> KF","LW Bridge -> HF","LW -> KF","LW -> GC","LW -> SFM","LW -> ZR","SFM -> LW","HF -> OMarket","HF -> LLR","HF -> Kak","HF -> ZR","HF -> LW Bridge","HF -> LH","HF -> GV","LLR -> HF","Mkt -> HC/OGC","Mkt -> OMkt","Mkt -> OToT","OMarket -> HF","OMarket -> Mkt","OToT -> Mkt","HC/OGC -> Mkt","Kak -> HF","Kak -> DMT","Kak -> GY","GY -> Kak","DMT -> Kak","DMT -> DMC","DMT -> GC","GC -> DMT","GC -> LW","GC -> DMC","DMC -> GC","DMC -> DMT","ZR -> HF","ZR -> LW","ZR -> ZD","ZD -> ZR","ZD -> ZF","ZD -> LH","ZF -> ZD","LH -> HF","LH -> ZD","GV -> HF","GV -> GF","GV -> LH","GF -> GV","GF -> Wasteland","Wstld -> GF","Wstld -> Colossus"];
-const ENT_TO=["Deku BRoom","DC BRoom","Jabu BRoom","Forest BRoom","Fire BRoom","Water BRoom","Shadow BRoom","Spirit BRoom","KF Link's H","KF Mido's H","KF Saria's H","KF Twins H","KF Know it All H","KF Kokiri Shop","KF Deku Tree","SFM Forest","LLR Talon's H","LLR Stables","LLR Tower","Mkt Potion Shop","Mkt Bazaar","Mkt Mask Shop","Mkt Child Gallery","Mkt Bowling","Mkt CMG","Mkt Chu Shop","Mkt Back House","OMkt Poe House","OToT TOT","HC Fairy","HC Castle","OGC Fairy","OGC Ganon C","Kak Impa's Front","Kak Impa's Back","Kak Skull House","Kak Windmill","Kak Adult Gallery","Kak Party House","Kak Bazaar","Kak PS Front","Kak PS Back","Kak Old Hag","BOTW","GY Dampé Hut","GY Shadow","DMT Fairy","Dodongo Cavern","GC Goron Shop","DMC Fairy","DMC Fire","ZD Zora Shop","ZF Fairy","ZF Jabu","ZF Ice Cavern","LH Laboratory","LH Fishing Pool","LH Water","GV Tent","GF GTG","Coloss Fairy","Coloss Spirit","KF Storms Gr","LW GC Gr","LW Scrubs Gr","LW Theater Gr","SFM Open Gr","SFM Wolfos Gr","SFM Scrubs Gr","HF Destiny Gr","HF Skull Gr","HF Fairy Gr","HF Tektite Gr","HF Cow Gr","HF Near KF Gr","HF Scrub Gr","HF Open Gr","LLR Scrubs Gr","HC Storm Gr","Kak Open Gr","Kak Redead Gr","GY Shield Grave","GY Sun Grave","GY Dampé Grave","GY Royal Grave","DMT Storm Gr","DMT Cow Gr","GC Scrubs Gr","DMC Bombable Gr","DMC Scrubs Gr","ZR Open Gr","ZR Fairy Gr","ZR Scrubs Gr","ZD Fairy Gr","LH Scrubs Grave","GV Scrubs Gr","GV Octorok Gr","GF Storm Gr","Coloss Scrubs Gr","x","kf","lw","sfm","hf","llr","zr","zd","zf","lh","mkt","hc","ogc","omkt","otot","tot","gf","gv","wstld","colossus","dmc","dmt","gc","kak","gy"];
-const DUNGEONS=["Deku","Dodongo Cavern","Jabu","Forest","Fire","Water","Shadow","Spirit","BOTW","Ice Cavern","GTG","Ganon Castle"];
-const BOSSDUNG=["Deku","Dodongo Cavern","Jabu","Forest","Fire","Water","Shadow","Spirit"];
-const REWARDS=["Émeraude","Rubis","Saphir","Lumière","Forêt","Feu","Eau","Ombre","Esprit"];
-const SHOPS=["Kokiri Shop","Bazaar Child","Bazaar Adult","Potion Child","Potion Adult","Chu Shop","Zora Shop","Goron Shop","Medigoron","Carpetman"];
-const TYPES=[["always","Always"],["sometimes","Sometimes"],["dual","Duals"],["path","Paths sur un check"],["other","Autres"]];
-const ALWAYS={
- "Standard":["30","40","50","Big Goron","Frogs 2","Skull Mask","Oot","Burning Kak"],
- "Tournoi Fr":["10 GS","20 GS","30 GS","40 GS","50 GS","Biggoron","Frogs 2","Burning Kak","Oot"],
- "RSL":["30 skulls","40 skulls","50 skulls","Big Goron","Frogs","Skull Mask","Oot","Nocturne"],
- "Mix Pool":["Biggoron","Frogs 2","Skull Mask","Mask of Truth","20 skulls","Links Cow"],
- "Coop":["30 skulls","Biggoron","Scrub DMC","Frogs 2","Skull Mask","Oot","Nocturne"],
- "League":["30 skulls","40 skulls","50 skulls","Frogs 2","Skull Mask","Biggoron","Oot","Burning Kak"],
- "Allsanity":["20 skulls","30 skulls","Scrub DMC","Frogs 2","Skull Mask","Oot","Nocturne","Links Cow"]};
-const ENT_GROUPS=[["Salles de boss",/BRoom$/],["Kokiri Forest",/^KF/],["Lost Woods",/^LW/],["Sacred Forest Meadow",/^SFM/],["Hyrule Field",/^HF/],["Lon Lon Ranch",/^LLR/],["Marché et château",/^(Mkt|OMkt|OMarket|OToT|HC|OGC)/],["Kakariko et cimetière",/^(Kak|BOTW$|GY)/],["Mont du Péril",/^(DMT|DMC|GC|Dodongo)/],["Zora",/^(ZR|ZD|ZF)/],["Lac Hylia",/^LH/],["Gerudo et désert",/^(GV|GF|Wstld|Coloss)/]];
-const ENTRIES=[...ENT_TO.filter(x=>/[A-Z]/.test(x[0])),...ENT_FROM];
+const REGIONS=["Kokiri Forest","Lost Woods","Sacred Forest Meadow","Hyrule Field","Lon Lon Ranch","Market","Temple of Time","Hyrule Castle","Outside Ganon's Castle","Kakariko Village","Graveyard","Death Mountain Trail","Goron City","Death Mountain Crater","Zora's River","Zora's Domain","Zora's Fountain","Lake Hylia","Gerudo Valley","Gerudo's Fortress","Haunted Wasteland","Desert Colossus","Deku Tree","Dodongo's Cavern","Jabu Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Shadow Temple","Spirit Temple","Bottom of the Well","Ice Cavern","Gerudo Training Ground","Ganon's Castle"];
+const PATHS=[["Path to Gohma"],["Path to King Dodongo"],["Path to Barinade"],["Path to Phantom Ganon"],["Path to Volvagia"],["Path to Morpha"],["Path to Bongo Bongo"],["Path to Twinrova"],["Path to Evil's Bane"],["Path of the Hero"],["Path to the Rainbow Bridge"]];
+const CHECKS=["Horseback Archery 1000 Points","Horseback Archery 1500 Points","House of Skulltula 10","House of Skulltula 20","House of Skulltula 30","House of Skulltula 40","House of Skulltula 50","Outside Ganon's Castle Great Fairy","Kakariko Shooting Gallery","Market Shooting Gallery","Big Poe Collector","Biggoron","Bombchu Bowling","Child Fishing","Adult Fishing","Treasure Chest Game","Anju's Chickens","Composer's Grave Chest","Song from Composer's Grave","Song from Royal Family's Tomb","Royal Family's Tomb Chest","Darunia's Joy","Din's Fire Great Fairy","Farore's Wind Great Fairy","Nayru's Love Great Fairy","Frogs in the Rain","Frogs Ocarina Game","King Zora Thawed","Lake Hylia Lab Dive","Link's House Cow","Cow behind Webs (Hyrule Field Grotto)","Gerudo Valley Cow","Pierre the Scarecrow","Skull Kid","Deku Theater Skull Mask","Deku Theater Mask of Truth","Lost Woods Target","Gerudo Valley Hammer Rocks Chest","Haunted Wasteland Chest","Death Mountain Crater Deku Scrub","Sheik in Forest","Sheik in Crater","Sheik in Ice Cavern","Sheik in Kakariko","Sheik at Temple","Sheik at Colossus","Saria's Gift","Ocarina of Time","Malon's Song","Impa at the Castle","Jabu Jabu's Belly Boomerang Chest","Forest Temple Floormaster Chest","Fire Temple Megaton Hammer Chest","Fire Temple Scarecrow Chest","Water Temple Central Pillar Chest","Water Temple River Chest","Water Temple Longshot Chest","Shadow Temple Single Pot","Spirit Temple Silver Gauntlets Chest (Left Hand)","Spirit Temple Mirror Shield Chest (Right Hand)","Spirit Temple Child Lower Chests","Bottom of the Well Lens of Truth Chest","Bottom of the Well Dead Hand Room","Ice Cavern Iron Boots Chest","Ice Cavern Final Room","Gerudo Training Ground Final Chest","Gold Skulltula in the Market Castle Grotto","Gold Skulltula above Zora's Fountain","Gold Skulltula in the Haunted Wasteland","Gold Skulltula in a Death Mountain Crater Crate","Gold Skulltula behind the Water Temple Gate"];
+const DUALS=["Bombchu Bowling Rewards","Zora's Domain Child Checks","Lake Hylia Adult Bean Checks","Gerudo Valley Child Checks","Horseback Archery 1000 and 1500 Points","Hyrule Castle and Outside Ganon's Castle Great Fairies","Fire Temple Lower Loop","Water Temple River Checks","Water Temple North Basement Checks","Spirit Temple Colossus Hands","Spirit Temple Child Lower","Spirit Temple Adult Lower","Shadow Temple Invisible Blades","Shadow Temple Wooden Walls","Bottom of the Well Dead Hand Checks","Ganon's Castle Spirit Trial","Deku Theater Rewards","Frogs of Zora's River","Royal Family's Tomb","Dampé Race Rewards"];
+const ITEMS=["Nothing (junk)","Kokiri Sword","Biggoron's Sword","Slingshot","Fairy Bow","Boomerang","Bomb Bag","Bombchus","Progressive Hookshot","Megaton Hammer","Lens of Truth","Din's Fire","Farore's Wind","Nayru's Love","Fire Arrows","Ice Arrows","Light Arrows","Blue Fire Arrows","Bottle","Ruto's Letter","Big Poe","Progressive Strength","Progressive Scale","Progressive Wallet","Magic Meter","Double Defense","Deku Shield","Hylian Shield","Mirror Shield","Goron Tunic","Zora Tunic","Iron Boots","Hover Boots","Stone of Agony","Ocarina","Zelda's Letter","Weird Egg","Pocket Egg","Claim Check","Prescription","Eyedrops","Adult Trade Item","Child Trade Item","Gold Skulltula Token","Small Key","Boss Key","Map","Compass","Zelda's Lullaby","Saria's Song","Epona's Song","Song of Time","Sun's Song","Song of Storms","Minuet of Forest","Bolero of Fire","Serenade of Water","Nocturne of Shadow","Requiem of Spirit","Prelude of Light"];
+const SONGS=["Zelda's Lullaby","Saria's Song","Epona's Song","Song of Time","Sun's Song","Song of Storms","Minuet of Forest","Bolero of Fire","Serenade of Water","Nocturne of Shadow","Requiem of Spirit","Prelude of Light"];
+const KEYDUNG=["Forest Temple","Fire Temple","Water Temple","Shadow Temple","Spirit Temple","Gerudo Training Ground","Bottom of the Well","Ganon's Castle"];
+const SOULS_BOSS=["Gohma","King Dodongo","Barinade","Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova"];
+const SOULS_AREA=["Deku Tree","Dodongo's Cavern","Jabu Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Shadow Temple","Spirit Temple","Bottom of the Well","Ice Cavern","Gerudo Training Ground","Ganon's Castle","Forest Area","Lake Hylia","Gerudo Area","Grottos","Kakariko Area","Goron Area","Zora Area"];
+const SOULS_ENEMY=["Anubis","Armos","Baby Dodongo","Beamos","Biri and Bari","Bubble","Dark Link","Dead Hand","Deku Baba","Deku Scrub","Dodongo","Flare Dancer","Floormaster","Flying Pot","Freezard","Gohma Larva","Guay","Iron Knuckle","Jabu Jabu Tentacle","Keese","Like Like","Lizalfos and Dinolfos","Moblin","Octorok","Peahat","Redead and Gibdo","Shabom","Shell Blade","Skull Kid","Skulltula","Skullwalltula","Spike Enemy","Stalfos","Stinger","Tailpasaran","Tektite","Torch Slug","Wallmaster","Wolfos"];
+const OCA=["A Button","C Up","C Down","C Left","C Right"];
+const SILVER=["Shadow Temple Shortcut","Shadow Temple Huge Pit","Shadow Temple Invisible Spikes","Spirit Temple Child Torches","Spirit Temple Sun Block","Spirit Temple Adult Boulders","Bottom of the Well Basement","Ice Cavern Spinning Scythe","Ice Cavern Push Block","Gerudo Training Ground Slopes","Gerudo Training Ground Lava","Gerudo Training Ground Water","Ganon's Castle Forest Trial","Ganon's Castle Fire Trial","Ganon's Castle Spirit Trial","Ganon's Castle Light Trial"];
+const BROOMS=["Deku Tree Boss Room","Dodongo's Cavern Boss Room","Jabu Jabu's Belly Boss Room","Forest Temple Boss Room","Fire Temple Boss Room","Water Temple Boss Room","Shadow Temple Boss Room","Spirit Temple Boss Room"];
+const INTERIORS=["Kokiri Forest: Link's House","Kokiri Forest: Mido's House","Kokiri Forest: Saria's House","Kokiri Forest: House of Twins","Kokiri Forest: Know-It-All Brothers' House","Kokiri Forest: Kokiri Shop","Kokiri Forest: Deku Tree","Kokiri Forest: Storms Grotto","Sacred Forest Meadow: Forest Temple","Sacred Forest Meadow: Open Grotto","Sacred Forest Meadow: Wolfos Grotto","Sacred Forest Meadow: Deku Scrub Grotto","Lost Woods: Grotto near Goron City","Lost Woods: Deku Scrub Grotto","Lost Woods: Deku Theater","Lon Lon Ranch: Talon's House","Lon Lon Ranch: Stables","Lon Lon Ranch: Tower","Lon Lon Ranch: Deku Scrub Grotto","Market: Potion Shop","Market: Bazaar","Market: Happy Mask Shop","Market: Shooting Gallery","Market: Bombchu Bowling","Market: Treasure Chest Game","Market: Bombchu Shop","Market: Back Alley House","Market: Poe Collector's House","Temple of Time","Hyrule Castle: Great Fairy","Hyrule Castle: Storms Grotto","Outside Ganon's Castle: Great Fairy","Outside Ganon's Castle: Ganon's Castle","Kakariko: Impa's House Front","Kakariko: Impa's House Back","Kakariko: House of Skulltula","Kakariko: Windmill","Kakariko: Shooting Gallery","Kakariko: Carpenter Boss House","Kakariko: Bazaar","Kakariko: Potion Shop Front","Kakariko: Potion Shop Back","Kakariko: Granny's Potion Shop","Kakariko: Bottom of the Well","Kakariko: Open Grotto","Kakariko: Redead Grotto","Graveyard: Dampé's Hut","Graveyard: Shadow Temple","Graveyard: Shield Grave","Graveyard: Sun's Song Grave","Graveyard: Dampé's Grave","Graveyard: Royal Family's Tomb","Death Mountain Trail: Great Fairy","Death Mountain Trail: Dodongo's Cavern","Death Mountain Trail: Storms Grotto","Death Mountain Trail: Cow Grotto","Goron City: Goron Shop","Goron City: Deku Scrub Grotto","Death Mountain Crater: Great Fairy","Death Mountain Crater: Fire Temple","Death Mountain Crater: Bombable Grotto","Death Mountain Crater: Deku Scrub Grotto","Zora's River: Open Grotto","Zora's River: Fairy Grotto","Zora's River: Deku Scrub Grotto","Zora's Domain: Zora Shop","Zora's Domain: Fairy Grotto","Zora's Fountain: Great Fairy","Zora's Fountain: Jabu Jabu's Belly","Zora's Fountain: Ice Cavern","Lake Hylia: Laboratory","Lake Hylia: Fishing Pond","Lake Hylia: Water Temple","Lake Hylia: Deku Scrub Grotto","Gerudo Valley: Carpenters' Tent","Gerudo Valley: Deku Scrub Grotto","Gerudo Valley: Octorok Grotto","Gerudo's Fortress: Gerudo Training Ground","Gerudo's Fortress: Storms Grotto","Desert Colossus: Great Fairy","Desert Colossus: Spirit Temple","Desert Colossus: Deku Scrub Grotto","Hyrule Field: Grotto near Market","Hyrule Field: Gold Skulltula Grotto","Hyrule Field: Fairy Grotto","Hyrule Field: Tektite Grotto","Hyrule Field: Cow Grotto","Hyrule Field: Grotto near Kokiri Forest","Hyrule Field: Deku Scrub Grotto","Hyrule Field: Open Grotto"];
+const ENT_FROM=["Kokiri Forest to Lost Woods","Kokiri Forest to Lost Woods Bridge","Lost Woods Bridge to Kokiri Forest","Lost Woods Bridge to Hyrule Field","Lost Woods to Kokiri Forest","Lost Woods to Goron City","Lost Woods to Sacred Forest Meadow","Lost Woods to Zora's River","Sacred Forest Meadow to Lost Woods","Hyrule Field to Market Entrance","Hyrule Field to Lon Lon Ranch","Hyrule Field to Kakariko","Hyrule Field to Zora's River","Hyrule Field to Lost Woods Bridge","Hyrule Field to Lake Hylia","Hyrule Field to Gerudo Valley","Lon Lon Ranch to Hyrule Field","Market to Hyrule Castle","Market to Market Entrance","Market to Temple of Time","Market Entrance to Hyrule Field","Market Entrance to Market","Temple of Time to Market","Hyrule Castle to Market","Kakariko to Hyrule Field","Kakariko to Death Mountain Trail","Kakariko to Graveyard","Graveyard to Kakariko","Death Mountain Trail to Kakariko","Death Mountain Trail to Death Mountain Crater","Death Mountain Trail to Goron City","Goron City to Death Mountain Trail","Goron City to Lost Woods","Goron City to Death Mountain Crater","Death Mountain Crater to Goron City","Death Mountain Crater to Death Mountain Trail","Zora's River to Hyrule Field","Zora's River to Lost Woods","Zora's River to Zora's Domain","Zora's Domain to Zora's River","Zora's Domain to Zora's Fountain","Zora's Domain to Lake Hylia","Zora's Fountain to Zora's Domain","Lake Hylia to Hyrule Field","Lake Hylia to Zora's Domain","Gerudo Valley to Hyrule Field","Gerudo Valley to Gerudo's Fortress","Gerudo Valley to Lake Hylia","Gerudo's Fortress to Gerudo Valley","Gerudo's Fortress to Haunted Wasteland","Haunted Wasteland to Gerudo's Fortress","Haunted Wasteland to Desert Colossus"];
+const ENT_TO=[];
 
-const MODS=[["settings","Settings"],["regions","Régions"],["paths","Paths"],["hints","Checks hintés"],["fixed","Spawns et fixes"],["items","Objets"],["songs","Chants"],["rewards","Récompenses"],["dungeons","Donjons"],["shops","Shops"],["entrances","Entrées"],["keys","Clés"],["souls","Âmes"],["oca","Notes d'ocarina"],["silver","Rubis d'argent"],["bosses","Boss"],["notes","Notes"]];
-const B=["settings","regions","paths","hints","fixed"];
+const GOALS=["Way of the Hero",...PATHS.map(p=>p[0])];
+const DUNG=["Deku Tree","Dodongo's Cavern","Jabu Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Shadow Temple","Spirit Temple","Bottom of the Well","Ice Cavern","Gerudo Training Ground","Ganon's Castle"];
+const BOSS=["Gohma","King Dodongo","Barinade","Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova"];
+const REWARDS=["Kokiri Emerald","Goron Ruby","Zora Sapphire","Light Medallion","Forest Medallion","Fire Medallion","Water Medallion","Shadow Medallion","Spirit Medallion"];
+const SHOPS=["Kokiri Shop","Market Bazaar (child)","Kakariko Bazaar (adult)","Market Potion Shop (child)","Kakariko Potion Shop (adult)","Bombchu Shop","Zora Shop","Goron Shop","Medigoron","Carpet Merchant"];
+const ENTRIES=[["Intérieurs et grottes",INTERIORS],["Passages entre zones",ENT_FROM]];
+const DEST=[["",["Nothing interesting"]],["Zones",REGIONS],["Lieux",INTERIORS]];
+const KD5=KEYDUNG.slice(0,5);
+const KEYS=[...KEYDUNG.map(d=>"Small Key ("+d+")"),...KEYDUNG.map(d=>"Key Ring ("+d+")"),...KD5.map(d=>"Key Ring and Boss Key ("+d+")"),...KD5.map(d=>"Boss Key ("+d+")"),"Boss Key (Ganon's Castle)"];
+const SOULS=[...SOULS_BOSS.map(x=>x+" Soul"),...SOULS_AREA.map(x=>x+" Souls"),...SOULS_ENEMY.map(x=>x+" Soul")];
+const ALWAYS={"Standard": ["House of Skulltula 30", "House of Skulltula 40", "House of Skulltula 50", "Biggoron", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Ocarina of Time", "Sheik in Kakariko"], "Tournoi Fr": ["House of Skulltula 10", "House of Skulltula 20", "House of Skulltula 30", "House of Skulltula 40", "House of Skulltula 50", "Biggoron", "Frogs Ocarina Game", "Sheik in Kakariko", "Ocarina of Time"], "RSL": ["House of Skulltula 30", "House of Skulltula 40", "House of Skulltula 50", "Biggoron", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Ocarina of Time", "Sheik in Kakariko"], "Mix Pool": ["Biggoron", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Deku Theater Mask of Truth", "House of Skulltula 20", "Link's House Cow"], "Coop": ["House of Skulltula 30", "Biggoron", "Death Mountain Crater Deku Scrub", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Ocarina of Time", "Sheik in Kakariko"], "League": ["House of Skulltula 30", "House of Skulltula 40", "House of Skulltula 50", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Biggoron", "Ocarina of Time", "Sheik in Kakariko"], "Allsanity": ["House of Skulltula 20", "House of Skulltula 30", "Death Mountain Crater Deku Scrub", "Frogs Ocarina Game", "Deku Theater Skull Mask", "Ocarina of Time", "Sheik in Kakariko", "Link's House Cow"]};
+const ACHECKS=[...new Set([...Object.values(ALWAYS).flat(),...CHECKS])];
+
+// option lists: arrays, or [[group,[...]],...] for optgroups
+const O={ZONE:REGIONS,LOC:[["Zones",REGIONS],["Checks",CHECKS]],CHK:ACHECKS,GOAL:GOALS,ITEM:ITEMS,DUAL:DUALS,DUNG,BOSS,SONG:SONGS,REWARD:REWARDS,SHOP:SHOPS,BROOM:BROOMS,ENTRY:ENTRIES,DEST,KEY:KEYS,SOUL:[["Boss",SOULS_BOSS.map(x=>x+" Soul")],["Régions",SOULS_AREA.map(x=>x+" Souls")],["Ennemis",SOULS_ENEMY.map(x=>x+" Soul")]],OCA:OCA.map(x=>"Ocarina "+x),SILVER,MQ:["MQ","Vanilla"]};
+
+// blocks: c = columns [key,label,options|"num"|"text",weight]
+const BL=[
+ ["path","Path / Way of the Hero",[["z","Zone / check","LOC",1.4],["g","Path","GOAL",1],["i1","Item 1","ITEM",1],["i2","Item 2","ITEM",1],["i3","Item 3","ITEM",1]],{wide:1,start:3}],
+ ["barren","Barren",[["z","Zone","ZONE",1]],{start:2}],
+ ["always","Always",[["c","Check","CHK",1.2],["i","Item","ITEM",1]],{}],
+ ["sometimes","Sometimes",[["c","Check","LOC",1.2],["i","Item","ITEM",1]],{start:2}],
+ ["duals","Duals",[["d","Dual","DUAL",1.4],["i1","Item 1","ITEM",1],["i2","Item 2","ITEM",1]],{start:1}],
+ ["ic","Important checks",[["z","Zone","ZONE",1.4],["n","Nombre","num",.6]],{start:2}],
+ ["spawns","Spawns",[["k","","fixed",1],["z","Lieu","DEST",1.4]],{fixed:["Spawn enfant","Spawn adulte"]}],
+ ["la","Light Arrows",[["z","Lieu","LOC",1]],{start:1,one:1}],
+ ["items","Objets → lieu",[["i","Objet","ITEM",1],["z","Lieu","LOC",1.4]],{start:2}],
+ ["songs","Chants",[["s","Chant","SONG",1],["z","Lieu","LOC",1.4]],{start:2}],
+ ["rewards","Récompenses",[["r","Récompense","REWARD",1],["z","Lieu","LOC",1.4]],{start:2}],
+ ["erd","ER donjons",[["a","Dans","DUNG",1],["b","C'est","DUNG",1]],{start:2}],
+ ["mq","Donjons MQ",[["a","Donjon","DUNG",1],["b","Version","MQ",.7]],{start:1}],
+ ["broom","Salles de boss",[["a","Salle","BROOM",1],["b","Boss","BOSS",1]],{start:2}],
+ ["ent","Entrées",[["a","Entrée","ENTRY",1.2],["b","Mène à","DEST",1]],{wide:1,start:3}],
+ ["shops","Shops",[["a","Shop","SHOP",1],["i","Objet","ITEM",1],["p","Prix","num",.5]],{start:2}],
+ ["keys","Clés",[["a","Clé","KEY",1.2],["z","Lieu","LOC",1.2]],{start:2}],
+ ["souls","Âmes",[["a","Âme","SOUL",1.2],["z","Lieu","LOC",1.2]],{start:2}],
+ ["oca","Notes d'ocarina",[["a","Note","OCA",1],["z","Lieu","LOC",1.4]],{start:1}],
+ ["silver","Rubis d'argent",[["a","Rubis","SILVER",1.2],["z","Lieu","LOC",1.2]],{start:1}],
+ ["notes","Notes libres",[],{wide:1,text:1}]];
+const BLK=Object.fromEntries(BL.map(b=>[b[0],b]));
+
+// settings → blocks
+const SET=[
+ ["tgHints",[["path","Path / Way of the Hero","path",1],["barren","Barren (Foolish)","barren",1],["always","Always","always",1],["sometimes","Sometimes","sometimes",1],["duals","Duals","duals"],["ic","Important checks (League)","ic"],["la","Indice des Light Arrows","la"]]],
+ ["tgRando",[["spawns","Spawns aléatoires","spawns"],["songs","Chants mélangés","songs"],["rewards","Récompenses de donjons mélangées","rewards"],["erd","ER donjons","erd"],["mq","Donjons MQ","mq"],["broom","Salles de boss mélangées","broom"],["ent","Entrées mélangées (Mix Pool, intérieurs, grottes)","ent"],["shops","Shopsanity","shops"],["keys","Keysanity / trousseaux","keys"],["souls","Âmes d'ennemis","souls"],["oca","Notes d'ocarina","oca"],["silver","Rubis d'argent","silver"]]],
+ ["tgGame",[["items","Suivi des objets trouvés","items"],["players","Deux joueurs (Com, Coop, Multi)",null],["notes","Notes libres","notes"]]]];
+const CORE=["path","barren","always","sometimes","notes"];
+const P=(on,p,a)=>({on:[...CORE,...on],p,a});
 const PRESETS={
- "Standard":{m:[...B,"items","dungeons","notes"]},
- "Tournoi Fr":{m:[...B,"entrances","notes"]},
- "League":{m:[...B,"dungeons","notes"]},
- "RSL":{m:[...B,"items","songs","rewards","dungeons","shops","entrances","souls","bosses","notes"]},
- "Mix Pool":{m:[...B,"shops","rewards","dungeons","entrances","notes"]},
- "Coop":{m:[...B,"items","songs","dungeons","shops","notes"],p:1},
- "Multi":{m:[...B,"items","dungeons","notes"],p:1,a:"Standard"},
- "Allsanity":{m:[...B,"shops","rewards","dungeons","entrances","keys","souls","oca","silver","notes"]},
- "Com Standard":{m:[...B,"items","dungeons","notes"],p:1,a:"Standard"},
- "Com Tournoi Fr":{m:[...B,"entrances","notes"],p:1,a:"Tournoi Fr"},
- "Com RSL":{m:[...B,"songs","rewards","dungeons","entrances","notes"],p:1,a:"RSL"},
- "Com Mix Pool":{m:[...B,"rewards","dungeons","entrances","notes"],p:1,a:"Mix Pool"},
- "Perso":{m:["regions","hints","notes"]}};
+ "Standard":P(["duals","spawns","erd","items","la"]),
+ "Tournoi Fr":P(["duals","ent"]),
+ "League":P(["duals","ic","spawns","mq"]),
+ "RSL":P(["spawns","songs","erd","broom","ent","shops","souls"]),
+ "Mix Pool":P(["duals","spawns","rewards","broom","ent","shops"]),
+ "Coop":P(["items","erd","songs","shops","la"],1),
+ "Multi":P(["duals","spawns","erd","items","la"],1,"Standard"),
+ "Allsanity":P(["duals","spawns","rewards","broom","ent","shops","keys","souls","oca","silver"]),
+ "Com Standard":P(["duals","spawns","erd","la"],1,"Standard"),
+ "Com Tournoi Fr":P(["duals","ent"],1,"Tournoi Fr"),
+ "Com RSL":P(["spawns","songs","erd","broom","ent"],1,"RSL"),
+ "Com Mix Pool":P(["duals","spawns","rewards","broom","ent"],1,"Mix Pool"),
+ "Perso":P([])};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});
 const LS="ootnotes.v1";
+const nrow=()=>({id:uid()});
 
-function blank(preset,name){
- const p=PRESETS[preset]||PRESETS.Standard,al=ALWAYS[p.a||preset]||[];
- return {id:uid(),v:2,name:name||(preset+" "+today()),preset,modules:[...p.m],players:!!p.p,created:Date.now(),updated:Date.now(),
-  settings:"",p1:"",p2:"",regions:{},hints:al.map(a=>({t:"always",a,b:"",done:false})),
-  fixed:["Spawn enfant","Spawn adulte","LA (Ganondorf)"].map(k=>({k,v:"",done:false})),
-  items:{},songs:{},rewardsAt:{},dung:{},shops:{},ent:{},keys:{},have:[],notes:""};
+function seedRows(s){
+ for(const [k,,,o] of BL){
+  const cur=s.b[k]||(s.b[k]=[]);
+  if(o.fixed){o.fixed.forEach(f=>{if(!cur.some(r=>r.k===f))cur.push({...nrow(),k:f})});continue}
+  if(k==="always"){if(!cur.length){const al=ALWAYS[(PRESETS[s.preset]||{}).a||s.preset]||ALWAYS.Standard;al.forEach(c=>cur.push({...nrow(),c}))}continue}
+  if(o.text)continue;
+  while(cur.length<(o.start||0))cur.push(nrow());
+ }
+}
+function blank(preset){
+ const p=PRESETS[preset]||PRESETS.Standard;
+ const s={id:uid(),v:3,name:preset+" "+today(),preset,on:[...p.on],players:!!p.p,created:Date.now(),updated:Date.now(),stext:"",p1:"",p2:"",b:{},notes:""};
+ seedRows(s);return s;
 }
 function migrate(s){
- if(s.v>=2)return s;
- s.v=2;s.settings=s.settings||"";s.p1=s.p1||"";s.p2=s.p2||"";s.items=s.items||{};s.rewardsAt=s.rewardsAt||{};s.dung=s.dung||{};s.shops=s.shops||{};s.ent=s.ent||{};
- s.hints=[...(s.checks||[]).map(r=>({t:"other",...r})),...(s.duals||[]).map(r=>({t:"dual",...r}))];
- (s.entrances||[]).forEach(r=>{if(r.a)s.ent[r.a]=r.b||""});
- const map={checks:"hints",duals:"hints"};s.modules=[...new Set((s.modules||[]).map(m=>map[m]||m).filter(m=>MODS.some(x=>x[0]===m)))];
- if(!s.modules.includes("settings"))s.modules.unshift("settings");
- delete s.checks;delete s.duals;delete s.entrances;delete s.rewards;
- return s;
+ if(s.v>=3)return s;
+ const n=blank(s.preset&&PRESETS[s.preset]?s.preset:"Standard");
+ n.id=s.id;n.name=s.name||n.name;n.created=s.created||n.created;n.updated=s.updated||Date.now();n.notes=s.notes||"";n.stext=s.settings||"";n.p1=s.p1||"";n.p2=s.p2||"";n.players=!!s.players;
+ const R=s.regions||{},path=[],bar=[];
+ Object.entries(R).forEach(([z,r])=>{if(r.barren)bar.push({...nrow(),z});else if(r.woth||(r.paths||[]).length){const it=r.items||[];(r.paths?.length?r.paths:["WotH"]).forEach(g=>path.push({...nrow(),z,g,i1:it[0]||"",i2:it[1]||"",i3:it[2]||""}))}});
+ if(path.length)n.b.path=path;if(bar.length)n.b.barren=bar;
+ const H=s.hints||[];
+ const al=H.filter(h=>h.t==="always"&&h.a).map(h=>({...nrow(),c:h.a,i:h.b||"",done:h.done}));if(al.length)n.b.always=al;
+ const so=H.filter(h=>(h.t==="sometimes"||h.t==="other")&&h.a).map(h=>({...nrow(),c:h.a,i:h.b||""}));if(so.length)n.b.sometimes=so;
+ const du=H.filter(h=>h.t==="dual"&&h.a).map(h=>{const [a,b]=(h.b||"").split(/\s+-\s+/);return {...nrow(),d:h.a,i1:a||"",i2:b||""}});if(du.length)n.b.duals=du;
+ const en=Object.entries(s.ent||{}).filter(([,v])=>v).map(([a,b])=>({...nrow(),a,b}));if(en.length)n.b.ent=en;
+ seedRows(n);return n;
 }
 
 let S={sessions:{},cur:null};
-let undo=[],mode="edit",db=null,uidUser=null,dirty=new Set(),saveT=null,editing=null;
+let undo=[],db=null,uidUser=null,dirty=new Set(),saveT=null;
 try{const raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
-Object.values(S.sessions||{}).forEach(migrate);
+S.sessions=S.sessions||{};Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));
 const hot=window.claude?.hot;
 if(!S.cur||!S.sessions[S.cur]){const s=blank("Standard");S.sessions[s.id]=s;S.cur=s.id}
 const cur=()=>S.sessions[S.cur];
 
 function snapshot(){undo.push(JSON.stringify(cur()));if(undo.length>60)undo.shift()}
 function touch(){const s=cur();s.updated=Date.now();dirty.add(s.id);persist()}
-function change(fn,rr=true){snapshot();fn(cur());touch();if(rr)render()}
+function change(fn){snapshot();fn(cur());touch();render()}
 function persist(){
  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
  hot?.snapshot?.(()=>({S}));
@@ -315,201 +247,101 @@ function persist(){
 }
 async function flush(){
  if(!db||!uidUser){$("status").textContent="Sauvegardé dans ce navigateur";return}
- const ids=[...dirty];dirty.clear();
- $("status").textContent="Sauvegarde…";
- try{
-  for(const id of ids){const s=S.sessions[id];const ref=db.doc("data/users/"+uidUser+"/"+id);
-   if(s)await ref.set(JSON.parse(JSON.stringify(s)));else await ref.delete()}
-  $("status").textContent="Sauvegardé";
- }catch(e){ids.forEach(i=>dirty.add(i));$("status").textContent="Échec de sauvegarde, gardé dans ce navigateur"}
+ const ids=[...dirty];dirty.clear();$("status").textContent="Sauvegarde…";
+ try{for(const id of ids){const s=S.sessions[id];const ref=db.doc("data/users/"+uidUser+"/"+id);if(s)await ref.set(JSON.parse(JSON.stringify(s)));else await ref.delete()}$("status").textContent="Sauvegardé"}
+ catch(e){ids.forEach(i=>dirty.add(i));$("status").textContent="Échec de sauvegarde, gardé dans ce navigateur"}
 }
 
-const fill=(id,arr)=>$(id).innerHTML=arr.map(v=>`<option value="${esc(v)}">`).join("");
-fill("dl-items",ITEMS);fill("dl-checks",CHECKS);fill("dl-duals",DUALS);fill("dl-loc",[...REGIONS,...CHECKS]);
-fill("dl-to",ENT_TO.map(x=>x.length<=8&&x===x.toLowerCase()?x.toUpperCase():x));fill("dl-dung",DUNGEONS);fill("dl-boss",BOSSES.slice(0,8));
 $("preset").innerHTML=Object.keys(PRESETS).map(p=>`<option>${esc(p)}</option>`).join("");
-
-const reg=n=>cur().regions[n]||{};
-const plSel=(v,attr)=>`<select ${attr} aria-label="Joueur"><option value="">—</option>${["J1","J2","J1+J2"].map(o=>`<option${v===o?" selected":""}>${o}</option>`).join("")}</select>`;
+const optCache={};
+function opts(key,val){
+ const src=O[key],has=v=>(Array.isArray(src[0])?src.some(g=>g[1].includes(v)):src.includes(v));
+ const base=optCache[key]||(optCache[key]=Array.isArray(src[0])?src.map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(v=>`<option>${esc(v)}</option>`).join("")}</optgroup>`).join(""):src.map(v=>`<option>${esc(v)}</option>`).join(""));
+ const extra=val&&!has(val)?`<option selected>${esc(val)}</option>`:"";
+ return `<option value="">—</option>${extra}${val&&has(val)?base.replace(`<option>${esc(val)}</option>`,`<option selected>${esc(val)}</option>`):base}<option value="__other">Autre…</option>`;
+}
+const PL=["J1","J2","J1+J2"];
+function cell(r,[k,l,t],bk){
+ const a=`data-b="${bk}" data-id="${esc(r.id)}" data-f="${k}" aria-label="${esc(l||k)}"`;
+ if(t==="fixed")return `<span class="fixed">${esc(r[k])}</span>`;
+ if(t==="num")return `<input ${a} inputmode="numeric" value="${esc(r[k])}" placeholder="${esc(l)}">`;
+ if(t==="text"||r["_"+k])return `<input ${a} value="${esc(r[k])}" placeholder="${esc(l)}">`;
+ return `<select ${a}>${opts(t,r[k]||"")}</select>`;
+}
+function tmpl(cols,pl){return cols.map(c=>`minmax(0,${c[3]}fr)`).join(" ")+(pl?" minmax(0,.6fr)":"")+" auto"}
 function render(){
- const s=cur();
+ const s=cur(),on=new Set(s.on);
  const list=Object.values(S.sessions).sort((a,b)=>b.created-a.created);
  $("sess").innerHTML=list.map(x=>`<option value="${esc(x.id)}"${x.id===s.id?" selected":""}>${esc(x.name)}</option>`).join("");
- if(!PRESETS[s.preset])$("preset").insertAdjacentHTML("beforeend",`<option>${esc(s.preset)}</option>`);
- $("preset").value=s.preset;
- const on=new Set(s.modules);
- document.querySelectorAll("[data-m]").forEach(el=>{el.hidden=!on.has(el.dataset.m)});
- $("m-songs").hidden=!(on.has("songs")||on.has("rewards"));
+ $("preset").value=PRESETS[s.preset]?s.preset:"Perso";
+ SET.forEach(([box,items])=>$(box).innerHTML=items.map(([id,l,b,core])=>`<label${core?' class="core"':""}><input type="checkbox" data-set="${id}"${(id==="players"?s.players:on.has(b))?" checked":""}> ${esc(l)}</label>`).join(""));
  $("playersBox").hidden=!s.players;
- $("nav").innerHTML=MODS.filter(([k])=>on.has(k)).map(([k,l])=>`<a href="#m-${k}">${esc(l)}</a>`).join("");
- renderRegions();renderPaths();renderHints();renderFixed();renderKV();renderDung();renderEnt();renderKeys();renderChips();
- for(const id of["settings","notes","p1","p2"])if(document.activeElement!==$(id))$(id).value=s[id]||"";
+ $("cfgSum").textContent="· "+(s.preset||"Perso");
+ const vis=BL.filter(b=>on.has(b[0]));
+ $("nav").innerHTML=`<a href="#cfg">Settings</a>`+vis.map(b=>`<a href="#b-${b[0]}">${esc(b[1])}</a>`).join("");
+ $("blocks").innerHTML=vis.map(([k,t,cols,o])=>{
+  if(o.text)return `<section class="block wide" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2></div><textarea id="notes" placeholder="Routing, trucs à vérifier…">${esc(s.notes)}</textarea></section>`;
+  const rows=s.b[k]||[],pl=s.players,tc=tmpl(cols,pl);
+  const head=`<div class="cols" style="grid-template-columns:${tc}">${cols.map(c=>`<span>${esc(c[1])}</span>`).join("")}${pl?"<span>Joueur</span>":""}<span></span></div>`;
+  const body=rows.map(r=>`<div class="r${r.done?" done":""}" data-row="${esc(r.id)}" style="grid-template-columns:${tc}">${cols.map(c=>cell(r,c,k)).join("")}${pl?`<select data-b="${k}" data-id="${esc(r.id)}" data-f="pl" aria-label="Joueur"><option value="">—</option>${PL.map(p=>`<option${r.pl===p?" selected":""}>${p}</option>`).join("")}</select>`:""}<span class="act"><button class="ic${r.done?" on":""}" data-act="done" data-b="${k}" data-id="${esc(r.id)}" aria-label="Fait" title="Fait">✓</button>${o.fixed||o.one?"":`<button class="ic" data-act="del" data-b="${k}" data-id="${esc(r.id)}" aria-label="Supprimer" title="Supprimer">✕</button>`}</span></div>`).join("");
+  return `<section class="block${o.wide?" wide":""}" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2>${o.fixed||o.one?"":`<button data-add="${k}">+ Ligne</button>`}</div>${head}${body||`<p class="empty">Aucune ligne.</p>`}</section>`}).join("");
+ for(const id of["stext","p1","p2"])if(document.activeElement!==$(id))$(id).value=s[id]||"";
+ if(hot?.data?.cfgOpen!=null&&!render.did){$("cfg").open=hot.data.cfgOpen;render.did=1}
  doFind();
 }
-function renderRegions(){
- const M=[["edit","Éditer"],["woth","WotH +1"],["barren","Barren"],["done","Vidée"],...PATHS.map(([c])=>["p:"+c,c])];
- $("modes").innerHTML=M.map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${esc(l)}</button>`).join("");
- $("grid").innerHTML=REGIONS.map(n=>{const r=reg(n);const cls=[r.woth?"woth":"",r.barren?"barren":"",r.done?"done":""].join(" ");
-  const tags=[r.woth?`<span class="tag">WotH ×${r.woth}</span>`:"",r.ic!=null&&r.ic!==""?`<span class="tag">IC ${esc(r.ic)}</span>`:"",r.pl?`<span class="tag">${esc(r.pl)}</span>`:"",...(r.paths||[]).map(p=>`<span class="tag p">${esc(p)}</span>`),...(r.items||[]).map(i=>`<span class="tag">${esc(i)}</span>`)].join("");
-  return `<button class="tile ${cls}" data-r="${esc(n)}"><b>${esc(n)}</b>${tags?`<span class="tags">${tags}</span>`:""}${r.note?`<small>${esc(r.note)}</small>`:""}</button>`}).join("");
-}
-function renderPaths(){
- const s=cur();
- $("paths").innerHTML=PATHS.map(([c,l])=>{
-  const rs=REGIONS.filter(n=>(reg(n).paths||[]).map(String).includes(c)).map(n=>{const it=reg(n).items||[];return n+(it.length?" ("+it.join(", ")+")":"")});
-  s.hints.filter(h=>h.t==="path"&&h.g===c&&h.a).forEach(h=>rs.push(h.a+(h.b?" ("+h.b+")":"")));
-  return `<div class="path"><b>${esc(c)}</b><div>${rs.length?esc(rs.join(" · ")):`<span>${esc(l)}</span>`}</div></div>`}).join("");
-}
-function renderHints(){
- const s=cur(),pl=s.players;
- $("hints").innerHTML=TYPES.map(([t,l])=>{
-  const rows=s.hints.map((r,i)=>[r,i]).filter(([r])=>r.t===t);
-  if(t==="other"&&!rows.length)return `<div class="grp"><div class="gh"><h3>${l}</h3><button data-add="${t}">Ajouter</button></div></div>`;
-  const ph=t==="dual"?"Dual":"Check",lst=t==="dual"?"dl-duals":"dl-checks";
-  return `<div class="grp"><div class="gh"><h3>${l}</h3><button data-add="${t}">Ajouter</button></div><div class="rows">${rows.length?rows.map(([r,i])=>`<div class="rowx${pl?" pl":""}${r.done?" isdone":""}" data-k="hints" data-i="${i}">
-   <input data-f="a" list="${lst}" value="${esc(r.a)}" placeholder="${ph}" aria-label="${ph}">
-   ${t==="path"?`<div style="display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px"><select data-f="g" aria-label="Path">${PATHS.map(([c])=>`<option${r.g===c?" selected":""}>${c}</option>`).join("")}</select><input data-f="b" list="dl-items" value="${esc(r.b)}" placeholder="Objet" aria-label="Objet"></div>`:`<input data-f="b" list="dl-items" value="${esc(r.b)}" placeholder="${t==="dual"?"x - x":"Objet"}" aria-label="Objet">`}
-   ${pl?plSel(r.pl,'data-f="pl"'):""}
-   <button class="ic${r.done?" on":""}" data-act="done" aria-label="Fait" title="Fait">✓</button>
-   <button class="ic" data-act="del" aria-label="Supprimer" title="Supprimer">✕</button></div>`).join(""):`<p class="empty">Rien pour l'instant.</p>`}</div></div>`}).join("");
-}
-function renderFixed(){
- const pl=cur().players;
- $("fixed").innerHTML=cur().fixed.map((r,i)=>`<div class="rowx${pl?" pl":""}${r.done?" isdone":""}" data-k="fixed" data-i="${i}">
-  <input data-f="k" value="${esc(r.k)}" aria-label="Indice"><input data-f="v" list="dl-loc" value="${esc(r.v)}" placeholder="Réponse" aria-label="Réponse">
-  ${pl?plSel(r.pl,'data-f="pl"'):""}
-  <button class="ic${r.done?" on":""}" data-act="done" aria-label="Fait">✓</button><button class="ic" data-act="del" aria-label="Supprimer">✕</button></div>`).join("");
-}
-function kv(arr,obj,key,list,ph){return arr.map(n=>`<label for="${key}-${esc(n)}">${esc(n)}</label><input id="${key}-${esc(n)}" data-map="${key}" data-n="${esc(n)}" ${list?`list="${list}"`:""} value="${esc(obj[n])}" placeholder="${ph}">`).join("")}
-function renderKV(){
- const s=cur();
- $("items").innerHTML=ITEMS.filter(x=>x!=="x").map(n=>`<div class="ent${s.items[n]?" set":""}"><label for="items-${esc(n)}">${esc(n)}</label><input id="items-${esc(n)}" data-map="items" data-n="${esc(n)}" list="dl-loc" value="${esc(s.items[n])}" placeholder="Lieu"></div>`).join("");
- $("songs").innerHTML=kv(SONGS,s.songs,"songs","dl-loc","Lieu");
- $("rewards").innerHTML=kv(REWARDS,s.rewardsAt,"rewardsAt","dl-loc","Lieu");
- $("shops").innerHTML=SHOPS.map(n=>`<div class="ent${s.shops[n]?" set":""}"><label for="shops-${esc(n)}">${esc(n)}</label><input id="shops-${esc(n)}" data-map="shops" data-n="${esc(n)}" value="${esc(s.shops[n])}" placeholder="Objets et prix"></div>`).join("");
-}
-function renderDung(){
- const s=cur();
- $("dungeons").innerHTML=DUNGEONS.map(d=>{const v=s.dung[d]||{};return `<div class="card"><div class="l"><b style="flex:1">${esc(d)}</b><button class="chip" data-dg="${esc(d)}" data-x="mq" aria-pressed="${!!v.mq}">MQ</button></div>
-  <input data-dung="${esc(d)}" data-f="is" list="dl-dung" value="${esc(v.is)}" placeholder="C'est…" aria-label="${esc(d)} mène à">
-  ${BOSSDUNG.includes(d)?`<input data-dung="${esc(d)}" data-f="boss" list="dl-boss" value="${esc(v.boss)}" placeholder="Boss de la salle" aria-label="Boss ${esc(d)}">`:""}</div>`}).join("");
-}
-function renderEnt(){
- const s=cur(),q=$("entFilter").value.trim().toLowerCase();
- $("entrances").innerHTML=ENT_GROUPS.map(([g,re])=>{
-  const es=ENTRIES.filter(e=>re.test(e)&&(!q||e.toLowerCase().includes(q)||g.toLowerCase().includes(q)||String(s.ent[e]||"").toLowerCase().includes(q)));
-  if(!es.length)return "";
-  const n=es.filter(e=>s.ent[e]).length;
-  return `<div class="grp"><div class="gh"><h3>${esc(g)} <span class="hint">${n}/${es.length}</span></h3></div><div class="ents">${es.map(e=>{const v=s.ent[e]||"";return `<div class="ent${v?/^x$/i.test(v)?" x":" set":""}"><label for="ent-${esc(e)}">${esc(e)}</label><input id="ent-${esc(e)}" data-map="ent" data-n="${esc(e)}" list="dl-to" value="${esc(v)}"></div>`}).join("")}</div></div>`}).join("")||`<p class="empty">Aucune entrée ne correspond.</p>`;
-}
-function renderKeys(){
- const k=cur().keys;
- $("keys").innerHTML=KEYDUNG.map(d=>{const v=k[d]||{};return `<div class="card key"><b>${esc(d)}</b><div class="l">
-  <button class="ic" data-key="${esc(d)}" data-d="-1" aria-label="Moins">−</button><output>${v.n||0}</output><button class="ic" data-key="${esc(d)}" data-d="1" aria-label="Plus">+</button>
-  <button class="chip" data-kf="${esc(d)}" data-x="ring" aria-pressed="${!!v.ring}">Trousseau</button>${d==="GTG"||d==="BOTW"?"":`<button class="chip" data-kf="${esc(d)}" data-x="bk" aria-pressed="${!!v.bk}">BK</button>`}</div></div>`}).join("");
-}
-function renderChips(){
- const h=new Set(cur().have);
- const ch=(pre,arr)=>arr.map(n=>`<button class="chip" data-have="${esc(pre+n)}" aria-pressed="${h.has(pre+n)}">${esc(n)}</button>`).join("");
- $("soulsBoss").innerHTML=ch("sb:",SOULS_BOSS);$("soulsArea").innerHTML=ch("sa:",SOULS_AREA);$("soulsEnemy").innerHTML=ch("se:",SOULS_ENEMY);
- $("oca").innerHTML=ch("oc:",OCA);$("silver").innerHTML=ch("sv:",SILVER);$("bosses").innerHTML=ch("bo:",BOSSES);
-}
+const row=(s,b,id)=>(s.b[b]||[]).find(r=>r.id===id);
 
 function doFind(){
  const q=$("find").value.trim().toLowerCase();
  document.querySelectorAll(".match").forEach(e=>e.classList.remove("match"));
  if(!q){$("found").innerHTML="";return}
- const s=cur(),out=[],has=v=>String(v||"").toLowerCase().includes(q);
- for(const n of REGIONS){const r=reg(n);if(has(n)||(r.items||[]).some(has)||has(r.note)){if(Object.keys(r).length||has(n))out.push(`${n}${r.items?.length?" : "+r.items.join(", "):""}${r.barren?" (barren)":""}${r.woth?" (WotH ×"+r.woth+")":""}${(r.paths||[]).length?" (path "+r.paths.join(" ")+")":""}`);document.querySelector(`.tile[data-r="${CSS.escape(n)}"]`)?.classList.add("match")}}
- s.hints.forEach((r,i)=>{if(has(r.a)||has(r.b)){out.push(`${(TYPES.find(t=>t[0]===r.t)||[,""])[1]} ${r.a||"?"} → ${r.b||"?"}${r.pl?" ("+r.pl+")":""}`);document.querySelector(`.rowx[data-k="hints"][data-i="${i}"]`)?.classList.add("match")}});
- s.fixed.forEach(r=>{if(r.v&&(has(r.k)||has(r.v)))out.push(`${r.k} → ${r.v}`)});
- [["items","Objet"],["songs","Chant"],["rewardsAt","Récompense"],["shops","Shop"],["ent","Entrée"]].forEach(([k,l])=>Object.entries(s[k]||{}).forEach(([a,b])=>{if(b&&(has(a)||has(b)))out.push(`${l} ${a} → ${b}`)}));
- Object.entries(s.dung).forEach(([d,v])=>{if((v.is||v.boss||v.mq)&&(has(d)||has(v.is)||has(v.boss)))out.push(`Donjon ${d}${v.is?" → "+v.is:""}${v.boss?" (boss "+v.boss+")":""}${v.mq?" MQ":""}`)});
+ const s=cur(),out=[];
+ for(const [k,t,cols] of BL){(s.b[k]||[]).forEach(r=>{const vals=cols.map(c=>r[c[0]]).filter(Boolean);if(vals.length>(BLK[k][3].fixed?1:0)&&vals.some(v=>String(v).toLowerCase().includes(q))){out.push(`${t} : ${vals.join(" → ")}${r.pl?" ("+r.pl+")":""}`);document.querySelector(`[data-row="${CSS.escape(r.id)}"]`)?.classList.add("match")}})}
+ if(s.notes.toLowerCase().includes(q))out.push("Notes libres");
  $("found").innerHTML=out.length?out.slice(0,14).map(t=>`<div>${esc(t)}</div>`).join(""):`<div>Rien de noté pour « ${esc(q)} ».</div>`;
 }
-
-function openRegion(n){
- editing=n;const r=reg(n);$("dTitle").textContent=n;
- $("dPaths").innerHTML=PATHS.map(([c,l])=>`<button class="chip" data-p="${c}" title="${esc(l)}" aria-pressed="false">${c}</button>`).join("");
- $("dItems").value=(r.items||[]).join(", ");$("dNote").value=r.note||"";$("dIc").value=r.ic??"";$("dPl").value=r.pl||"";$("dPlBox").hidden=!cur().players;
- softDlg();$("dlg").showModal();
-}
-function softDlg(){const r=reg(editing);$("dWoth").textContent=r.woth||0;$("dBarren").setAttribute("aria-pressed",!!r.barren);$("dDone").setAttribute("aria-pressed",!!r.done);$("dPaths").querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",(r.paths||[]).includes(b.dataset.p)))}
-const empty=r=>!r.woth&&!r.barren&&!r.done&&!(r.paths||[]).length&&!(r.items||[]).length&&!r.note&&(r.ic==null||r.ic==="")&&!r.pl;
-const setReg=(n,fn)=>change(s=>{const r=s.regions[n]||(s.regions[n]={});fn(r);if(empty(r))delete s.regions[n]});
-const togglePath=(r,c)=>{const p=new Set(r.paths||[]);p.has(c)?p.delete(c):p.add(c);r.paths=PATHS.map(x=>x[0]).filter(x=>p.has(x));if(r.paths.length)r.barren=false};
-$("dPlus").onclick=()=>{setReg(editing,r=>{r.woth=(r.woth||0)+1;r.barren=false});softDlg()};
-$("dMinus").onclick=()=>{setReg(editing,r=>{r.woth=Math.max(0,(r.woth||0)-1)});softDlg()};
-$("dBarren").onclick=()=>{setReg(editing,r=>{r.barren=!r.barren;if(r.barren){r.woth=0;r.paths=[]}});softDlg()};
-$("dDone").onclick=()=>{setReg(editing,r=>{r.done=!r.done});softDlg()};
-$("dPaths").onclick=e=>{const c=e.target.closest("[data-p]")?.dataset.p;if(c){setReg(editing,r=>togglePath(r,c));softDlg()}};
-function saveDlgFields(){const n=editing;if(!n)return;const r=reg(n),items=$("dItems").value.split(",").map(x=>x.trim()).filter(Boolean),note=$("dNote").value.trim(),ic=$("dIc").value.trim(),pl=$("dPl").value;
- if(JSON.stringify([r.items||[],r.note||"",r.ic??"",r.pl||""])!==JSON.stringify([items,note,ic,pl]))setReg(n,r=>{r.items=items;r.note=note;r.ic=ic;r.pl=pl})}
-$("dReset").onclick=()=>{const n=editing;editing=null;change(s=>{delete s.regions[n]});$("dlg").close()};
-$("dClose").onclick=()=>$("dlg").close();
-$("dlg").addEventListener("close",()=>{saveDlgFields();editing=null});
-
-$("modes").onclick=e=>{const b=e.target.closest("[data-mode]");if(b){mode=b.dataset.mode;renderRegions()}};
-$("grid").onclick=e=>{const t=e.target.closest(".tile");if(!t)return;const n=t.dataset.r;
- if(mode==="edit")return openRegion(n);
- setReg(n,r=>{
-  if(mode==="woth"){r.woth=(r.woth||0)+1;r.barren=false}
-  else if(mode==="barren"){r.barren=!r.barren;if(r.barren){r.woth=0;r.paths=[]}}
-  else if(mode==="done")r.done=!r.done;
-  else if(mode.startsWith("p:"))togglePath(r,mode.slice(2));
- });
-};
-$("grid").oncontextmenu=e=>{const t=e.target.closest(".tile");if(t&&mode==="woth"){e.preventDefault();setReg(t.dataset.r,r=>{r.woth=Math.max(0,(r.woth||0)-1)})}};
-$("addFixed").onclick=()=>{change(s=>s.fixed.push({k:"",v:"",done:false}));$("fixed").querySelector(".rowx:last-child input")?.focus()};
-$("entFilter").oninput=renderEnt;
 
 const main=document.querySelector("main");
 main.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.add){const t=b.dataset.add;let idx;change(s=>{s.hints.push({t,a:"",b:"",g:t==="path"?PATHS[0][0]:undefined,done:false});idx=s.hints.length-1});document.querySelector(`.rowx[data-k="hints"][data-i="${idx}"] input`)?.focus();return}
- const row=b.closest(".rowx");
- if(row&&b.dataset.act){const k=row.dataset.k,i=+row.dataset.i;change(s=>{if(b.dataset.act==="del")s[k].splice(i,1);else s[k][i].done=!s[k][i].done});return}
- if(b.dataset.key){const d=b.dataset.key;change(s=>{const v=s.keys[d]||(s.keys[d]={});v.n=Math.max(0,(v.n||0)+ +b.dataset.d)});return}
- if(b.dataset.kf){const d=b.dataset.kf,x=b.dataset.x;change(s=>{const v=s.keys[d]||(s.keys[d]={});v[x]=!v[x]});return}
- if(b.dataset.dg){const d=b.dataset.dg;change(s=>{const v=s.dung[d]||(s.dung[d]={});v.mq=!v.mq});return}
- if(b.dataset.have){const h=b.dataset.have;change(s=>{const i=s.have.indexOf(h);i<0?s.have.push(h):s.have.splice(i,1)});return}
+ if(b.dataset.add){const k=b.dataset.add;let id;change(s=>{const r=nrow();id=r.id;(s.b[k]||(s.b[k]=[])).push(r)});document.querySelector(`[data-row="${id}"] select,[data-row="${id}"] input`)?.focus();return}
+ if(b.dataset.act){const {b:k,id}=b.dataset;change(s=>{const a=s.b[k],i=a.findIndex(r=>r.id===id);if(i<0)return;if(b.dataset.act==="del")a.splice(i,1);else a[i].done=!a[i].done})}
 });
 let focusSnap=false;
-document.addEventListener("focusin",e=>{if(e.target.matches("input,textarea,select"))focusSnap=false});
-function onField(e){
+document.addEventListener("focusin",()=>{focusSnap=false});
+main.addEventListener("change",e=>{
  const t=e.target,s=cur();
- if(t.closest("dialog")||t.id==="find"||t.id==="entFilter"||t.closest("header"))return;
- const row=t.closest(".rowx");
- const apply=()=>{
-  if(row&&t.dataset.f){s[row.dataset.k][+row.dataset.i][t.dataset.f]=t.value;return true}
-  if(t.dataset.map){const m=s[t.dataset.map]||(s[t.dataset.map]={});if(t.value)m[t.dataset.n]=t.value;else delete m[t.dataset.n];t.parentElement.classList?.toggle("set",!!t.value&&!/^x$/i.test(t.value));return true}
-  if(t.dataset.dung){const v=s.dung[t.dataset.dung]||(s.dung[t.dataset.dung]={});v[t.dataset.f]=t.value;return true}
-  if(["settings","notes","p1","p2"].includes(t.id)){s[t.id]=t.value;return true}
- };
+ if(t.dataset.set){const id=t.dataset.set;change(s=>{if(id==="players"){s.players=t.checked;return}const it=SET.flatMap(x=>x[1]).find(x=>x[0]===id),on=new Set(s.on);t.checked?on.add(it[2]):on.delete(it[2]);s.on=BL.map(b=>b[0]).filter(b=>on.has(b));seedRows(s);s.preset=Object.keys(PRESETS).find(p=>{const q=PRESETS[p];return q.on.length===s.on.length&&q.on.every(x=>s.on.includes(x))&&!!q.p===!!s.players})||"Perso"});return}
+ if(t.dataset.f&&t.tagName==="SELECT"){const {b:k,id,f}=t.dataset;
+  if(t.value==="__other"){change(s=>{const r=row(s,k,id);r[f]="";r["_"+f]=1});document.querySelector(`[data-row="${CSS.escape(id)}"] [data-f="${f}"]`)?.focus();return}
+  change(s=>{const r=row(s,k,id);if(r)r[f]=t.value});return}
+});
+main.addEventListener("input",e=>{
+ const t=e.target,s=cur();
+ if(t.tagName==="SELECT"||t.dataset.set)return;
  if(!focusSnap){snapshot();focusSnap=true}
- if(apply()){touch();if(e.type==="change"){if(row?.dataset.k==="hints"&&t.dataset.f==="g")renderPaths();renderPaths()}doFind()}
-}
-main.addEventListener("input",onField);main.addEventListener("change",onField);
+ if(t.dataset.f){const r=row(s,t.dataset.b,t.dataset.id);if(!r)return;r[t.dataset.f]=t.value}
+ else if(t.id==="notes")s.notes=t.value;
+ else if(["stext","p1","p2"].includes(t.id))s[t.id]=t.value;
+ else return;
+ touch();doFind();
+});
+$("cfg").addEventListener("toggle",()=>hot?.snapshot?.(()=>({S,cfgOpen:$("cfg").open})));
 
 $("find").oninput=doFind;
 $("sess").onchange=()=>{S.cur=$("sess").value;undo=[];persist();render()};
-$("preset").onchange=()=>change(s=>{const p=PRESETS[$("preset").value];s.preset=$("preset").value;s.modules=[...p.m];s.players=!!p.p;
- const al=ALWAYS[p.a||s.preset]||[],have=new Set(s.hints.filter(h=>h.t==="always").map(h=>h.a));
- if(!s.hints.some(h=>h.t==="always"&&h.b))s.hints=[...al.map(a=>({t:"always",a,b:"",done:false})),...s.hints.filter(h=>h.t!=="always")];
-});
-$("new").onclick=()=>{const s=blank($("preset").value||"Standard");S.sessions[s.id]=s;S.cur=s.id;undo=[];dirty.add(s.id);persist();render();window.scrollTo(0,0)};
+$("preset").onchange=()=>change(s=>{const name=$("preset").value,p=PRESETS[name];if(s.name.startsWith(s.preset+" ")&&/ \d\d\/\d\d$/.test(s.name))s.name=name+s.name.slice(s.preset.length);s.preset=name;if(name==="Perso")return;s.on=[...p.on];s.players=!!p.p;
+ if(!(s.b.always||[]).some(r=>r.i)){s.b.always=[]}seedRows(s)});
+$("new").onclick=()=>{const s=blank($("preset").value||"Standard");S.sessions[s.id]=s;S.cur=s.id;undo=[];dirty.add(s.id);persist();render();scrollTo(0,0)};
 $("undo").onclick=doUndo;
 function doUndo(){const prev=undo.pop();if(!prev)return;const s=JSON.parse(prev);S.sessions[s.id]=s;S.cur=s.id;dirty.add(s.id);persist();render()}
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!e.target.matches("input,textarea")){e.preventDefault();doUndo()}});
 
 let delArm=false;
-$("opts").onclick=()=>{const s=cur();$("oName").value=s.name;$("oPlayers").checked=!!s.players;delArm=false;$("oConfirm").hidden=true;
- $("oMods").innerHTML=MODS.map(([k,l])=>`<label><input type="checkbox" data-mod="${k}"${s.modules.includes(k)?" checked":""}> ${esc(l)}</label>`).join("");$("optDlg").showModal()};
+$("seedOpts").onclick=()=>{$("oName").value=cur().name;delArm=false;$("oConfirm").hidden=true;$("optDlg").showModal()};
 $("oName").onchange=()=>change(s=>{s.name=$("oName").value.trim()||s.name});
-$("oPlayers").onchange=()=>change(s=>{s.players=$("oPlayers").checked});
-$("oMods").onchange=e=>{const k=e.target.dataset.mod;if(!k)return;change(s=>{const m=new Set(s.modules);e.target.checked?m.add(k):m.delete(k);s.modules=MODS.map(x=>x[0]).filter(x=>m.has(x))})};
 $("oClose").onclick=()=>$("optDlg").close();
-$("oDup").onclick=()=>{const c=JSON.parse(JSON.stringify(cur()));c.id=uid();c.name=c.name+" (copie)";c.created=Date.now();S.sessions[c.id]=c;S.cur=c.id;dirty.add(c.id);persist();render();$("optDlg").close()};
+$("oDup").onclick=()=>{const c=JSON.parse(JSON.stringify(cur()));c.id=uid();c.name+=" (copie)";c.created=Date.now();S.sessions[c.id]=c;S.cur=c.id;dirty.add(c.id);persist();render();$("optDlg").close()};
 $("oDel").onclick=()=>{if(!delArm){delArm=true;$("oConfirm").hidden=false;return}
  const id=S.cur;delete S.sessions[id];dirty.add(id);
  const rest=Object.values(S.sessions).sort((a,b)=>b.created-a.created);
@@ -517,14 +349,12 @@ $("oDel").onclick=()=>{if(!delArm){delArm=true;$("oConfirm").hidden=false;return
  undo=[];persist();render();$("optDlg").close()};
 
 addEventListener("claude:export",e=>{const s=cur(),rows=[];
- REGIONS.forEach(n=>{const r=reg(n);if(Object.keys(r).length)rows.push({Type:"Région",Lieu:n,Contenu:[r.woth?"WotH ×"+r.woth:"",r.barren?"Barren":"",(r.paths||[]).join(" "),(r.items||[]).join(", "),r.ic!=null&&r.ic!==""?"IC "+r.ic:"",r.note||""].filter(Boolean).join(" · "),Fait:r.done?"oui":""})});
- s.hints.forEach(r=>rows.push({Type:(TYPES.find(t=>t[0]===r.t)||[,""])[1],Lieu:r.a,Contenu:(r.g?r.g+" ":"")+(r.b||"")+(r.pl?" ("+r.pl+")":""),Fait:r.done?"oui":""}));
- s.fixed.forEach(r=>rows.push({Type:"Fixe",Lieu:r.k,Contenu:r.v,Fait:r.done?"oui":""}));
- [["items","Objet"],["songs","Chant"],["rewardsAt","Récompense"],["shops","Shop"],["ent","Entrée"]].forEach(([k,l])=>Object.entries(s[k]||{}).forEach(([a,b])=>rows.push({Type:l,Lieu:a,Contenu:b,Fait:""})));
- e.detail?.setRows?.("#grid",rows)});
+ for(const [k,t,cols] of BL)(s.b[k]||[]).forEach(r=>{const v=cols.map(c=>r[c[0]]).filter(Boolean);if(v.length)rows.push({Bloc:t,Note:v.join(" → "),Joueur:r.pl||"",Fait:r.done?"oui":""})});
+ if(s.notes)rows.push({Bloc:"Notes libres",Note:s.notes,Joueur:"",Fait:""});
+ e.detail?.setRows?.("#blocks",rows)});
 
 render();
-hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;Object.values(S.sessions).forEach(migrate);render()}});
+hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));render()}});
 
 (async()=>{
  try{
@@ -538,7 +368,7 @@ hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;Object.values(S
   for(const doc of snap.docs){const r=doc.data();if(!r?.id)continue;const l=S.sessions[r.id];
    if(!l||(r.updated||0)>(l.updated||0)){S.sessions[r.id]=migrate(JSON.parse(JSON.stringify(r)));changed=true}}
   const remote=new Set(snap.docs.map(x=>x.data()?.id));
-  Object.keys(S.sessions).forEach(k=>{if(!remote.has(k))dirty.add(k)});
+  Object.keys(S.sessions).forEach(k=>{if(!remote.has(k)||S.sessions[k].v!==3)dirty.add(k)});
   if(changed){if(!S.sessions[S.cur])S.cur=Object.keys(S.sessions)[0];try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};render()}
   flush();
  }catch(e){$("status").textContent="Sauvegardé dans ce navigateur"}
