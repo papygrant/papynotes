@@ -6,8 +6,8 @@
 
 /* ---------- thème ---------- */
 @theme static {
-  --font-sans: Inter, system-ui, sans-serif;
-  --font-display: Marcellus, Georgia, serif;
+  --font-sans: Aptos, "Segoe UI", system-ui, sans-serif;
+  --font-display: Aptos, "Segoe UI", system-ui, sans-serif;
 
   /* or de l'outil (#e2b93b en 400), couleur principale de Nuxt UI (voir vite.config.ts) */
   --color-gold-50: #fdf9ea;
@@ -151,6 +151,20 @@ h2 {
 
 .r.done > * {
   opacity: 0.45;
+}
+
+/* ✕ de fin de ligne : visible seulement au survol de la ligne */
+.r {
+  position: relative;
+}
+
+.r .row-delete {
+  opacity: 0;
+}
+
+.r:hover .row-delete,
+.r .row-delete:focus-visible {
+  opacity: 1;
 }
 
 /* ligne trouvée par la recherche */

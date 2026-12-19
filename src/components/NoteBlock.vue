@@ -31,7 +31,7 @@ function columnWidth(column: BlockDefinition["columns"][number]): string {
 }
 const gridColumns = computed(() =>
   props.block.columns.map(columnWidth).join(" ")
-  + (props.seed.twoPlayers ? " 72px" : ""));
+  + (props.seed.twoPlayers ? " 72px" : "") + " 24px");
 
 // déplacer un bloc : maintenir son titre et le lâcher sur un autre bloc
 const dropHere = ref(false);

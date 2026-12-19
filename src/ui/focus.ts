@@ -10,7 +10,9 @@ function cellSelector(rowId: string, columnKey?: string): string {
 export async function focusCell(rowId: string, columnKey?: string, options: { scroll?: boolean; inputOnly?: boolean } = {}): Promise<void> {
   await nextTick();
   const selector = options.inputOnly && columnKey ? `[data-row="${CSS.escape(rowId)}"] input[data-column="${CSS.escape(columnKey)}"]` : cellSelector(rowId, columnKey);
-  const element = document.querySelector<HTMLElement>(selector);
+  const found = document.querySelector<HTMLElement>(selector);
+  // une case menu est un bloc qui contient son champ
+  const element = found && !found.matches("input, select, button, textarea") ? found.querySelector<HTMLElement>("input") || found : found;
   if (options.scroll) element?.scrollIntoView({ block: "nearest" });
   element?.focus();
 }

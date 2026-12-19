@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Menu d'une cellule : liste avec recherche. Taper un nom absent de la liste
-// propose « Ajouter » : il rejoint la liste pour les fois suivantes.
+// Menu d'une cellule : champ avec suggestions. La liste ne s'ouvre que quand on
+// écrit (ou avec la flèche). Taper un nom absent de la liste propose « Ajouter » :
+// il rejoint la liste pour les fois suivantes.
 import { computed } from "vue";
 import { isGrouped, optionsFor } from "../domain/options";
 import { notebook } from "../stores/notebook";
@@ -19,6 +20,6 @@ const items = computed<MenuItem[] | MenuItem[][]>(() => {
 </script>
 
 <template>
-  <USelectMenu :model-value="value || undefined" :items="items" size="xs" placeholder="—" :search-input="{ placeholder: 'Chercher ou ajouter…' }"
+  <UInputMenu :model-value="value || undefined" :items="items" size="xs" placeholder="—" :open-on-click="false" :open-on-focus="false"
     :clear="{ 'aria-label': 'Effacer' }" create-item :ui="{ content: 'min-w-64' }" @update:model-value="emit('choose', ($event as string | null) || '')" @create="emit('create', $event)" />
 </template>
