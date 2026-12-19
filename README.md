@@ -13,7 +13,7 @@ Une page HTML statique, sans dépendance ni étape de build : GitHub Pages sert 
 - Les objets se choisissent par icône (sprites du dossier `icons/`, sinon pictogramme dessiné), nom au survol.
 - Recherche « Où est… », annuler, colonne J1/J2 pour deux joueurs.
 
-Sur GitHub Pages, les seeds sont gardées dans le navigateur (localStorage) : elles ne passent pas d'un appareil à l'autre. Hébergée comme Artifact Claude, la page les enregistre aussi sur le compte de l'utilisateur.
+La seed en cours n'est pas enregistrée : elle reste dans l'onglet (sessionStorage, pour survivre à un rechargement) et disparaît à sa fermeture. Les fiches et les ajouts aux listes sont gardés dans le navigateur (localStorage) ; hébergée comme Artifact Claude, la page les enregistre aussi sur le compte de l'utilisateur.
 
 ## Organisation du code
 
@@ -41,6 +41,6 @@ Ajouter un lieu, un check ou un objet : une ligne dans `js/data/lists.js`.
 Ajouter un bloc : une entrée dans `js/data/blocks.js` (il apparaît dans Settings, « + Ajouter un bloc » et la recherche).
 Ajouter une fiche : une entrée dans `js/data/presets.js`.
 
-Les seeds déjà enregistrées gardent leurs clés : identifiants de blocs, champs des colonnes, noms des fiches et des listes. Ne les renomme pas sans ajouter une migration dans `store.js`.
+Les fiches enregistrées gardent leurs clés : identifiants de blocs, champs des colonnes, noms des fiches et des listes. Ne les renomme pas sans ajouter une migration dans `store.js`.
 
 Les scripts sont des modules JavaScript : pour tester en local, lance un petit serveur (`python3 -m http.server` dans le dossier) au lieu d'ouvrir `index.html` directement.

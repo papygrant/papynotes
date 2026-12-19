@@ -1,7 +1,11 @@
 // État de l'application et enregistrement dans le navigateur.
 //
-// Format enregistré (localStorage "ootnotes.v1", et sur le compte quand la
-// page tourne comme Artifact Claude) :
+// Enregistré (localStorage "ootnotes.v1", et sur le compte quand la page tourne
+// comme Artifact Claude) : seulement les fiches et les ajouts aux listes.
+// La seed en cours n'est pas enregistrée : elle vit dans l'onglet
+// (sessionStorage "ootnotes.seed", pour survivre à un rechargement) et
+// disparaît quand on ferme l'onglet.
+// En mémoire :
 //   S = { sessions: {id: seed}, cur: id de la seed en cours,
 //         templates: {nom: fiche}, custom: {source: [saisies libres]}, tplUpdated }
 //   seed  = { id, v: 3, name, preset, on: [blocs affichés], players, created, updated,
@@ -105,7 +109,11 @@ export const hot = window.claude?.hot;
 let afterPersist = () => {};
 export const onPersist = f => { afterPersist = f };
 
-export function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S)) } catch (e) {} }
+export const SS = "ootnotes.seed";
+export function saveLocal() {
+  try { localStorage.setItem(LS, JSON.stringify({ templates: S.templates, custom: S.custom, tplUpdated: S.tplUpdated })) } catch (e) {}
+  try { sessionStorage.setItem(SS, JSON.stringify(cur())) } catch (e) {}
+}
 export function persist() {
   saveLocal();
   hot?.snapshot?.(() => ({ S }));
@@ -114,12 +122,13 @@ export function persist() {
 export function touch() {
   const s = cur();
   s.updated = Date.now();
-  pending.seeds.add(s.id);
   persist();
 }
 
 // ---------- chargement ----------
-try { const raw = localStorage.getItem(LS); if (raw) S = JSON.parse(raw) } catch (e) {}
-S.sessions = S.sessions || {}; S.templates = S.templates || {}; S.custom = S.custom || {}; S.tplUpdated = S.tplUpdated || 0;
-Object.keys(S.sessions).forEach(k => S.sessions[k] = migrate(S.sessions[k]));
+try { const raw = localStorage.getItem(LS); if (raw) { const o = JSON.parse(raw); S.templates = o.templates || {}; S.custom = o.custom || {}; S.tplUpdated = o.tplUpdated || 0 } } catch (e) {}
+S.sessions = {}; S.templates = S.templates || {}; S.custom = S.custom || {};
+try { const raw = sessionStorage.getItem(SS); if (raw) { const s = migrate(JSON.parse(raw)); S.sessions[s.id] = s; S.cur = s.id } } catch (e) {}
 if (!S.cur || !S.sessions[S.cur]) { const s = blank("Standard"); S.sessions[s.id] = s; S.cur = s.id }
+// les anciennes versions gardaient les seeds dans localStorage : on les retire
+saveLocal();
