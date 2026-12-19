@@ -6,9 +6,10 @@ Carnet de notes pour les seeds d'Ocarina of Time Randomizer ([ootrandomizer.com]
 
 Une seule page HTML (`index.html`) sans dépendance.
 
-- On choisit un type de notes (Standard, Tournoi Fr, League, RSL, Mix Pool, Coop, Multi, Allsanity, versions « Com ») ou « Perso ».
-- Chaque type coche des settings (spawns aléatoires, ER donjons, Mix Pool, shopsanity, keysanity, âmes…) et seuls les blocs correspondants s'affichent. Les settings restent modifiables pour chaque seed.
-- Chaque bloc se remplit ligne par ligne avec des menus déroulants de zones, checks, objets, boss et entrées (noms complets, sans abréviations). « Autre… » permet une saisie libre.
+- Tout tient sur un écran : blocs compacts en colonnes, défilement seulement dans les blocs très longs.
+- Fiches : Standard, Tournoi Fr, League, RSL, Mix Pool, Coop, Multi, Allsanity, versions « Com », fiche vierge. On ajoute ou retire des blocs et des lignes, puis « Enregistrer la fiche » garde la structure sous un nom (ou remplace une fiche existante, avec retour possible à l'original).
+- Settings à cocher : chaque setting affiche son bloc (spawns, ER donjons, Mix Pool, shopsanity, keysanity, âmes…).
+- Menus déroulants : zones pour les Paths, checks pour Always et Sometimes, noms des boss, objets… « Autre (texte libre)… » permet une saisie libre, et ce qui est saisi est ajouté aux listes pour la suite.
 - Recherche « Où est… », annuler, colonne J1/J2 pour deux joueurs.
 
 Sur GitHub Pages, les seeds sont gardées dans le navigateur (localStorage) : elles ne passent pas d'un appareil à l'autre. Hébergée comme Artifact Claude, la page les enregistre aussi sur le compte de l'utilisateur.

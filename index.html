@@ -4,112 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes de seed OoTR</title>
-<meta name="claude:search" content="Carnet de notes pour Ocarina of Time Randomizer, sur un fond sombre. On choisit un type de notes (Standard, Tournoi, League, RSL, Mix Pool, Coop, Allsanity) ou ses propres settings, et seuls les blocs utiles apparaissent : Path et WotH, Barren, Always, Sometimes, Duals, spawns, entrées, shops, clés, âmes. Chaque bloc se remplit ligne par ligne avec des menus déroulants de lieux, d'objets et de boss, comme une feuille de notes de tracker.">
+<meta name="claude:search" content="Carnet de notes compact pour Ocarina of Time Randomizer, sur un fond sombre, qui tient sur un seul écran. On choisit une fiche (Standard, Tournoi, League, RSL, Mix Pool, Coop, Allsanity, fiche vierge ou fiche enregistrée), on ajoute ou retire des blocs et des lignes, puis on enregistre la fiche sous un nom. Chaque bloc se remplit avec des menus déroulants de lieux, d'objets et de boss, comme une feuille de notes de tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;
---bg:#14151a;--panel:#1d1f26;--ink:#ece9e0;--mute:#9a9ca8;
---line:#2e313b;--band:#0d0e12;--bandink:#f1ede2;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--field:#111217}
+:root{color-scheme:dark;--bg:#14151a;--panel:#1d1f26;--ink:#ece9e0;--mute:#9a9ca8;--line:#2e313b;--band:#0d0e12;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--field:#111217;--h:30px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#23252d;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,select,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);width:100%}
-select{padding-right:4px}
-textarea{min-height:90px;resize:vertical}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--band);color:var(--bandink);padding-block:18px 14px}
-header .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-header .top{justify-content:space-between;margin-bottom:12px}
-header select,header input{background:#16171d;border-color:#353844}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:22px;white-space:nowrap}h2{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:var(--h);padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#23252d;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#4a4e5c}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input,select,textarea{min-height:var(--h);padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--field);width:100%}
+textarea{resize:vertical}
 .gold{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:600}
-#status{font-size:13px;color:#a9abb6}
-#sess{flex:1 1 220px;max-width:340px}
-#preset{flex:0 1 200px}
-#find{flex:1 1 200px}
-.found{margin-top:8px;font-size:14px}
-.found:empty{display:none}
-.found div{padding:4px 0;border-top:1px solid #353844}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:10px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--panel)}
-[hidden]{display:none!important}
-.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
-details.cfg{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-details.cfg summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
-details.cfg summary::after{content:"▾";color:var(--mute)}
-details.cfg[open] summary::after{content:"▴"}
-.cfgbody{padding:0 16px 16px;display:grid;gap:16px}
-.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px}
-.toggles label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
-.toggles input{width:20px;min-height:20px;flex:none;accent-color:var(--gold)}
-h3{font-size:15px;margin:0 0 6px;font-weight:600}
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;padding-block:20px}
-.block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start}
-.block.wide{grid-column:1/-1}
-.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
-.bh button{min-height:38px;font-size:14px}
-.cols,.r{display:grid;gap:6px;align-items:center}
-.cols{font-size:13px;color:var(--mute);padding:0 2px 4px}
-.r{padding:4px 0;border-top:1px solid var(--line)}
-.r.done>:not(.act){opacity:.5}
-.r .act{display:flex;gap:4px}
-.ic{width:40px;min-height:40px;padding:0;display:grid;place-items:center}
-.ic.on{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
-.r select,.r input{min-height:40px;padding:6px 8px}
-.fixed{font-size:15px;font-weight:600;padding-inline:4px}
-.empty{color:var(--mute);font-size:14px;padding:6px 2px}
-.match{box-shadow:0 0 0 2px var(--red);border-radius:10px}
-@media(max-width:600px){.cols{display:none}.r{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r>:first-child{grid-column:1/-1}.r .act{grid-column:1/-1;justify-content:flex-end}}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);width:min(460px,calc(100% - 24px));padding:18px}
+header{background:var(--band);padding:8px max(10px,1.5vw);display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:relative;z-index:6}
+header select{background:#16171d;border-color:#353844;width:auto;max-width:230px}
+#findBox{position:relative;flex:1 1 180px;max-width:320px;margin-left:auto}
+#found{position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#found:empty{display:none}
+#found div{padding:4px 0;border-top:1px solid var(--line)}#found div:first-child{border:0}
+#status{font-size:12px;color:var(--mute);white-space:nowrap}
+main{flex:1;overflow:auto;padding:10px max(10px,1.5vw)}
+.blocks{columns:4 300px;column-gap:10px}
+.block{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;display:inline-block;width:100%}
+.block.wide{column-span:all;display:block}
+.bh{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.bh h2{flex:1}
+.bh button{min-height:26px;padding:0 8px;font-size:13px}
+.rows{max-height:42vh;overflow:auto}
+.cols,.r{display:grid;gap:4px;align-items:center}
+.cols{font-size:12px;color:var(--mute);padding-bottom:2px}
+.r{padding:1px 0}
+.r.done>:not(.act){opacity:.45}
+.r .act{display:flex;gap:2px}
+.ic{width:28px;min-height:28px;padding:0;display:grid;place-items:center;font-size:12px;background:transparent;border-color:transparent;color:var(--mute)}
+.ic:hover{border-color:var(--line);color:var(--ink)}
+.ic.on{background:var(--gold);color:var(--goldink)}
+.fixed{font-weight:600;padding-inline:2px}
+.empty{color:var(--mute);padding:2px}
+.match{outline:2px solid var(--red);border-radius:8px}
+.addb{display:flex;gap:6px;align-items:center;break-inside:avoid;margin-bottom:10px}
+.addb select{width:auto}
+#notes{min-height:70px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);width:min(760px,calc(100% - 24px));padding:16px;max-height:90vh}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog .act2{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.act2{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:12px}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+h3{font-size:14px;margin:12px 0 4px;font-weight:600}
+.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
+.toggles label{display:flex;gap:8px;align-items:center;min-height:30px}
+.toggles input{width:16px;min-height:16px;flex:none;accent-color:var(--gold)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+@media(max-width:700px){:root{--h:40px}body{font-size:15px}main{overflow:visible}body{display:block}.rows{max-height:none}.cols{display:none}.r{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:6px 0;border-top:1px solid var(--line)}.r>:first-child{grid-column:1/-1}.r .act{grid-column:1/-1;justify-content:flex-end}.ic{width:40px;min-height:40px}#findBox{max-width:none;margin:0;flex-basis:100%}}
 </style>
 </head>
 <body>
 <header>
- <div class="wrap">
-  <div class="row top"><h1>Notes de seed</h1><span id="status">Sauvegarde locale</span></div>
-  <div class="row">
-   <select id="sess" aria-label="Seed en cours"></select>
-   <select id="preset" aria-label="Type de notes"></select>
-   <button id="new" class="gold">Nouvelle seed</button>
-   <button id="seedOpts">Seed</button>
-   <button id="undo" title="Annuler (Ctrl+Z)">Annuler</button>
-  </div>
-  <div class="row" style="margin-top:10px"><input id="find" type="search" placeholder="Où est… (objet, lieu, boss)" aria-label="Rechercher"></div>
-  <div id="found" class="found" aria-live="polite"></div>
- </div>
+ <h1>Notes de seed</h1>
+ <select id="sess" aria-label="Seed en cours" title="Seed en cours"></select>
+ <select id="preset" aria-label="Fiche" title="Fiche"></select>
+ <button id="new" class="gold">Nouvelle seed</button>
+ <button id="saveTpl" title="Enregistrer les blocs et les lignes comme fiche">Enregistrer la fiche</button>
+ <button id="openCfg">Settings</button>
+ <button id="seedOpts">Seed</button>
+ <button id="undo" title="Annuler (Ctrl+Z)">Annuler</button>
+ <span id="status" title="Tes seeds et tes fiches sont enregistrées dans ce navigateur.">Sauvegarde locale</span>
+ <div id="findBox"><input id="find" type="search" placeholder="Où est… (objet, lieu, boss)" aria-label="Rechercher"><div id="found" aria-live="polite"></div></div>
 </header>
-<nav class="scroll wrap" id="nav"></nav>
-<main class="wrap">
- <details class="cfg" id="cfg">
-  <summary><span>Settings de la seed <span class="hint" id="cfgSum"></span></span></summary>
-  <div class="cfgbody">
-   <p class="hint" style="margin:0">Coche les settings de ta seed : les blocs de notes correspondants apparaissent. Choisir un type de notes en haut coche les settings habituels de ce type.</p>
-   <div><h3>Indices</h3><div class="toggles" id="tgHints"></div></div>
-   <div><h3>Randomisation</h3><div class="toggles" id="tgRando"></div></div>
-   <div><h3>Partie</h3><div class="toggles" id="tgGame"></div></div>
-   <div class="players" id="playersBox"><div><label class="hint" for="p1">Nom de J1</label><input id="p1"></div><div><label class="hint" for="p2">Nom de J2</label><input id="p2"></div></div>
-   <div><label class="hint" for="stext">Résumé des settings</label><textarea id="stext" placeholder="Ex. 6 Med Bridge / Blue Fire Arrows / 3 Cuccos / CAMC / 4 Foolish à ToT" style="margin-top:6px"></textarea></div>
-  </div>
- </details>
+<main>
  <div class="blocks" id="blocks"></div>
- <p class="hint" id="where" style="padding-block:6px 24px">Tes seeds sont enregistrées dans ce navigateur.</p>
 </main>
 
-<dialog id="optDlg">
+<dialog id="cfgDlg">
+ <h2>Settings de la seed</h2>
+ <p class="hint">Coche les settings de ta seed : les blocs correspondants apparaissent. Pour garder ce choix la prochaine fois, utilise « Enregistrer la fiche ».</p>
+ <h3>Indices</h3><div class="toggles" id="tgHints"></div>
+ <h3>Randomisation</h3><div class="toggles" id="tgRando"></div>
+ <h3>Partie</h3><div class="toggles" id="tgGame"></div>
+ <div class="two" id="playersBox" style="margin-top:8px"><div><label class="hint" for="p1">Nom de J1</label><input id="p1"></div><div><label class="hint" for="p2">Nom de J2</label><input id="p2"></div></div>
+ <div style="margin-top:8px"><label class="hint" for="stext">Résumé des settings</label><textarea id="stext" rows="2" placeholder="Ex. 6 Med Bridge / Blue Fire Arrows / 3 Cuccos / CAMC / 4 Foolish à ToT"></textarea></div>
+ <div class="act2"><button class="gold" data-close>OK</button></div>
+</dialog>
+
+<dialog id="tplDlg" style="width:min(440px,calc(100% - 24px))">
+ <h2>Enregistrer la fiche</h2>
+ <p class="hint">La fiche garde les blocs affichés et les lignes de chaque bloc (checks Always, objets, entrées…), sans les réponses de cette seed.</p>
+ <div style="margin-top:10px"><label class="hint" for="tplName">Nom de la fiche</label><input id="tplName" list="dl-tpl" style="margin-top:4px"></div>
+ <p class="hint" id="tplWarn" hidden>Une fiche porte déjà ce nom : elle sera remplacée.</p>
+ <div class="act2"><button id="tplDel" hidden></button><button data-close>Annuler</button><button id="tplOk" class="gold">Enregistrer</button></div>
+ <p class="hint" id="tplConfirm" hidden>Touche encore pour confirmer.</p>
+</dialog>
+
+<dialog id="optDlg" style="width:min(440px,calc(100% - 24px))">
  <h2>Seed</h2>
- <div style="margin-top:14px"><label class="hint" for="oName">Nom</label><input id="oName" style="margin-top:6px"></div>
- <div class="act2"><button id="oDel">Supprimer la seed</button><button id="oDup">Dupliquer</button><button id="oClose" class="gold">OK</button></div>
+ <div style="margin-top:10px"><label class="hint" for="oName">Nom</label><input id="oName" style="margin-top:4px"></div>
+ <div class="act2"><button id="oDel">Supprimer la seed</button><button id="oDup">Dupliquer</button><button class="gold" data-close>OK</button></div>
  <p id="oConfirm" class="hint" hidden>Touche encore « Supprimer » pour confirmer.</p>
 </dialog>
+<datalist id="dl-tpl"></datalist>
 
 <script>
 {
@@ -130,7 +127,7 @@ const INTERIORS=["Kokiri Forest: Link's House","Kokiri Forest: Mido's House","Ko
 const ENT_FROM=["Kokiri Forest to Lost Woods","Kokiri Forest to Lost Woods Bridge","Lost Woods Bridge to Kokiri Forest","Lost Woods Bridge to Hyrule Field","Lost Woods to Kokiri Forest","Lost Woods to Goron City","Lost Woods to Sacred Forest Meadow","Lost Woods to Zora's River","Sacred Forest Meadow to Lost Woods","Hyrule Field to Market Entrance","Hyrule Field to Lon Lon Ranch","Hyrule Field to Kakariko","Hyrule Field to Zora's River","Hyrule Field to Lost Woods Bridge","Hyrule Field to Lake Hylia","Hyrule Field to Gerudo Valley","Lon Lon Ranch to Hyrule Field","Market to Hyrule Castle","Market to Market Entrance","Market to Temple of Time","Market Entrance to Hyrule Field","Market Entrance to Market","Temple of Time to Market","Hyrule Castle to Market","Kakariko to Hyrule Field","Kakariko to Death Mountain Trail","Kakariko to Graveyard","Graveyard to Kakariko","Death Mountain Trail to Kakariko","Death Mountain Trail to Death Mountain Crater","Death Mountain Trail to Goron City","Goron City to Death Mountain Trail","Goron City to Lost Woods","Goron City to Death Mountain Crater","Death Mountain Crater to Goron City","Death Mountain Crater to Death Mountain Trail","Zora's River to Hyrule Field","Zora's River to Lost Woods","Zora's River to Zora's Domain","Zora's Domain to Zora's River","Zora's Domain to Zora's Fountain","Zora's Domain to Lake Hylia","Zora's Fountain to Zora's Domain","Lake Hylia to Hyrule Field","Lake Hylia to Zora's Domain","Gerudo Valley to Hyrule Field","Gerudo Valley to Gerudo's Fortress","Gerudo Valley to Lake Hylia","Gerudo's Fortress to Gerudo Valley","Gerudo's Fortress to Haunted Wasteland","Haunted Wasteland to Gerudo's Fortress","Haunted Wasteland to Desert Colossus"];
 const ENT_TO=[];
 
-const GOALS=["Way of the Hero",...PATHS.map(p=>p[0])];
+const GOALS=["Way of the Hero","Gohma","King Dodongo","Barinade","Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova","Ganon","Rainbow Bridge"];
 const DUNG=["Deku Tree","Dodongo's Cavern","Jabu Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Shadow Temple","Spirit Temple","Bottom of the Well","Ice Cavern","Gerudo Training Ground","Ganon's Castle"];
 const BOSS=["Gohma","King Dodongo","Barinade","Phantom Ganon","Volvagia","Morpha","Bongo Bongo","Twinrova"];
 const REWARDS=["Kokiri Emerald","Goron Ruby","Zora Sapphire","Light Medallion","Forest Medallion","Fire Medallion","Water Medallion","Shadow Medallion","Spirit Medallion"];
@@ -144,41 +141,41 @@ const ALWAYS={"Standard": ["House of Skulltula 30", "House of Skulltula 40", "Ho
 const ACHECKS=[...new Set([...Object.values(ALWAYS).flat(),...CHECKS])];
 
 // option lists: arrays, or [[group,[...]],...] for optgroups
-const O={ZONE:REGIONS,LOC:[["Zones",REGIONS],["Checks",CHECKS]],CHK:ACHECKS,GOAL:GOALS,ITEM:ITEMS,DUAL:DUALS,DUNG,BOSS,SONG:SONGS,REWARD:REWARDS,SHOP:SHOPS,BROOM:BROOMS,ENTRY:ENTRIES,DEST,KEY:KEYS,SOUL:[["Boss",SOULS_BOSS.map(x=>x+" Soul")],["Régions",SOULS_AREA.map(x=>x+" Souls")],["Ennemis",SOULS_ENEMY.map(x=>x+" Soul")]],OCA:OCA.map(x=>"Ocarina "+x),SILVER,MQ:["MQ","Vanilla"]};
 
-// blocks: c = columns [key,label,options|"num"|"text",weight]
+const O={ZONE:REGIONS,LOC:[["Zones",REGIONS],["Checks",CHECKS]],CHK:ACHECKS,GOAL:GOALS,ITEM:ITEMS,DUAL:DUALS,DUNG,BOSS,SONG:SONGS,REWARD:REWARDS,SHOP:SHOPS,BROOM:BROOMS,ENTRY:ENTRIES,DEST,KEY:KEYS,SOUL:[["Boss",SOULS_BOSS.map(x=>x+" Soul")],["Régions",SOULS_AREA.map(x=>x+" Souls")],["Ennemis",SOULS_ENEMY.map(x=>x+" Soul")]],OCA:OCA.map(x=>"Ocarina "+x),SILVER,MQ:["MQ","Vanilla"]};
 const BL=[
- ["path","Path / Way of the Hero",[["z","Zone / check","LOC",1.4],["g","Path","GOAL",1],["i1","Item 1","ITEM",1],["i2","Item 2","ITEM",1],["i3","Item 3","ITEM",1]],{wide:1,start:3}],
+ ["path","Path / Way of the Hero",[["z","Zone","ZONE",1.4],["g","Boss","GOAL",1],["i1","Item 1","ITEM",1],["i2","Item 2","ITEM",1],["i3","Item 3","ITEM",1]],{wide:1,start:3}],
  ["barren","Barren",[["z","Zone","ZONE",1]],{start:2}],
- ["always","Always",[["c","Check","CHK",1.2],["i","Item","ITEM",1]],{}],
- ["sometimes","Sometimes",[["c","Check","LOC",1.2],["i","Item","ITEM",1]],{start:2}],
+ ["always","Always",[["c","Check","CHK",1.2],["i","Item","ITEM",1]],{start:2}],
+ ["sometimes","Sometimes",[["c","Check","CHK",1.2],["i","Item","ITEM",1]],{start:2}],
  ["duals","Duals",[["d","Dual","DUAL",1.4],["i1","Item 1","ITEM",1],["i2","Item 2","ITEM",1]],{start:1}],
- ["ic","Important checks",[["z","Zone","ZONE",1.4],["n","Nombre","num",.6]],{start:2}],
+ ["ic","Important checks",[["z","Zone","ZONE",1.4],["n","Nombre","num",.5]],{start:2}],
  ["spawns","Spawns",[["k","","fixed",1],["z","Lieu","DEST",1.4]],{fixed:["Spawn enfant","Spawn adulte"]}],
- ["la","Light Arrows",[["z","Lieu","LOC",1]],{start:1,one:1}],
+ ["la","Light Arrows",[["z","Lieu","LOC",1]],{start:1}],
  ["items","Objets → lieu",[["i","Objet","ITEM",1],["z","Lieu","LOC",1.4]],{start:2}],
  ["songs","Chants",[["s","Chant","SONG",1],["z","Lieu","LOC",1.4]],{start:2}],
  ["rewards","Récompenses",[["r","Récompense","REWARD",1],["z","Lieu","LOC",1.4]],{start:2}],
  ["erd","ER donjons",[["a","Dans","DUNG",1],["b","C'est","DUNG",1]],{start:2}],
- ["mq","Donjons MQ",[["a","Donjon","DUNG",1],["b","Version","MQ",.7]],{start:1}],
+ ["mq","Donjons MQ",[["a","Donjon","DUNG",1],["b","Version","MQ",.6]],{start:1}],
  ["broom","Salles de boss",[["a","Salle","BROOM",1],["b","Boss","BOSS",1]],{start:2}],
- ["ent","Entrées",[["a","Entrée","ENTRY",1.2],["b","Mène à","DEST",1]],{wide:1,start:3}],
- ["shops","Shops",[["a","Shop","SHOP",1],["i","Objet","ITEM",1],["p","Prix","num",.5]],{start:2}],
+ ["ent","Entrées",[["a","Entrée","ENTRY",1.2],["b","Mène à","DEST",1]],{start:3}],
+ ["shops","Shops",[["a","Shop","SHOP",1],["i","Objet","ITEM",1],["p","Prix","num",.45]],{start:2}],
  ["keys","Clés",[["a","Clé","KEY",1.2],["z","Lieu","LOC",1.2]],{start:2}],
  ["souls","Âmes",[["a","Âme","SOUL",1.2],["z","Lieu","LOC",1.2]],{start:2}],
  ["oca","Notes d'ocarina",[["a","Note","OCA",1],["z","Lieu","LOC",1.4]],{start:1}],
  ["silver","Rubis d'argent",[["a","Rubis","SILVER",1.2],["z","Lieu","LOC",1.2]],{start:1}],
- ["notes","Notes libres",[],{wide:1,text:1}]];
+ ["notes","Notes libres",[],{text:1}]];
 const BLK=Object.fromEntries(BL.map(b=>[b[0],b]));
-
-// settings → blocks
+// fields that belong to the fiche's structure (kept when saving a fiche)
+const STRUCT={always:["c"],duals:["d"],spawns:["k"],items:["i"],songs:["s"],rewards:["r"],erd:["a"],mq:["a"],broom:["a"],ent:["a"],shops:["a"],keys:["a"],souls:["a"],oca:["a"],silver:["a"]};
 const SET=[
- ["tgHints",[["path","Path / Way of the Hero","path",1],["barren","Barren (Foolish)","barren",1],["always","Always","always",1],["sometimes","Sometimes","sometimes",1],["duals","Duals","duals"],["ic","Important checks (League)","ic"],["la","Indice des Light Arrows","la"]]],
- ["tgRando",[["spawns","Spawns aléatoires","spawns"],["songs","Chants mélangés","songs"],["rewards","Récompenses de donjons mélangées","rewards"],["erd","ER donjons","erd"],["mq","Donjons MQ","mq"],["broom","Salles de boss mélangées","broom"],["ent","Entrées mélangées (Mix Pool, intérieurs, grottes)","ent"],["shops","Shopsanity","shops"],["keys","Keysanity / trousseaux","keys"],["souls","Âmes d'ennemis","souls"],["oca","Notes d'ocarina","oca"],["silver","Rubis d'argent","silver"]]],
- ["tgGame",[["items","Suivi des objets trouvés","items"],["players","Deux joueurs (Com, Coop, Multi)",null],["notes","Notes libres","notes"]]]];
+ ["tgHints",[["path","Path / Way of the Hero"],["barren","Barren (Foolish)"],["always","Always"],["sometimes","Sometimes"],["duals","Duals"],["ic","Important checks (League)"],["la","Indice des Light Arrows"]]],
+ ["tgRando",[["spawns","Spawns aléatoires"],["songs","Chants mélangés"],["rewards","Récompenses de donjons mélangées"],["erd","ER donjons"],["mq","Donjons MQ"],["broom","Salles de boss mélangées"],["ent","Entrées mélangées (Mix Pool, intérieurs, grottes)"],["shops","Shopsanity"],["keys","Keysanity / trousseaux"],["souls","Âmes d'ennemis"],["oca","Notes d'ocarina"],["silver","Rubis d'argent"]]],
+ ["tgGame",[["items","Suivi des objets trouvés"],["players","Deux joueurs (Com, Coop, Multi)"],["notes","Notes libres"]]]];
 const CORE=["path","barren","always","sometimes","notes"];
 const P=(on,p,a)=>({on:[...CORE,...on],p,a});
 const PRESETS={
+ "Fiche vierge":{on:[],p:0},
  "Standard":P(["duals","spawns","erd","items","la"]),
  "Tournoi Fr":P(["duals","ent"]),
  "League":P(["duals","ic","spawns","mq"]),
@@ -190,8 +187,7 @@ const PRESETS={
  "Com Standard":P(["duals","spawns","erd","la"],1,"Standard"),
  "Com Tournoi Fr":P(["duals","ent"],1,"Tournoi Fr"),
  "Com RSL":P(["spawns","songs","erd","broom","ent"],1,"RSL"),
- "Com Mix Pool":P(["duals","spawns","rewards","broom","ent"],1,"Mix Pool"),
- "Perso":P([])};
+ "Com Mix Pool":P(["duals","spawns","rewards","broom","ent"],1,"Mix Pool")};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -200,39 +196,48 @@ const today=()=>new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"2-di
 const LS="ootnotes.v1";
 const nrow=()=>({id:uid()});
 
+let S={sessions:{},cur:null,templates:{},tplUpdated:0};
+let undo=[],db=null,uidUser=null,dirty=new Set(),saveT=null,tplDirty=false;
+try{const raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
+S.sessions=S.sessions||{};S.templates=S.templates||{};S.custom=S.custom||{};S.tplUpdated=S.tplUpdated||0;
+
+// a fiche: {on, players, rows:{block:[structural rows]}}
+function getTpl(name){
+ const t=S.templates[name];if(t)return t;
+ const p=PRESETS[name]||PRESETS.Standard;
+ const al=ALWAYS[p.a||name];
+ return {on:[...p.on],players:!!p.p,rows:al?{always:al.map(c=>({c}))}:{}};
+}
+function tplFromSeed(s){
+ const rows={};
+ s.on.forEach(k=>{const rs=s.b[k];if(!rs||BLK[k][3].text)return;rows[k]=rs.map(r=>{const o={};(STRUCT[k]||[]).forEach(f=>{if(r[f]){o[f]=r[f];if(r["_"+f])o["_"+f]=1}});return o})});
+ return {on:[...s.on],players:!!s.players,rows};
+}
+const hasValues=(rs,k)=>(rs||[]).some(r=>Object.entries(r).some(([f,v])=>v&&f!=="id"&&f!=="done"&&f[0]!=="_"&&!(STRUCT[k]||[]).includes(f)));
 function seedRows(s){
- for(const [k,,,o] of BL){
+ for(const k of s.on){const [, , ,o]=BLK[k]||[];if(!o||o.text)continue;
   const cur=s.b[k]||(s.b[k]=[]);
   if(o.fixed){o.fixed.forEach(f=>{if(!cur.some(r=>r.k===f))cur.push({...nrow(),k:f})});continue}
-  if(k==="always"){if(!cur.length){const al=ALWAYS[(PRESETS[s.preset]||{}).a||s.preset]||ALWAYS.Standard;al.forEach(c=>cur.push({...nrow(),c}))}continue}
-  if(o.text)continue;
-  while(cur.length<(o.start||0))cur.push(nrow());
+  if(!cur.length)for(let i=0;i<(o.start||0);i++)cur.push(nrow());
  }
 }
-function blank(preset){
- const p=PRESETS[preset]||PRESETS.Standard;
- const s={id:uid(),v:3,name:preset+" "+today(),preset,on:[...p.on],players:!!p.p,created:Date.now(),updated:Date.now(),stext:"",p1:"",p2:"",b:{},notes:""};
- seedRows(s);return s;
+function applyTpl(s,name){
+ const t=getTpl(name);
+ s.preset=name;s.on=[...t.on];s.players=!!t.players;
+ for(const [k,rs] of Object.entries(t.rows||{}))if(!hasValues(s.b[k],k))s.b[k]=rs.map(r=>({...nrow(),...r}));
+ seedRows(s);
+}
+function blank(name){
+ const s={id:uid(),v:3,name:name+" "+today(),preset:name,on:[],players:false,created:Date.now(),updated:Date.now(),stext:"",p1:"",p2:"",b:{},notes:""};
+ applyTpl(s,name);return s;
 }
 function migrate(s){
- if(s.v>=3)return s;
- const n=blank(s.preset&&PRESETS[s.preset]?s.preset:"Standard");
- n.id=s.id;n.name=s.name||n.name;n.created=s.created||n.created;n.updated=s.updated||Date.now();n.notes=s.notes||"";n.stext=s.settings||"";n.p1=s.p1||"";n.p2=s.p2||"";n.players=!!s.players;
- const R=s.regions||{},path=[],bar=[];
- Object.entries(R).forEach(([z,r])=>{if(r.barren)bar.push({...nrow(),z});else if(r.woth||(r.paths||[]).length){const it=r.items||[];(r.paths?.length?r.paths:["WotH"]).forEach(g=>path.push({...nrow(),z,g,i1:it[0]||"",i2:it[1]||"",i3:it[2]||""}))}});
- if(path.length)n.b.path=path;if(bar.length)n.b.barren=bar;
- const H=s.hints||[];
- const al=H.filter(h=>h.t==="always"&&h.a).map(h=>({...nrow(),c:h.a,i:h.b||"",done:h.done}));if(al.length)n.b.always=al;
- const so=H.filter(h=>(h.t==="sometimes"||h.t==="other")&&h.a).map(h=>({...nrow(),c:h.a,i:h.b||""}));if(so.length)n.b.sometimes=so;
- const du=H.filter(h=>h.t==="dual"&&h.a).map(h=>{const [a,b]=(h.b||"").split(/\s+-\s+/);return {...nrow(),d:h.a,i1:a||"",i2:b||""}});if(du.length)n.b.duals=du;
- const en=Object.entries(s.ent||{}).filter(([,v])=>v).map(([a,b])=>({...nrow(),a,b}));if(en.length)n.b.ent=en;
- seedRows(n);return n;
+ if(s.v>=3){if(s.preset==="Perso")s.preset="Fiche vierge";return s}
+ const n=blank(PRESETS[s.preset]?s.preset:"Standard");
+ Object.assign(n,{id:s.id,name:s.name||n.name,created:s.created||n.created,updated:s.updated||Date.now(),notes:s.notes||"",stext:s.settings||"",p1:s.p1||"",p2:s.p2||"",players:!!s.players});
+ return n;
 }
-
-let S={sessions:{},cur:null};
-let undo=[],db=null,uidUser=null,dirty=new Set(),saveT=null;
-try{const raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
-S.sessions=S.sessions||{};Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));
+Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));
 const hot=window.claude?.hot;
 if(!S.cur||!S.sessions[S.cur]){const s=blank("Standard");S.sessions[s.id]=s;S.cur=s.id}
 const cur=()=>S.sessions[S.cur];
@@ -247,46 +252,65 @@ function persist(){
 }
 async function flush(){
  if(!db||!uidUser){$("status").textContent="Sauvegardé dans ce navigateur";return}
- const ids=[...dirty];dirty.clear();$("status").textContent="Sauvegarde…";
- try{for(const id of ids){const s=S.sessions[id];const ref=db.doc("data/users/"+uidUser+"/"+id);if(s)await ref.set(JSON.parse(JSON.stringify(s)));else await ref.delete()}$("status").textContent="Sauvegardé"}
- catch(e){ids.forEach(i=>dirty.add(i));$("status").textContent="Échec de sauvegarde, gardé dans ce navigateur"}
+ const ids=[...dirty];dirty.clear();const td=tplDirty;tplDirty=false;$("status").textContent="Sauvegarde…";
+ try{
+  for(const id of ids){const s=S.sessions[id];const ref=db.doc("data/users/"+uidUser+"/"+id);if(s)await ref.set(JSON.parse(JSON.stringify(s)));else await ref.delete()}
+  if(td)await db.doc("data/users/"+uidUser+"/_templates").set({kind:"templates",t:JSON.parse(JSON.stringify(S.templates)),c:JSON.parse(JSON.stringify(S.custom)),updated:S.tplUpdated});
+  $("status").textContent="Sauvegardé";
+ }catch(e){ids.forEach(i=>dirty.add(i));if(td)tplDirty=true;$("status").textContent="Échec de sauvegarde, gardé dans ce navigateur"}
 }
 
-$("preset").innerHTML=Object.keys(PRESETS).map(p=>`<option>${esc(p)}</option>`).join("");
 const optCache={};
+function srcOf(key){
+ const c=k=>S.custom[k]||[];
+ if(key==="LOC")return [["Zones",[...REGIONS,...c("ZONE")]],["Checks",[...CHECKS,...c("CHK")]],...(c("LOC").length?[["Ajoutés",c("LOC")]]:[])];
+ const b=O[key],x=c(key);if(!x.length)return b;
+ return Array.isArray(b[0])?[...b,["Ajoutés",x]]:[...b,...x];
+}
+function addCustom(key,v){
+ v=v.trim();if(!v||key==="num"||key==="fixed")return;
+ const all=srcOf(key),has=Array.isArray(all[0])?all.some(g=>g[1].includes(v)):all.includes(v);if(has)return;
+ (S.custom[key]||(S.custom[key]=[])).push(v);delete optCache[key];delete optCache.LOC;S.tplUpdated=Date.now();tplDirty=true;
+}
 function opts(key,val){
- const src=O[key],has=v=>(Array.isArray(src[0])?src.some(g=>g[1].includes(v)):src.includes(v));
- const base=optCache[key]||(optCache[key]=Array.isArray(src[0])?src.map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(v=>`<option>${esc(v)}</option>`).join("")}</optgroup>`).join(""):src.map(v=>`<option>${esc(v)}</option>`).join(""));
+ const src=srcOf(key),grp=Array.isArray(src[0]),has=v=>grp?src.some(g=>g[1].includes(v)):src.includes(v);
+ const base=optCache[key]||(optCache[key]=grp?src.map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(v=>`<option>${esc(v)}</option>`).join("")}</optgroup>`).join(""):src.map(v=>`<option>${esc(v)}</option>`).join(""));
  const extra=val&&!has(val)?`<option selected>${esc(val)}</option>`:"";
- return `<option value="">—</option>${extra}${val&&has(val)?base.replace(`<option>${esc(val)}</option>`,`<option selected>${esc(val)}</option>`):base}<option value="__other">Autre…</option>`;
+ return `<option value="">—</option>${extra}${val&&has(val)?base.replace(`<option>${esc(val)}</option>`,`<option selected>${esc(val)}</option>`):base}<option value="__other">Autre (texte libre)…</option>`;
 }
 const PL=["J1","J2","J1+J2"];
 function cell(r,[k,l,t],bk){
- const a=`data-b="${bk}" data-id="${esc(r.id)}" data-f="${k}" aria-label="${esc(l||k)}"`;
+ const a=`data-b="${bk}" data-id="${esc(r.id)}" data-f="${k}" aria-label="${esc(l||k)}" title="${esc(r[k]||l)}"`;
  if(t==="fixed")return `<span class="fixed">${esc(r[k])}</span>`;
  if(t==="num")return `<input ${a} inputmode="numeric" value="${esc(r[k])}" placeholder="${esc(l)}">`;
- if(t==="text"||r["_"+k])return `<input ${a} value="${esc(r[k])}" placeholder="${esc(l)}">`;
+ if(r["_"+k])return `<input ${a} data-t="${t}" value="${esc(r[k])}" placeholder="Texte libre">`;
  return `<select ${a}>${opts(t,r[k]||"")}</select>`;
 }
-function tmpl(cols,pl){return cols.map(c=>`minmax(0,${c[3]}fr)`).join(" ")+(pl?" minmax(0,.6fr)":"")+" auto"}
+const tmpl=(cols,pl)=>cols.map(c=>`minmax(0,${c[3]}fr)`).join(" ")+(pl?" minmax(0,.55fr)":"")+" auto";
+function tplOptions(){
+ const custom=Object.keys(S.templates).filter(n=>!PRESETS[n]).sort();
+ return [...Object.keys(PRESETS),...custom].map(n=>`<option value="${esc(n)}">${esc(n)}${S.templates[n]&&PRESETS[n]?" (modifiée)":""}</option>`).join("");
+}
 function render(){
  const s=cur(),on=new Set(s.on);
  const list=Object.values(S.sessions).sort((a,b)=>b.created-a.created);
  $("sess").innerHTML=list.map(x=>`<option value="${esc(x.id)}"${x.id===s.id?" selected":""}>${esc(x.name)}</option>`).join("");
- $("preset").value=PRESETS[s.preset]?s.preset:"Perso";
- SET.forEach(([box,items])=>$(box).innerHTML=items.map(([id,l,b,core])=>`<label${core?' class="core"':""}><input type="checkbox" data-set="${id}"${(id==="players"?s.players:on.has(b))?" checked":""}> ${esc(l)}</label>`).join(""));
+ $("preset").innerHTML=tplOptions()+(PRESETS[s.preset]||S.templates[s.preset]?"":`<option value="${esc(s.preset)}">${esc(s.preset)}</option>`);
+ $("preset").value=s.preset;
+ $("dl-tpl").innerHTML=Object.keys({...PRESETS,...S.templates}).map(n=>`<option value="${esc(n)}">`).join("");
+ SET.forEach(([box,items])=>$(box).innerHTML=items.map(([id,l])=>`<label><input type="checkbox" data-set="${id}"${(id==="players"?s.players:on.has(id))?" checked":""}> ${esc(l)}</label>`).join(""));
  $("playersBox").hidden=!s.players;
- $("cfgSum").textContent="· "+(s.preset||"Perso");
- const vis=BL.filter(b=>on.has(b[0]));
- $("nav").innerHTML=`<a href="#cfg">Settings</a>`+vis.map(b=>`<a href="#b-${b[0]}">${esc(b[1])}</a>`).join("");
+ const vis=BL.filter(b=>on.has(b[0])),hidden=BL.filter(b=>!on.has(b[0]));
+ const pl=s.players;
  $("blocks").innerHTML=vis.map(([k,t,cols,o])=>{
-  if(o.text)return `<section class="block wide" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2></div><textarea id="notes" placeholder="Routing, trucs à vérifier…">${esc(s.notes)}</textarea></section>`;
-  const rows=s.b[k]||[],pl=s.players,tc=tmpl(cols,pl);
-  const head=`<div class="cols" style="grid-template-columns:${tc}">${cols.map(c=>`<span>${esc(c[1])}</span>`).join("")}${pl?"<span>Joueur</span>":""}<span></span></div>`;
-  const body=rows.map(r=>`<div class="r${r.done?" done":""}" data-row="${esc(r.id)}" style="grid-template-columns:${tc}">${cols.map(c=>cell(r,c,k)).join("")}${pl?`<select data-b="${k}" data-id="${esc(r.id)}" data-f="pl" aria-label="Joueur"><option value="">—</option>${PL.map(p=>`<option${r.pl===p?" selected":""}>${p}</option>`).join("")}</select>`:""}<span class="act"><button class="ic${r.done?" on":""}" data-act="done" data-b="${k}" data-id="${esc(r.id)}" aria-label="Fait" title="Fait">✓</button>${o.fixed||o.one?"":`<button class="ic" data-act="del" data-b="${k}" data-id="${esc(r.id)}" aria-label="Supprimer" title="Supprimer">✕</button>`}</span></div>`).join("");
-  return `<section class="block${o.wide?" wide":""}" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2>${o.fixed||o.one?"":`<button data-add="${k}">+ Ligne</button>`}</div>${head}${body||`<p class="empty">Aucune ligne.</p>`}</section>`}).join("");
+  const ctl=`<button data-hide="${k}" title="Retirer ce bloc" aria-label="Retirer le bloc ${esc(t)}">✕</button>`;
+  if(o.text)return `<section class="block" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2>${ctl}</div><textarea id="notes" placeholder="Routing, trucs à vérifier…">${esc(s.notes)}</textarea></section>`;
+  const rows=s.b[k]||[],tc=tmpl(cols,pl);
+  const head=`<div class="cols" style="grid-template-columns:${tc}">${cols.map(c=>`<span>${esc(c[1])}</span>`).join("")}${pl?"<span>Joueur</span>":""}<span style="width:58px"></span></div>`;
+  const body=rows.map(r=>`<div class="r${r.done?" done":""}" data-row="${esc(r.id)}" style="grid-template-columns:${tc}">${cols.map(c=>cell(r,c,k)).join("")}${pl?`<select data-b="${k}" data-id="${esc(r.id)}" data-f="pl" aria-label="Joueur"><option value="">—</option>${PL.map(p=>`<option${r.pl===p?" selected":""}>${p}</option>`).join("")}</select>`:""}<span class="act"><button class="ic${r.done?" on":""}" data-act="done" data-b="${k}" data-id="${esc(r.id)}" aria-label="Fait" title="Fait">✓</button><button class="ic" data-act="del" data-b="${k}" data-id="${esc(r.id)}" aria-label="Supprimer la ligne" title="Supprimer la ligne">✕</button></span></div>`).join("");
+  return `<section class="block${o.wide?" wide":""}" id="b-${k}"><div class="bh"><h2>${esc(t)}</h2><button data-add="${k}" title="Ajouter une ligne">+ Ligne</button>${ctl}</div>${rows.length?head:""}<div class="rows">${body||`<p class="empty">Aucune ligne.</p>`}</div></section>`}).join("")
+  +(hidden.length?`<div class="addb"><select id="addBlock" aria-label="Ajouter un bloc"><option value="">+ Ajouter un bloc…</option>${hidden.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join("")}</select></div>`:"");
  for(const id of["stext","p1","p2"])if(document.activeElement!==$(id))$(id).value=s[id]||"";
- if(hot?.data?.cfgOpen!=null&&!render.did){$("cfg").open=hot.data.cfgOpen;render.did=1}
  doFind();
 }
 const row=(s,b,id)=>(s.b[b]||[]).find(r=>r.id===id);
@@ -296,29 +320,33 @@ function doFind(){
  document.querySelectorAll(".match").forEach(e=>e.classList.remove("match"));
  if(!q){$("found").innerHTML="";return}
  const s=cur(),out=[];
- for(const [k,t,cols] of BL){(s.b[k]||[]).forEach(r=>{const vals=cols.map(c=>r[c[0]]).filter(Boolean);if(vals.length>(BLK[k][3].fixed?1:0)&&vals.some(v=>String(v).toLowerCase().includes(q))){out.push(`${t} : ${vals.join(" → ")}${r.pl?" ("+r.pl+")":""}`);document.querySelector(`[data-row="${CSS.escape(r.id)}"]`)?.classList.add("match")}})}
+ for(const [k,t,cols,o] of BL){if(!s.on.includes(k))continue;(s.b[k]||[]).forEach(r=>{const vals=cols.map(c=>r[c[0]]).filter(Boolean);if(vals.length>(o.fixed?1:0)&&vals.some(v=>String(v).toLowerCase().includes(q))){out.push(`${t} : ${vals.join(" → ")}${r.pl?" ("+r.pl+")":""}`);document.querySelector(`[data-row="${CSS.escape(r.id)}"]`)?.classList.add("match")}})}
  if(s.notes.toLowerCase().includes(q))out.push("Notes libres");
  $("found").innerHTML=out.length?out.slice(0,14).map(t=>`<div>${esc(t)}</div>`).join(""):`<div>Rien de noté pour « ${esc(q)} ».</div>`;
 }
 
-const main=document.querySelector("main");
-main.addEventListener("click",e=>{
+const setOn=(s,k,v)=>{const on=new Set(s.on);v?on.add(k):on.delete(k);s.on=BL.map(b=>b[0]).filter(b=>on.has(b));seedRows(s)};
+document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.add){const k=b.dataset.add;let id;change(s=>{const r=nrow();id=r.id;(s.b[k]||(s.b[k]=[])).push(r)});document.querySelector(`[data-row="${id}"] select,[data-row="${id}"] input`)?.focus();return}
+ if(b.hasAttribute("data-close")){b.closest("dialog").close();return}
+ if(b.dataset.add){const k=b.dataset.add;let id;change(s=>{const r=nrow();id=r.id;(s.b[k]||(s.b[k]=[])).push(r)});const el=document.querySelector(`[data-row="${id}"] select,[data-row="${id}"] input`);el?.scrollIntoView({block:"nearest"});el?.focus();return}
+ if(b.dataset.hide){const k=b.dataset.hide;change(s=>setOn(s,k,false));return}
  if(b.dataset.act){const {b:k,id}=b.dataset;change(s=>{const a=s.b[k],i=a.findIndex(r=>r.id===id);if(i<0)return;if(b.dataset.act==="del")a.splice(i,1);else a[i].done=!a[i].done})}
 });
 let focusSnap=false;
 document.addEventListener("focusin",()=>{focusSnap=false});
-main.addEventListener("change",e=>{
- const t=e.target,s=cur();
- if(t.dataset.set){const id=t.dataset.set;change(s=>{if(id==="players"){s.players=t.checked;return}const it=SET.flatMap(x=>x[1]).find(x=>x[0]===id),on=new Set(s.on);t.checked?on.add(it[2]):on.delete(it[2]);s.on=BL.map(b=>b[0]).filter(b=>on.has(b));seedRows(s);s.preset=Object.keys(PRESETS).find(p=>{const q=PRESETS[p];return q.on.length===s.on.length&&q.on.every(x=>s.on.includes(x))&&!!q.p===!!s.players})||"Perso"});return}
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.t&&t.tagName==="INPUT"){addCustom(t.dataset.t,t.value);if(t.value.trim()){const {b:k,id,f}=t.dataset;change(s=>{const r=row(s,k,id);if(r){r[f]=t.value.trim();delete r["_"+f]}})}else persist();return}
+ if(t.id==="addBlock"){const k=t.value;if(k){change(s=>setOn(s,k,true));document.getElementById("b-"+k)?.scrollIntoView({block:"nearest"})}return}
+ if(t.dataset.set){const id=t.dataset.set;change(s=>{if(id==="players")s.players=t.checked;else setOn(s,id,t.checked)});return}
  if(t.dataset.f&&t.tagName==="SELECT"){const {b:k,id,f}=t.dataset;
   if(t.value==="__other"){change(s=>{const r=row(s,k,id);r[f]="";r["_"+f]=1});document.querySelector(`[data-row="${CSS.escape(id)}"] [data-f="${f}"]`)?.focus();return}
-  change(s=>{const r=row(s,k,id);if(r)r[f]=t.value});return}
+  change(s=>{const r=row(s,k,id);if(r)r[f]=t.value})}
 });
-main.addEventListener("input",e=>{
+document.addEventListener("input",e=>{
  const t=e.target,s=cur();
- if(t.tagName==="SELECT"||t.dataset.set)return;
+ if(t.tagName==="SELECT"||t.dataset.set||t.id==="find"||t.id==="tplName"||t.id==="oName")return;
  if(!focusSnap){snapshot();focusSnap=true}
  if(t.dataset.f){const r=row(s,t.dataset.b,t.dataset.id);if(!r)return;r[t.dataset.f]=t.value}
  else if(t.id==="notes")s.notes=t.value;
@@ -326,21 +354,38 @@ main.addEventListener("input",e=>{
  else return;
  touch();doFind();
 });
-$("cfg").addEventListener("toggle",()=>hot?.snapshot?.(()=>({S,cfgOpen:$("cfg").open})));
 
 $("find").oninput=doFind;
+$("find").addEventListener("keydown",e=>{if(e.key==="Escape"){$("find").value="";doFind()}});
 $("sess").onchange=()=>{S.cur=$("sess").value;undo=[];persist();render()};
-$("preset").onchange=()=>change(s=>{const name=$("preset").value,p=PRESETS[name];if(s.name.startsWith(s.preset+" ")&&/ \d\d\/\d\d$/.test(s.name))s.name=name+s.name.slice(s.preset.length);s.preset=name;if(name==="Perso")return;s.on=[...p.on];s.players=!!p.p;
- if(!(s.b.always||[]).some(r=>r.i)){s.b.always=[]}seedRows(s)});
-$("new").onclick=()=>{const s=blank($("preset").value||"Standard");S.sessions[s.id]=s;S.cur=s.id;undo=[];dirty.add(s.id);persist();render();scrollTo(0,0)};
+$("preset").onchange=()=>change(s=>{const name=$("preset").value;if(s.name.startsWith(s.preset+" ")&&/ \d\d\/\d\d$/.test(s.name))s.name=name+s.name.slice(s.preset.length);applyTpl(s,name)});
+$("new").onclick=()=>{const s=blank($("preset").value||"Standard");S.sessions[s.id]=s;S.cur=s.id;undo=[];dirty.add(s.id);persist();render()};
+$("openCfg").onclick=()=>$("cfgDlg").showModal();
 $("undo").onclick=doUndo;
 function doUndo(){const prev=undo.pop();if(!prev)return;const s=JSON.parse(prev);S.sessions[s.id]=s;S.cur=s.id;dirty.add(s.id);persist();render()}
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!e.target.matches("input,textarea")){e.preventDefault();doUndo()}});
 
+// fiches
+let tplArm=false;
+function tplDlgState(){
+ const n=$("tplName").value.trim(),exists=!!(S.templates[n]||PRESETS[n]);
+ $("tplWarn").hidden=!exists;$("tplOk").disabled=!n;
+ const del=$("tplDel");
+ if(S.templates[n]){del.hidden=false;del.textContent=PRESETS[n]?"Rétablir la fiche d'origine":"Supprimer cette fiche"}else del.hidden=true;
+ tplArm=false;$("tplConfirm").hidden=true;
+}
+$("saveTpl").onclick=()=>{const s=cur();$("tplName").value=s.preset==="Fiche vierge"?"":s.preset;tplDlgState();$("tplDlg").showModal();$("tplName").focus()};
+$("tplName").oninput=tplDlgState;
+$("tplOk").onclick=()=>{const n=$("tplName").value.trim();if(!n)return;
+ S.templates[n]=tplFromSeed(cur());S.tplUpdated=Date.now();tplDirty=true;
+ change(s=>{if(s.name.startsWith(s.preset+" ")&&/ \d\d\/\d\d$/.test(s.name))s.name=n+s.name.slice(s.preset.length);s.preset=n});
+ $("tplDlg").close();$("status").textContent="Fiche « "+n+" » enregistrée";};
+$("tplDel").onclick=()=>{if(!tplArm){tplArm=true;$("tplConfirm").hidden=false;return}
+ const n=$("tplName").value.trim();delete S.templates[n];S.tplUpdated=Date.now();tplDirty=true;persist();render();$("tplDlg").close()};
+
 let delArm=false;
 $("seedOpts").onclick=()=>{$("oName").value=cur().name;delArm=false;$("oConfirm").hidden=true;$("optDlg").showModal()};
 $("oName").onchange=()=>change(s=>{s.name=$("oName").value.trim()||s.name});
-$("oClose").onclick=()=>$("optDlg").close();
 $("oDup").onclick=()=>{const c=JSON.parse(JSON.stringify(cur()));c.id=uid();c.name+=" (copie)";c.created=Date.now();S.sessions[c.id]=c;S.cur=c.id;dirty.add(c.id);persist();render();$("optDlg").close()};
 $("oDel").onclick=()=>{if(!delArm){delArm=true;$("oConfirm").hidden=false;return}
  const id=S.cur;delete S.sessions[id];dirty.add(id);
@@ -349,26 +394,28 @@ $("oDel").onclick=()=>{if(!delArm){delArm=true;$("oConfirm").hidden=false;return
  undo=[];persist();render();$("optDlg").close()};
 
 addEventListener("claude:export",e=>{const s=cur(),rows=[];
- for(const [k,t,cols] of BL)(s.b[k]||[]).forEach(r=>{const v=cols.map(c=>r[c[0]]).filter(Boolean);if(v.length)rows.push({Bloc:t,Note:v.join(" → "),Joueur:r.pl||"",Fait:r.done?"oui":""})});
+ for(const [k,t,cols] of BL)if(s.on.includes(k))(s.b[k]||[]).forEach(r=>{const v=cols.map(c=>r[c[0]]).filter(Boolean);if(v.length)rows.push({Bloc:t,Note:v.join(" → "),Joueur:r.pl||"",Fait:r.done?"oui":""})});
  if(s.notes)rows.push({Bloc:"Notes libres",Note:s.notes,Joueur:"",Fait:""});
  e.detail?.setRows?.("#blocks",rows)});
 
 render();
-hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));render()}});
+hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;S.templates=S.templates||{};S.custom=S.custom||{};Object.keys(S.sessions).forEach(k=>S.sessions[k]=migrate(S.sessions[k]));render()}});
 
 (async()=>{
  try{
   const [d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
   if(!d||!u)return;
   const id=await u.id();if(!id)return;
-  db=d;uidUser=id;$("where").textContent="Tes seeds sont enregistrées sur ton compte et restent privées.";
+  db=d;uidUser=id;$("status").title="Tes seeds et tes fiches sont enregistrées sur ton compte et restent privées.";
   const snap=await db.collection("data/users/"+id).get();
   if(snap.metadata?.fromCache&&!snap.docs.length)return;
-  let changed=false;
-  for(const doc of snap.docs){const r=doc.data();if(!r?.id)continue;const l=S.sessions[r.id];
+  let changed=false;const remote=new Set();
+  for(const doc of snap.docs){const r=doc.data();if(!r)continue;
+   if(r.kind==="templates"){if((r.updated||0)>(S.tplUpdated||0)){S.templates=JSON.parse(JSON.stringify(r.t||{}));S.custom=JSON.parse(JSON.stringify(r.c||{}));for(const k in optCache)delete optCache[k];S.tplUpdated=r.updated;changed=true}else if((r.updated||0)<(S.tplUpdated||0))tplDirty=true;remote.add("_templates");continue}
+   if(!r.id)continue;remote.add(r.id);const l=S.sessions[r.id];
    if(!l||(r.updated||0)>(l.updated||0)){S.sessions[r.id]=migrate(JSON.parse(JSON.stringify(r)));changed=true}}
-  const remote=new Set(snap.docs.map(x=>x.data()?.id));
-  Object.keys(S.sessions).forEach(k=>{if(!remote.has(k)||S.sessions[k].v!==3)dirty.add(k)});
+  if(!remote.has("_templates")&&(Object.keys(S.templates).length||Object.keys(S.custom).length))tplDirty=true;
+  Object.keys(S.sessions).forEach(k=>{if(!remote.has(k))dirty.add(k)});
   if(changed){if(!S.sessions[S.cur])S.cur=Object.keys(S.sessions)[0];try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};render()}
   flush();
  }catch(e){$("status").textContent="Sauvegardé dans ce navigateur"}
