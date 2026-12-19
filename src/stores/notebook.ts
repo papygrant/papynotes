@@ -6,7 +6,7 @@ import { BLANK_FICHE, DEFAULT_FICHE, PRESETS } from "../data/presets";
 import { TWO_PLAYERS_SETTING } from "../data/blocks";
 import { ficheFromSeed, listFicheNames } from "../domain/fiche";
 import { addCustomOption } from "../domain/options";
-import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible, moveBlockBefore } from "../domain/seed";
+import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible, placeBlock } from "../domain/seed";
 import type { Player, SavedLibrary, Seed } from "../domain/types";
 import { createAccountSync } from "../storage/accountSync";
 import { loadLibrary, loadSeed, saveLibrary, saveSeed } from "../storage/browserStorage";
@@ -136,9 +136,15 @@ export function showBlock(blockId: string, visible: boolean): void {
   changeSeed(seed => setBlockVisible(seed, blockId, visible));
 }
 
-/** Glisser-déposer : place un bloc à l'endroit d'un autre. */
-export function moveBlock(movedId: string, targetId: string): void {
-  changeSeed(seed => moveBlockBefore(seed, movedId, targetId));
+/** Glisser-déposer : place un bloc à l'endroit d'un autre (`layout` : colonne actuelle de chaque bloc). */
+export function moveBlock(movedId: string, targetId: string, layout: Record<string, number>): void {
+  if (layout[targetId] === undefined) return;
+  changeSeed(seed => placeBlock(seed, movedId, layout[targetId], targetId, layout));
+}
+
+/** Glisser-déposer : met un bloc en bas d'une colonne. */
+export function moveBlockToColumn(movedId: string, column: number, layout: Record<string, number>): void {
+  changeSeed(seed => placeBlock(seed, movedId, column, null, layout));
 }
 
 /** Case de la fenêtre Settings : un bloc, ou « Deux joueurs ». */

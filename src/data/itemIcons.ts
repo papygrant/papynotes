@@ -145,8 +145,17 @@ export const ITEMS_WITH_SPRITE = new Set<string>([
   "Mask of Truth",
 ]);
 
+// Buts des Paths (boss et autres) : ils prennent le sprite d'un objet
+export const ICON_ALIASES: Record<string, string> = {
+  "Gohma": "Gohma Soul", "King Dodongo": "King Dodongo Soul", "Barinade": "Barinade Soul", "Phantom Ganon": "Phantom Ganon Soul",
+  "Volvagia": "Volvagia Soul", "Morpha": "Morpha Soul", "Bongo Bongo": "Bongo Bongo Soul", "Twinrova": "Twinrova Soul",
+  "Way of the Hero": "Kokiri Sword", "Ganon": "Boss Key (Ganon's Castle)", "Time": "Song of Time", "Skulls": "Gold Skulltula Token",
+  "Key": "Small Key", "Gold": "Triforce Piece", "Hearts": "Heart Container", "Evil's Bane": "Light Arrows",
+};
+
 /** Adresse du sprite d'un objet, ou null s'il n'en a pas. */
-export function spriteUrl(itemName: string): string | null {
+export function spriteUrl(name: string): string | null {
+  const itemName = ICON_ALIASES[name] || name;
   if (!ITEMS_WITH_SPRITE.has(itemName)) return null;
   const fileName = itemName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return import.meta.env.BASE_URL + "icons/" + fileName + ".png";
@@ -195,11 +204,14 @@ export const PICTOGRAM_SHAPES: Record<string, ShapeDrawer> = {
   compass: color => `<circle cx="12" cy="12" r="9" fill="${color}" stroke="#ddd" stroke-width="1.6"/><path d="M12 4l3 8h-6z" fill="#d0434c"/><path d="M12 20l-3-8h6z" fill="#eee"/>`,
   note: color => `<path d="M9 18V5l11-2v12" stroke="${color}" stroke-width="2.6" fill="none"/><circle cx="6.5" cy="18" r="3.5" fill="${color}"/><circle cx="17.5" cy="15" r="3.5" fill="${color}"/>`,
   warp: color => `<circle cx="12" cy="12" r="10" fill="${color}" fill-opacity=".25"/><path d="M10 17V6l7-1.5v10" stroke="${color}" stroke-width="2.4" fill="none"/><circle cx="8" cy="17" r="3" fill="${color}"/><circle cx="15" cy="14.5" r="3" fill="${color}"/>`,
+  rainbow: () => `<path d="M2 18a10 10 0 0120 0" stroke="#e0532f" stroke-width="2.4" fill="none"/><path d="M5 18a7 7 0 0114 0" stroke="#f3e06b" stroke-width="2.4" fill="none"/><path d="M8 18a4 4 0 018 0" stroke="#4fa3e8" stroke-width="2.4" fill="none"/>`,
+  tower: color => `<path d="M7 22V9h10v13z" fill="${color}"/><path d="M6 9V4h2.5v2h2V4h3v2h2V4H18v5z" fill="${color}"/><rect x="10.5" y="13" width="3" height="5" rx="1.5" fill="#0006"/>`,
   medal: color => `<circle cx="12" cy="13" r="8" fill="${color}" stroke="#e2b93b" stroke-width="2"/><path d="M8 2l4 4 4-4" stroke="#e2b93b" stroke-width="2" fill="none"/>`,
 };
 
 // nom de l'objet -> [forme, couleur, option de la forme]
 export const ITEM_PICTOGRAMS: Record<string, [shape: string, color: string, option?: string | number]> = {
+ "Rainbow Bridge":["rainbow",""],"Tower":["tower","#8a7f9e"],
  "Nothing (junk)":["x","#9a9ca8"],"Kokiri Sword":["sword","#cfd3da"],"Biggoron's Sword":["sword","#8fc3ff",1],"Slingshot":["sling","#d9b37c"],"Fairy Bow":["bow","#e2b93b"],"Boomerang":["boom","#4f8fe0"],"Bomb Bag":["bomb","#3a63c9"],"Bombchus":["chu","#c84a4a"],"Progressive Hookshot":["hook","#c9ccd4"],"Megaton Hammer":["hammer","#8a8fa0"],"Lens of Truth":["lens","#c86bd0"],
  "Din's Fire":["flame","#e0532f"],"Farore's Wind":["wind","#4ec07a"],"Nayru's Love":["gem","#4fa3e8"],"Fire Arrows":["arrow","#e0532f"],"Ice Arrows":["arrow","#6fc6f0"],"Light Arrows":["arrow","#f3e06b"],"Blue Fire Arrows":["arrow","#3fa9ff"],
  "Bottle":["bottle","#7fc4e8"],"Ruto's Letter":["letter","#3e7fd0"],"Big Poe":["ghost","#9a7be0"],"Progressive Strength":["fist","#b88a4a"],"Progressive Scale":["scale","#c9ccd4"],"Progressive Wallet":["wallet","#5dbb63"],"Magic Meter":["jar","#4ec07a"],"Double Defense":["heart","#e0435a"],
@@ -218,7 +230,20 @@ export function pictogramSvg(itemName: string): string | null {
 }
 
 /** L'objet a-t-il un sprite ou un pictogramme ? */
-export const hasItemIcon = (itemName: string): boolean => ITEMS_WITH_SPRITE.has(itemName) || !!ITEM_PICTOGRAMS[itemName];
+export const hasItemIcon = (itemName: string): boolean =>
+  ITEMS_WITH_SPRITE.has(ICON_ALIASES[itemName] || itemName) || !!ITEM_PICTOGRAMS[itemName];
 
 // Groupes du sélecteur d'objets
 export const ITEM_PICKER_GROUPS: [groupLabel: string, items: string[]][] = [["Équipement",["Kokiri Sword","Biggoron's Sword","Deku Shield","Hylian Shield","Mirror Shield","Goron Tunic","Zora Tunic","Iron Boots","Hover Boots","Progressive Strength","Progressive Scale","Progressive Wallet","Magic Meter","Double Defense","Stone of Agony","Giant's Knife","Gerudo Membership Card","Piece of Heart","Heart Container"]],["Objets",["Slingshot","Fairy Bow","Boomerang","Bomb Bag","Bombchus","Bombchu Bag","Progressive Hookshot","Megaton Hammer","Lens of Truth","Din's Fire","Farore's Wind","Nayru's Love","Fire Arrows","Ice Arrows","Light Arrows","Blue Fire Arrows","Bottle","Ruto's Letter","Big Poe","Ocarina","Magic Beans","Triforce Piece"]],["Chants",SONGS],["Quêtes et clés",["Zelda's Letter","Pocket Egg","Child Trade Item","Adult Trade Item","Claim Check","Prescription","Eyedrops","Gold Skulltula Token","Small Key","Boss Key","Map","Compass","Nothing (junk)"]],["Échanges",["Weird Egg","Cojiro","Odd Mushroom","Odd Potion","Poacher's Saw","Broken Goron's Sword","Eyeball Frog"]],["Masques",["Keaton Mask","Skull Mask","Spooky Mask","Bunny Hood","Gerudo Mask","Goron Mask","Zora Mask","Mask of Truth"]],["Clés par donjon",["Key Ring (Forest Temple)","Key Ring (Fire Temple)","Key Ring (Water Temple)","Key Ring (Shadow Temple)","Key Ring (Spirit Temple)","Key Ring (Gerudo Training Ground)","Key Ring (Bottom of the Well)","Key Ring (Ganon's Castle)","Key Ring and Boss Key (Forest Temple)","Key Ring and Boss Key (Fire Temple)","Key Ring and Boss Key (Water Temple)","Key Ring and Boss Key (Shadow Temple)","Key Ring and Boss Key (Spirit Temple)","Small Key (Treasure Chest Game)","Small Key (Forest Temple)","Small Key (Fire Temple)","Small Key (Water Temple)","Small Key (Shadow Temple)","Small Key (Spirit Temple)","Small Key (Gerudo Training Ground)","Small Key (Bottom of the Well)","Small Key (Ganon's Castle)","Small Key (Thieves' Hideout)","Boss Key (Forest Temple)","Boss Key (Fire Temple)","Boss Key (Water Temple)","Boss Key (Shadow Temple)","Boss Key (Spirit Temple)","Boss Key (Ganon's Castle)"]],["Âmes de boss",["Gohma Soul","King Dodongo Soul","Barinade Soul","Phantom Ganon Soul","Volvagia Soul","Morpha Soul","Bongo Bongo Soul","Twinrova Soul"]],["Ocarina",["Ocarina A Button","Ocarina C Up","Ocarina C Down","Ocarina C Left","Ocarina C Right"]],["Rubis d'argent",["Silver Rupee (Shadow Temple Shortcut)","Silver Rupee (Shadow Temple Huge Pit)","Silver Rupee (Shadow Temple Invisible Spikes)","Silver Rupee (Spirit Temple Child Torches)","Silver Rupee (Spirit Temple Sun Block)","Silver Rupee (Spirit Temple Adult Boulders)","Silver Rupee (Bottom of the Well Basement)","Silver Rupee (Ice Cavern Spinning Scythe)","Silver Rupee (Ice Cavern Push Block)","Silver Rupee (Gerudo Training Ground Slopes)","Silver Rupee (Gerudo Training Ground Lava)","Silver Rupee (Gerudo Training Ground Water)","Silver Rupee (Ganon's Castle Forest Trial)","Silver Rupee (Ganon's Castle Fire Trial)","Silver Rupee (Ganon's Castle Spirit Trial)","Silver Rupee (Ganon's Castle Light Trial)"]]];
+
+// Sélecteur des buts de Path : les boss, puis les autres buts
+export const GOAL_PICKER_GROUPS: [groupLabel: string, items: string[]][] = [
+  ["Boss", ["Gohma", "King Dodongo", "Barinade", "Phantom Ganon", "Volvagia", "Morpha", "Bongo Bongo", "Twinrova", "Ganon"]],
+  ["Autres buts", ["Way of the Hero", "Rainbow Bridge", "Tower", "Time", "Skulls", "Key", "Gold", "Hearts", "Evil's Bane"]],
+];
+
+/** Groupes du sélecteur d'icônes pour une liste (objets ou buts de Path). */
+export const pickerGroupsFor = (source: string) => (source === "GOAL" ? GOAL_PICKER_GROUPS : ITEM_PICKER_GROUPS);
+
+/** Listes choisies par icône plutôt que par menu. */
+export const ICON_SOURCES = new Set(["ITEM", "GOAL"]);

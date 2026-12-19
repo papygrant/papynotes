@@ -67,6 +67,8 @@ export interface FicheRow {
 /** Fiche : quels blocs afficher et leurs lignes de départ. */
 export interface Fiche {
   visibleBlocks: string[];
+  /** Colonne d'affichage de chaque bloc placé à la main (glisser-déposer). */
+  blockColumns?: Record<string, number>;
   twoPlayers: boolean;
   rowsByBlock: Record<string, FicheRow[]>;
 }
@@ -77,6 +79,8 @@ export interface Seed {
   name: string;
   ficheName: string;
   visibleBlocks: string[];
+  /** Colonne d'affichage de chaque bloc placé à la main (glisser-déposer). */
+  blockColumns: Record<string, number>;
   twoPlayers: boolean;
   createdAt: number;
   updatedAt: number;

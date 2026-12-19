@@ -30,6 +30,7 @@ export function applyFiche(seed: Seed, library: SavedLibrary, ficheName: string)
   const fiche = getFiche(library, ficheName);
   seed.ficheName = ficheName;
   seed.visibleBlocks = [...fiche.visibleBlocks];
+  seed.blockColumns = { ...(fiche.blockColumns || {}) };
   seed.twoPlayers = fiche.twoPlayers;
   for (const [blockId, ficheRows] of Object.entries(fiche.rowsByBlock || {})) {
     if (!hasAnswers(seed.rowsByBlock[blockId], blockId)) seed.rowsByBlock[blockId] = ficheRows.map(row => createRow(row.values, row.freeText));
@@ -39,7 +40,7 @@ export function applyFiche(seed: Seed, library: SavedLibrary, ficheName: string)
 
 export function createSeed(library: SavedLibrary, ficheName: string): Seed {
   const seed: Seed = {
-    id: createId(), name: ficheName + " " + todayLabel(), ficheName, visibleBlocks: [], twoPlayers: false,
+    id: createId(), name: ficheName + " " + todayLabel(), ficheName, visibleBlocks: [], blockColumns: {}, twoPlayers: false,
     createdAt: Date.now(), updatedAt: Date.now(), settingsSummary: "", player1Name: "", player2Name: "", freeNotes: "", rowsByBlock: {},
   };
   applyFiche(seed, library, ficheName);
@@ -50,11 +51,24 @@ export function createSeed(library: SavedLibrary, ficheName: string): Seed {
 export function setBlockVisible(seed: Seed, blockId: string, visible: boolean): void {
   if (!BLOCKS_BY_ID[blockId] || seed.visibleBlocks.includes(blockId) === visible) return;
   const others = seed.visibleBlocks.filter(id => id !== blockId);
+  if (!visible) { const { [blockId]: _removed, ...columns } = seed.blockColumns; seed.blockColumns = columns }
   seed.visibleBlocks = visible ? [...others, blockId] : others;
   addStartRows(seed);
 }
 
-/** Déplace un bloc à la place d'un autre (glisser-déposer). */
+/**
+ * Glisser-déposer : le bloc rejoint une colonne, avant ou après `targetId` (ou en
+ * bas de la colonne sans cible). `layout` est la colonne actuelle de chaque bloc
+ * affiché : on la fige pour que les autres blocs ne bougent pas.
+ */
+export function placeBlock(seed: Seed, movedId: string, column: number, targetId: string | null, layout: Record<string, number>): void {
+  if (!seed.visibleBlocks.includes(movedId)) return;
+  seed.blockColumns = { ...layout, [movedId]: column };
+  if (targetId) { moveBlockBefore(seed, movedId, targetId); return }
+  seed.visibleBlocks = [...seed.visibleBlocks.filter(id => id !== movedId), movedId];
+}
+
+/** Déplace un bloc à la place d'un autre dans l'ordre des blocs. */
 export function moveBlockBefore(seed: Seed, movedId: string, targetId: string): void {
   const from = seed.visibleBlocks.indexOf(movedId), to = seed.visibleBlocks.indexOf(targetId);
   if (from < 0 || to < 0 || from === to) return;

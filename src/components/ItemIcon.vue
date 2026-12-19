@@ -6,7 +6,7 @@ import { pictogramSvg, spriteUrl } from "../data/itemIcons";
 const props = defineProps<{ item: string }>();
 const sprite = computed(() => spriteUrl(props.item));
 // les pictogrammes viennent de data/itemIcons.ts (jamais d'une saisie) : v-html est sûr
-const pictogram = computed(() => pictogramSvg(props.item));
+const pictogram = computed(() => (sprite.value ? null : pictogramSvg(props.item)));
 </script>
 
 <template>

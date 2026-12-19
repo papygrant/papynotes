@@ -3,7 +3,7 @@
 // texte libre ou menu, selon la colonne.
 import { computed } from "vue";
 import type { ColumnDefinition, NoteRow } from "../domain/types";
-import { hasItemIcon } from "../data/itemIcons";
+import { hasItemIcon, ICON_SOURCES } from "../data/itemIcons";
 import { commitFreeText, setCellValue, typeCellValue } from "../stores/notebook";
 import { ui } from "../stores/ui";
 import ItemIcon from "./ItemIcon.vue";
@@ -15,7 +15,7 @@ const value = computed(() => props.row.values[props.column.key] || "");
 const isFreeText = computed(() => !!props.row.freeText[props.column.key]);
 const kind = computed(() => {
   const source = props.column.source;
-  if (source === "ITEM" && !isFreeText.value) return "item";
+  if (ICON_SOURCES.has(source) && !isFreeText.value) return "item";
   if (source === "fixed") return "fixed";
   if (source === "num") return "number";
   return isFreeText.value ? "freeText" : "menu";
@@ -26,7 +26,7 @@ const tooltip = computed(() => value.value || props.column.label);
 function toggleItemPicker(event: MouseEvent) {
   const opened = ui.picker;
   const sameCell = opened && opened.rowId === props.row.id && opened.columnKey === props.column.key;
-  ui.picker = sameCell ? null : { blockId: props.blockId, rowId: props.row.id, columnKey: props.column.key, anchor: event.currentTarget as HTMLElement };
+  ui.picker = sameCell ? null : { blockId: props.blockId, rowId: props.row.id, columnKey: props.column.key, anchor: event.currentTarget as HTMLElement, source: props.column.source };
 }
 
 const inputValue = (event: Event) => (event.target as HTMLInputElement).value;

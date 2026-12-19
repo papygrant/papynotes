@@ -17,15 +17,17 @@ export const SEED_FORMAT_VERSION = 3;
 
 type StoredRow = Record<string, unknown>;
 type StoredRows = Record<string, StoredRow[]>;
-export interface StoredFiche { on: string[]; players: boolean; rows: StoredRows }
+export interface StoredFiche { on: string[]; cols?: Record<string, number>; players: boolean; rows: StoredRows }
 export interface StoredSeed {
-  id: string; v: number; name: string; preset: string; on: string[]; players: boolean;
+  id: string; v: number; name: string; preset: string; on: string[]; cols?: Record<string, number>; players: boolean;
   created: number; updated: number; stext: string; p1: string; p2: string; notes: string; b: StoredRows;
 }
 export interface StoredLibrary { templates: Record<string, StoredFiche>; custom: Record<string, string[]>; hidden: string[]; tplUpdated: number }
 
 const text = (value: unknown): string => (value == null ? "" : String(value));
 const knownBlocks = (ids: unknown): string[] => (Array.isArray(ids) ? ids.filter(id => BLOCKS_BY_ID[id]) : []);
+const blockColumns = (cols: unknown): Record<string, number> =>
+  Object.fromEntries(Object.entries(cols && typeof cols === "object" ? cols : {}).filter(([id, column]) => BLOCKS_BY_ID[id] && Number.isInteger(column) && (column as number) >= 0));
 
 // ---------- lignes ----------
 function readRowContent(blockId: string, stored: StoredRow): FicheRow {
@@ -68,13 +70,15 @@ function writeNoteRow(blockId: string, row: NoteRow): StoredRow {
 
 // ---------- fiches ----------
 export function readFiche(stored: Partial<StoredFiche>): Fiche {
-  return { visibleBlocks: knownBlocks(stored.on), twoPlayers: !!stored.players, rowsByBlock: readRows(stored.rows, readRowContent) };
+  return { visibleBlocks: knownBlocks(stored.on), blockColumns: blockColumns(stored.cols), twoPlayers: !!stored.players, rowsByBlock: readRows(stored.rows, readRowContent) };
 }
 
 export function writeFiche(fiche: Fiche): StoredFiche {
   const rows: StoredRows = {};
   for (const [blockId, blockRows] of Object.entries(fiche.rowsByBlock)) rows[blockId] = blockRows.map(row => writeRowContent(blockId, row, {}));
-  return { on: [...fiche.visibleBlocks], players: fiche.twoPlayers, rows };
+  const stored: StoredFiche = { on: [...fiche.visibleBlocks], players: fiche.twoPlayers, rows };
+  if (Object.keys(fiche.blockColumns || {}).length) stored.cols = { ...fiche.blockColumns };
+  return stored;
 }
 
 // ---------- seeds ----------
@@ -93,6 +97,7 @@ export function readSeed(stored: Partial<StoredSeed> & { settings?: string }, li
     name: text(stored.name),
     ficheName: stored.preset === "Perso" ? BLANK_FICHE : text(stored.preset),
     visibleBlocks: knownBlocks(stored.on),
+    blockColumns: blockColumns(stored.cols),
     twoPlayers: !!stored.players,
     createdAt: stored.created || 0,
     updatedAt: stored.updated || 0,
@@ -107,10 +112,12 @@ export function readSeed(stored: Partial<StoredSeed> & { settings?: string }, li
 export function writeSeed(seed: Seed): StoredSeed {
   const b: StoredRows = {};
   for (const [blockId, rows] of Object.entries(seed.rowsByBlock)) b[blockId] = rows.map(row => writeNoteRow(blockId, row));
-  return {
+  const stored: StoredSeed = {
     id: seed.id, v: SEED_FORMAT_VERSION, name: seed.name, preset: seed.ficheName, on: [...seed.visibleBlocks], players: seed.twoPlayers,
     created: seed.createdAt, updated: seed.updatedAt, stext: seed.settingsSummary, p1: seed.player1Name, p2: seed.player2Name, notes: seed.freeNotes, b,
   };
+  if (Object.keys(seed.blockColumns).length) stored.cols = { ...seed.blockColumns };
+  return stored;
 }
 
 // ---------- bibliothèque ----------

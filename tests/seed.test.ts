@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFiche, createSeed, moveBlockBefore, renameAfterFiche, setBlockVisible } from "../src/domain/seed";
+import { applyFiche, createSeed, moveBlockBefore, placeBlock, renameAfterFiche, setBlockVisible } from "../src/domain/seed";
 import { ficheFromSeed, listFicheNames } from "../src/domain/fiche";
 import { addCustomOption, optionsFor } from "../src/domain/options";
 import { searchSeed } from "../src/domain/search";
@@ -49,6 +49,21 @@ describe("seed", () => {
     expect(seed.visibleBlocks).toEqual(["path", "shops", "barren", "always"]);
     moveBlockBefore(seed, "path", "always");
     expect(seed.visibleBlocks).toEqual(["shops", "barren", "always", "path"]);
+  });
+
+  it("garde la colonne des blocs placés à la main, et la fiche la retient", () => {
+    const library = emptyLibrary();
+    const seed = createSeed(library, "Fiche vierge");
+    for (const id of ["barren", "always", "shops"]) setBlockVisible(seed, id, true);
+    placeBlock(seed, "shops", 0, "barren", { barren: 0, always: 1, shops: 2 });
+    expect(seed.blockColumns).toEqual({ barren: 0, always: 1, shops: 0 });
+    expect(seed.visibleBlocks).toEqual(["shops", "barren", "always"]);
+    placeBlock(seed, "barren", 2, null, seed.blockColumns);
+    expect(seed.blockColumns.barren).toBe(2);
+    library.fiches["Ma fiche"] = ficheFromSeed(seed);
+    const again = createSeed(library, "Ma fiche");
+    expect(again.blockColumns).toEqual({ barren: 2, always: 1, shops: 0 });
+    expect(again.visibleBlocks).toEqual(seed.visibleBlocks);
   });
 
   it("renomme la seed avec sa fiche seulement si elle porte le nom par défaut", () => {

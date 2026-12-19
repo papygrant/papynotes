@@ -40,7 +40,7 @@ export function ficheFromSeed(seed: Seed): Fiche {
       return ficheRow;
     });
   }
-  return { visibleBlocks: [...seed.visibleBlocks], twoPlayers: seed.twoPlayers, rowsByBlock };
+  return { visibleBlocks: [...seed.visibleBlocks], blockColumns: { ...seed.blockColumns }, twoPlayers: seed.twoPlayers, rowsByBlock };
 }
 
 /** Le bloc contient-il des réponses (autre chose que la structure de la fiche) ? */
