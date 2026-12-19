@@ -6,7 +6,7 @@ import { BLANK_FICHE, DEFAULT_FICHE, PRESETS } from "../data/presets";
 import { TWO_PLAYERS_SETTING } from "../data/blocks";
 import { ficheFromSeed, listFicheNames } from "../domain/fiche";
 import { addCustomOption } from "../domain/options";
-import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible } from "../domain/seed";
+import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible, moveBlockBefore } from "../domain/seed";
 import type { Player, SavedLibrary, Seed } from "../domain/types";
 import { createAccountSync } from "../storage/accountSync";
 import { loadLibrary, loadSeed, saveLibrary, saveSeed } from "../storage/browserStorage";
@@ -134,6 +134,11 @@ export function addRow(blockId: string): string {
 // ---------- blocs et settings ----------
 export function showBlock(blockId: string, visible: boolean): void {
   changeSeed(seed => setBlockVisible(seed, blockId, visible));
+}
+
+/** Glisser-déposer : place un bloc à l'endroit d'un autre. */
+export function moveBlock(movedId: string, targetId: string): void {
+  changeSeed(seed => moveBlockBefore(seed, movedId, targetId));
 }
 
 /** Case de la fenêtre Settings : un bloc, ou « Deux joueurs ». */

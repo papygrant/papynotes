@@ -15,8 +15,9 @@ const ficheOptions = computed(() => {
 
 <template>
   <header class="app-header">
-    <h1 class="text-[22px] whitespace-nowrap">Notes de seed</h1>
+    <h1 class="text-[22px] whitespace-nowrap">Papy Notes</h1>
     <USelect id="preset" :model-value="notebook.seed.ficheName" :items="ficheOptions" size="sm" class="w-52" aria-label="Fiche"
+      :content="{ position: 'popper', side: 'bottom', align: 'start', collisionPadding: 8 }" :ui="{ content: 'z-50 max-h-[70vh]' }"
       @update:model-value="switchFiche($event as string)" />
     <UButton id="new" label="Nouvelle seed" size="sm" icon="i-lucide-file-plus" title="Vide les notes et repart de la fiche choisie (Annuler pour revenir)"
       @click="startNewSeed(notebook.seed.ficheName)" />

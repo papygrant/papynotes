@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFiche, createSeed, renameAfterFiche, setBlockVisible } from "../src/domain/seed";
+import { applyFiche, createSeed, moveBlockBefore, renameAfterFiche, setBlockVisible } from "../src/domain/seed";
 import { ficheFromSeed, listFicheNames } from "../src/domain/fiche";
 import { addCustomOption, optionsFor } from "../src/domain/options";
 import { searchSeed } from "../src/domain/search";
@@ -31,13 +31,24 @@ describe("seed", () => {
     expect(seed.rowsByBlock.always.map(row => row.values.check)).toEqual(ALWAYS_CHECKS["Mix Pool"]);
   });
 
-  it("range les blocs affichés dans l'ordre des définitions", () => {
+  it("ajoute un bloc à la fin et garde la place d'un bloc déjà affiché", () => {
     const seed = createSeed(emptyLibrary(), "Fiche vierge");
     setBlockVisible(seed, "shops", true);
     setBlockVisible(seed, "path", true);
-    expect(seed.visibleBlocks).toEqual(["path", "shops"]);
+    expect(seed.visibleBlocks).toEqual(["shops", "path"]);
     setBlockVisible(seed, "path", false);
     expect(seed.visibleBlocks).toEqual(["shops"]);
+  });
+
+  it("déplace un bloc par glisser-déposer", () => {
+    const seed = createSeed(emptyLibrary(), "Fiche vierge");
+    for (const id of ["path", "barren", "always", "shops"]) setBlockVisible(seed, id, true);
+    setBlockVisible(seed, "barren", true);
+    expect(seed.visibleBlocks).toEqual(["path", "barren", "always", "shops"]);
+    moveBlockBefore(seed, "shops", "barren");
+    expect(seed.visibleBlocks).toEqual(["path", "shops", "barren", "always"]);
+    moveBlockBefore(seed, "path", "always");
+    expect(seed.visibleBlocks).toEqual(["shops", "barren", "always", "path"]);
   });
 
   it("renomme la seed avec sa fiche seulement si elle porte le nom par défaut", () => {
@@ -89,7 +100,7 @@ describe("listes et recherche", () => {
     seed.rowsByBlock.path[0].values = { zone: "Lost Woods", item1: "Slingshot" };
     seed.rowsByBlock.path[0].player = "J1";
     seed.freeNotes = "aller à lost woods";
-    expect(searchSeed(seed, "lost").map(result => result.label)).toEqual(["Path / Way of the Hero : Lost Woods → Slingshot (J1)", "Notes libres"]);
+    expect(searchSeed(seed, "lost").map(result => result.label)).toEqual(["Path of Hero : Lost Woods → Slingshot (J1)", "Notes libres"]);
     expect(searchSeed(seed, "spawn")).toEqual([]);
     expect(searchSeed(seed, "  ")).toEqual([]);
   });

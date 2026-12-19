@@ -11,15 +11,17 @@ const column = (key: string, storedKey: string, label: string, source: ColumnSou
 
 export const BLOCKS: BlockDefinition[] = [
   {
-    id: "path", title: "Path / Way of the Hero", fullWidth: true, startRows: 3,
+    id: "path", title: "Path of Hero", fullWidth: true, startRows: 3,
     columns: [
       column("zone", "z", "Zone", "ZONE", 1.4),
       column("goal", "g", "Boss", "GOAL", 1),
       column("item1", "i1", "Item 1", "ITEM", 1),
       column("item2", "i2", "Item 2", "ITEM", 1),
       column("item3", "i3", "Item 3", "ITEM", 1),
+      column("item4", "i4", "Item 4", "ITEM", 1),
+      column("item5", "i5", "Item 5", "ITEM", 1),
     ],
-    setting: { group: "hints", label: "Path / Way of the Hero" },
+    setting: { group: "hints", label: "Path of Hero" },
   },
   {
     id: "barren", title: "Barren", startRows: 2,

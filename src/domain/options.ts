@@ -25,6 +25,12 @@ export function optionsFor(sourceKey: OptionSourceKey, customOptions: SavedLibra
   return isGrouped(base) ? [...base, ["Ajoutés", extra]] : [...base, ...extra];
 }
 
+/** Longueur (en caractères) du plus long choix d'une liste. */
+export function longestOptionLength(list: OptionList): number {
+  const options = isGrouped(list) ? list.flatMap(([, groupOptions]) => groupOptions) : (list as string[]);
+  return options.reduce((longest, option) => Math.max(longest, option.length), 0);
+}
+
 /** Ajoute un choix saisi en texte libre à sa liste. Renvoie true si la liste a changé. */
 export function addCustomOption(library: SavedLibrary, sourceKey: OptionSourceKey, rawValue: string): boolean {
   const value = rawValue.trim();

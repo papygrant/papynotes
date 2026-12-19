@@ -1,5 +1,5 @@
 // La seed en cours : création, changement de fiche, blocs affichés.
-import { BLOCKS, BLOCKS_BY_ID } from "../data/blocks";
+import { BLOCKS_BY_ID } from "../data/blocks";
 import { createId, todayLabel } from "./ids";
 import { getFiche, hasAnswers } from "./fiche";
 import type { NoteRow, SavedLibrary, Seed } from "./types";
@@ -46,12 +46,22 @@ export function createSeed(library: SavedLibrary, ficheName: string): Seed {
   return seed;
 }
 
-/** Affiche ou retire un bloc ; les blocs restent dans l'ordre de data/blocks.ts. */
+/** Affiche ou retire un bloc. L'ordre de visibleBlocks est l'ordre d'affichage : un bloc ajouté va à la fin. */
 export function setBlockVisible(seed: Seed, blockId: string, visible: boolean): void {
-  const visibleIds = new Set(seed.visibleBlocks);
-  if (visible) visibleIds.add(blockId); else visibleIds.delete(blockId);
-  seed.visibleBlocks = BLOCKS.map(block => block.id).filter(id => visibleIds.has(id));
+  if (!BLOCKS_BY_ID[blockId] || seed.visibleBlocks.includes(blockId) === visible) return;
+  const others = seed.visibleBlocks.filter(id => id !== blockId);
+  seed.visibleBlocks = visible ? [...others, blockId] : others;
   addStartRows(seed);
+}
+
+/** Déplace un bloc à la place d'un autre (glisser-déposer). */
+export function moveBlockBefore(seed: Seed, movedId: string, targetId: string): void {
+  const from = seed.visibleBlocks.indexOf(movedId), to = seed.visibleBlocks.indexOf(targetId);
+  if (from < 0 || to < 0 || from === to) return;
+  const order = seed.visibleBlocks.filter(id => id !== movedId);
+  // vers le bas : se place après la cible ; vers le haut : avant
+  order.splice(order.indexOf(targetId) + (from < to ? 1 : 0), 0, movedId);
+  seed.visibleBlocks = order;
 }
 
 /** Le nom par défaut d'une seed suit sa fiche : « Standard 19/12 » devient « RSL 19/12 ». */

@@ -6,7 +6,8 @@ import { notebook, showBlock } from "../stores/notebook";
 import { scrollToBlock } from "../ui/focus";
 import NoteBlock from "./NoteBlock.vue";
 
-const visibleBlocks = computed(() => BLOCKS.filter(block => notebook.seed.visibleBlocks.includes(block.id)));
+import { BLOCKS_BY_ID } from "../data/blocks";
+const visibleBlocks = computed(() => notebook.seed.visibleBlocks.map(id => BLOCKS_BY_ID[id]).filter(Boolean));
 const hiddenBlockItems = computed(() =>
   BLOCKS.filter(block => !notebook.seed.visibleBlocks.includes(block.id)).map(block => ({ label: block.title, value: block.id })));
 

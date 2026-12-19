@@ -106,6 +106,21 @@ h2 {
   display: block;
 }
 
+/* déplacer un bloc : on le saisit par son titre */
+.block-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.note-block.dragging {
+  opacity: 0.5;
+}
+
+.note-block.drop-target {
+  outline: 2px dashed var(--ui-primary);
+  outline-offset: 2px;
+}
+
 .add-block {
   break-inside: avoid;
   margin-bottom: 10px;
