@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Sélecteur d'objets par icône, ouvert sous le bouton d'une cellule « objet ».
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ITEM_PICKER_GROUPS, ITEM_PICTOGRAMS } from "../data/itemIcons";
+import { ITEM_PICKER_GROUPS } from "../data/itemIcons";
 import { FREE_TEXT_CHOICE } from "../domain/options";
 import { findRow } from "../domain/seed";
 import { chooseItem, notebook, switchCellToFreeText } from "../stores/notebook";
@@ -34,7 +34,7 @@ function choose(item: string) {
 }
 
 function showName(item: string) {
-  if (ITEM_PICTOGRAMS[item]) hoveredName.value = item;
+  hoveredName.value = item;
 }
 
 // un clic sur un bouton d'objet est géré par ce bouton (ouvrir ailleurs ou refermer)
