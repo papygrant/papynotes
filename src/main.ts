@@ -1,9 +1,9 @@
-// Point d'entrée : styles, application Vue, puis enregistrement.
+// Point d'entrée : styles, Nuxt UI, application Vue, puis enregistrement.
+import "./styles/global.css";
 import { createApp } from "vue";
+import ui from "@nuxt/ui/vue-plugin";
 import App from "./App.vue";
 import { startStorage } from "./stores/notebook";
-import "./styles/global.css";
 
-// #app est en display:contents : l'en-tête et <main> se placent comme enfants de <body> (voir global.css)
-createApp(App).mount("#app");
+createApp(App).use(ui).mount("#app");
 startStorage();

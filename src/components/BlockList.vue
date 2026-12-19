@@ -7,12 +7,10 @@ import { scrollToBlock } from "../ui/focus";
 import NoteBlock from "./NoteBlock.vue";
 
 const visibleBlocks = computed(() => BLOCKS.filter(block => notebook.seed.visibleBlocks.includes(block.id)));
-const hiddenBlocks = computed(() => BLOCKS.filter(block => !notebook.seed.visibleBlocks.includes(block.id)));
+const hiddenBlockItems = computed(() =>
+  BLOCKS.filter(block => !notebook.seed.visibleBlocks.includes(block.id)).map(block => ({ label: block.title, value: block.id })));
 
-function addBlock(event: Event) {
-  const select = event.target as HTMLSelectElement, blockId = select.value;
-  if (!blockId) return;
-  select.value = "";
+function addBlock(blockId: string) {
   showBlock(blockId, true);
   scrollToBlock(blockId);
 }
@@ -21,11 +19,10 @@ function addBlock(event: Event) {
 <template>
   <div class="blocks" id="blocks">
     <NoteBlock v-for="block in visibleBlocks" :key="block.id" :block="block" :seed="notebook.seed" />
-    <div v-if="hiddenBlocks.length" class="addb">
-      <select id="addBlock" aria-label="Ajouter un bloc" @change="addBlock">
-        <option value="">+ Ajouter un bloc…</option>
-        <option v-for="block in hiddenBlocks" :key="block.id" :value="block.id">{{ block.title }}</option>
-      </select>
+    <div v-if="hiddenBlockItems.length" class="add-block">
+      <!-- toujours vide : le choix ajoute le bloc -->
+      <USelect id="addBlock" :model-value="undefined" :items="hiddenBlockItems" placeholder="+ Ajouter un bloc…" size="sm" color="neutral"
+        variant="soft" class="w-56" aria-label="Ajouter un bloc" @update:model-value="addBlock($event as string)" />
     </div>
   </div>
 </template>

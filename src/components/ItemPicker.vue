@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Sélecteur d'objets par icône, ouvert sous le bouton d'une cellule « objet ».
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { ITEM_PICKER_GROUPS, ITEM_PICTOGRAMS } from "../data/itemIcons";
 import { FREE_TEXT_CHOICE } from "../domain/options";
 import { findRow } from "../domain/seed";
@@ -9,9 +9,8 @@ import { ui } from "../stores/ui";
 import { focusCell } from "../ui/focus";
 import ItemIcon from "./ItemIcon.vue";
 
-const panel = ref<HTMLElement | null>(null);
-const position = ref({ left: "0px", top: "0px" });
 const hoveredName = ref("");
+watch(() => ui.picker, () => { hoveredName.value = "" });
 
 const currentItem = computed(() => {
   const target = ui.picker;
@@ -20,22 +19,6 @@ const currentItem = computed(() => {
 const customItems = computed(() => notebook.library.customOptions.ITEM || []);
 
 const close = () => { ui.picker = null };
-
-/** Place le panneau sous le bouton, ou au-dessus s'il n'y a pas la place. */
-async function placeAndFocus() {
-  if (!ui.picker) return;
-  hoveredName.value = "";
-  await nextTick();
-  const element = panel.value;
-  if (!element) return;
-  const anchor = ui.picker.anchor.getBoundingClientRect(), width = element.offsetWidth, height = element.offsetHeight;
-  position.value = {
-    left: Math.max(8, Math.min(anchor.left, innerWidth - width - 8)) + "px",
-    top: (anchor.bottom + height + 8 < innerHeight ? anchor.bottom + 4 : Math.max(8, anchor.top - height - 4)) + "px",
-  };
-  (element.querySelector<HTMLElement>("[aria-pressed=true]") || element.querySelector<HTMLElement>("button"))?.focus();
-}
-watch(() => ui.picker, placeAndFocus);
 
 function choose(item: string) {
   const target = ui.picker;
@@ -54,41 +37,39 @@ function showName(item: string) {
   if (ITEM_PICTOGRAMS[item]) hoveredName.value = item;
 }
 
-// fermeture : clic ailleurs, Échap, défilement de la page
-function onPointerDown(event: PointerEvent) {
-  if (ui.picker && !(event.target as Element).closest("#picker,[data-pick]")) close();
+// un clic sur un bouton d'objet est géré par ce bouton (ouvrir ailleurs ou refermer)
+function keepOpenForItemButtons(event: Event) {
+  if ((event.target as Element | null)?.closest?.("[data-pick]")) event.preventDefault();
 }
-function onKeyDown(event: KeyboardEvent) {
-  if (event.key === "Escape" && ui.picker) close();
-}
-onMounted(() => {
-  document.addEventListener("pointerdown", onPointerDown);
-  addEventListener("keydown", onKeyDown);
-  document.querySelector("main")?.addEventListener("scroll", close);
-});
-onBeforeUnmount(() => {
-  document.removeEventListener("pointerdown", onPointerDown);
-  removeEventListener("keydown", onKeyDown);
-  document.querySelector("main")?.removeEventListener("scroll", close);
-});
+
+// le défilement de la page referme le sélecteur
+onMounted(() => document.querySelector(".app-main")?.addEventListener("scroll", close));
+onBeforeUnmount(() => document.querySelector(".app-main")?.removeEventListener("scroll", close));
 </script>
 
 <template>
-  <div v-if="ui.picker" id="picker" ref="panel" role="dialog" aria-label="Choisir un objet" :style="position">
-    <div id="pickName">{{ hoveredName || currentItem || "Choisis un objet" }}</div>
-    <template v-for="[groupLabel, items] in ITEM_PICKER_GROUPS" :key="groupLabel">
-      <div class="lbl">{{ groupLabel }}</div>
-      <div class="g">
-        <button v-for="item in items" :key="item" :title="item" :aria-label="item" :aria-pressed="item === currentItem"
-          @mouseover="showName(item)" @click="choose(item)">
-          <ItemIcon :item="item" />
-        </button>
+  <UPopover :open="!!ui.picker" :reference="ui.picker?.anchor" :content="{ side: 'bottom', align: 'start', onInteractOutside: keepOpenForItemButtons }"
+    @update:open="open => { if (!open) close() }">
+    <template #content>
+      <div id="picker" role="dialog" aria-label="Choisir un objet" class="max-h-[70vh] w-[min(392px,calc(100vw-16px))] overflow-auto p-2">
+        <div class="mb-1.5 min-h-[18px] text-[13px] font-semibold">{{ hoveredName || currentItem || "Choisis un objet" }}</div>
+        <template v-for="[groupLabel, items] in ITEM_PICKER_GROUPS" :key="groupLabel">
+          <div class="mt-1.5 mb-1 text-xs text-muted">{{ groupLabel }}</div>
+          <div class="item-grid">
+            <UButton v-for="item in items" :key="item" :title="item" :aria-label="item" :aria-pressed="item === currentItem" color="neutral"
+              :variant="item === currentItem ? 'soft' : 'outline'" class="size-10 justify-center p-0" :class="{ 'ring-2 ring-primary': item === currentItem }"
+              @mouseover="showName(item)" @click="choose(item)">
+              <ItemIcon :item="item" />
+            </UButton>
+          </div>
+        </template>
+        <div class="mt-2 flex flex-wrap gap-1">
+          <UButton v-for="item in customItems" :key="item" :label="item" :aria-pressed="item === currentItem" size="xs" color="neutral" variant="outline"
+            @click="choose(item)" />
+          <UButton label="Effacer" size="xs" color="neutral" variant="outline" @click="choose('')" />
+          <UButton label="Autre (texte libre)…" size="xs" color="neutral" variant="outline" @click="choose(FREE_TEXT_CHOICE)" />
+        </div>
       </div>
     </template>
-    <div class="t">
-      <button v-for="item in customItems" :key="item" :aria-pressed="item === currentItem" @click="choose(item)">{{ item }}</button>
-      <button @click="choose('')">Effacer</button>
-      <button @click="choose(FREE_TEXT_CHOICE)">Autre (texte libre)…</button>
-    </div>
-  </div>
+  </UPopover>
 </template>
