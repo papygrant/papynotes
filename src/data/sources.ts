@@ -1,28 +1,29 @@
 // Listes proposées dans les menus déroulants. Chaque colonne d'un bloc
-// (voir blocks.js) nomme une de ces sources.
+// (voir blocks.ts) nomme une de ces sources.
 // Une source est soit un tableau de noms, soit [[groupe, [noms…]], …] (optgroups).
-// La clé d'une source sert aussi à ranger les saisies libres (S.custom) :
+// La clé d'une source sert aussi à ranger les saisies libres (customOptions) :
 // ne renomme pas une clé existante.
 import {
   REGIONS, CHECKS, DUALS, ITEMS, SONGS, KEYDUNG, SOULS_BOSS, SOULS_AREA, SOULS_ENEMY,
   OCA, SILVER, BROOMS, INTERIORS, ENT_FROM, GOALS, DUNG, BOSS, REWARDS, SHOPS,
-} from "./lists.js";
-import { ALWAYS } from "./presets.js";
+} from "./lists";
+import { ALWAYS_CHECKS } from "./presets";
+import type { OptionList } from "../domain/types";
 
-const KEY_BOSS_DUNG = KEYDUNG.slice(0, 5);
-const KEYS = [
+const DUNGEONS_WITH_BOSS_KEY = KEYDUNG.slice(0, 5);
+const KEYS: string[] = [
   ...KEYDUNG.map(d => "Small Key (" + d + ")"),
   ...KEYDUNG.map(d => "Key Ring (" + d + ")"),
-  ...KEY_BOSS_DUNG.map(d => "Key Ring and Boss Key (" + d + ")"),
-  ...KEY_BOSS_DUNG.map(d => "Boss Key (" + d + ")"),
+  ...DUNGEONS_WITH_BOSS_KEY.map(d => "Key Ring and Boss Key (" + d + ")"),
+  ...DUNGEONS_WITH_BOSS_KEY.map(d => "Boss Key (" + d + ")"),
   "Boss Key (Ganon's Castle)",
 ];
 // tous les checks : ceux des fiches d'abord, puis la liste complète
-const ALL_CHECKS = [...new Set([...Object.values(ALWAYS).flat(), ...CHECKS])];
+const ALL_CHECKS = [...new Set([...Object.values(ALWAYS_CHECKS).flat(), ...CHECKS])];
 
-export const SOURCES = {
+export const OPTION_SOURCES: Record<string, OptionList> = {
   ZONE: REGIONS,
-  LOC: [["Zones", REGIONS], ["Checks", CHECKS]], // reconstruite avec les saisies libres, voir options.js
+  LOC: [["Zones", REGIONS], ["Checks", CHECKS]], // reconstruite avec les saisies libres, voir domain/options.ts
   CHK: ALL_CHECKS,
   GOAL: GOALS,
   ITEM: ITEMS,
