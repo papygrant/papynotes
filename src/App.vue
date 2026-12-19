@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Page principale : bandeau, blocs, fenêtres et raccourcis globaux.
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { fr } from "@nuxt/ui/locale";
 import { BLOCKS } from "./data/blocks";
 import { notebook, rememberForUndo, undo } from "./stores/notebook";
 import AppHeader from "./components/AppHeader.vue";
@@ -60,11 +61,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <AppHeader @open-settings="settingsDialog?.open()" @open-fiche-dialog="ficheDialog?.open()" />
-  <main>
-    <BlockList />
-  </main>
-  <SettingsDialog ref="settingsDialog" />
-  <FicheDialog ref="ficheDialog" />
-  <ItemPicker />
+  <!-- UApp : fournit à Nuxt UI les fenêtres, menus et infobulles -->
+  <UApp :locale="fr">
+    <AppHeader @open-settings="settingsDialog?.open()" @open-fiche-dialog="ficheDialog?.open()" />
+    <main class="app-main">
+      <BlockList />
+    </main>
+    <SettingsDialog ref="settingsDialog" />
+    <FicheDialog ref="ficheDialog" />
+    <ItemPicker />
+  </UApp>
 </template>

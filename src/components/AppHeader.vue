@@ -1,33 +1,30 @@
 <script setup lang="ts">
 // Bandeau du haut : fiche, nouvelle seed, enregistrer la fiche, settings, annuler, état, recherche.
-import { computed, ref } from "vue";
-import { DEFAULT_FICHE } from "../data/presets";
+import { computed } from "vue";
 import { ficheNames, notebook, startNewSeed, switchFiche, undo } from "../stores/notebook";
 import SearchBox from "./SearchBox.vue";
 
 const emit = defineEmits<{ openSettings: []; openFicheDialog: [] }>();
 
-const ficheSelect = ref<HTMLSelectElement | null>(null);
 // la fiche de la seed reste proposée même si elle a été supprimée depuis
 const ficheOptions = computed(() => {
   const names = ficheNames(), current = notebook.seed.ficheName;
   return names.includes(current) ? names : [...names, current];
 });
-
-const newSeed = () => startNewSeed(ficheSelect.value?.value || DEFAULT_FICHE);
 </script>
 
 <template>
-  <header>
-    <h1>Notes de seed</h1>
-    <select id="preset" ref="ficheSelect" aria-label="Fiche" title="Fiche" @change="switchFiche(($event.target as HTMLSelectElement).value)">
-      <option v-for="name in ficheOptions" :key="name" :value="name" :selected="name === notebook.seed.ficheName">{{ name }}</option>
-    </select>
-    <button id="new" class="gold" title="Vide les notes et repart de la fiche choisie (Annuler pour revenir)" @click="newSeed">Nouvelle seed</button>
-    <button id="saveTpl" title="Enregistrer les blocs et les lignes comme fiche" @click="emit('openFicheDialog')">Enregistrer la fiche</button>
-    <button id="openCfg" @click="emit('openSettings')">Settings</button>
-    <button id="undo" title="Annuler (Ctrl+Z)" @click="undo">Annuler</button>
-    <span id="status" :title="notebook.statusTooltip">{{ notebook.status }}</span>
+  <header class="app-header">
+    <h1 class="text-[22px] whitespace-nowrap">Notes de seed</h1>
+    <USelect id="preset" :model-value="notebook.seed.ficheName" :items="ficheOptions" size="sm" class="w-52" aria-label="Fiche"
+      @update:model-value="switchFiche($event as string)" />
+    <UButton id="new" label="Nouvelle seed" size="sm" icon="i-lucide-file-plus" title="Vide les notes et repart de la fiche choisie (Annuler pour revenir)"
+      @click="startNewSeed(notebook.seed.ficheName)" />
+    <UButton id="saveTpl" label="Enregistrer la fiche" size="sm" color="neutral" variant="outline" icon="i-lucide-save"
+      title="Enregistrer les blocs et les lignes comme fiche" @click="emit('openFicheDialog')" />
+    <UButton id="openCfg" label="Settings" size="sm" color="neutral" variant="outline" icon="i-lucide-sliders-horizontal" @click="emit('openSettings')" />
+    <UButton id="undo" label="Annuler" size="sm" color="neutral" variant="outline" icon="i-lucide-undo-2" title="Annuler (Ctrl+Z)" @click="undo" />
+    <span id="status" class="text-xs text-muted whitespace-nowrap" :title="notebook.statusTooltip">{{ notebook.status }}</span>
     <SearchBox />
   </header>
 </template>

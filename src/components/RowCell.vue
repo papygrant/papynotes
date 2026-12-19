@@ -1,15 +1,13 @@
 <script setup lang="ts">
 // Une cellule d'une ligne : objet (sélecteur d'icônes), libellé fixe, nombre,
-// texte libre ou menu déroulant, selon la colonne.
+// texte libre ou menu, selon la colonne.
 import { computed } from "vue";
 import type { ColumnDefinition, NoteRow } from "../domain/types";
-import { FREE_TEXT_CHOICE } from "../domain/options";
-import { commitFreeText, setCellValue, switchCellToFreeText, typeCellValue } from "../stores/notebook";
-import { ui } from "../stores/ui";
-import { focusCell } from "../ui/focus";
-import ItemIcon from "./ItemIcon.vue";
 import { hasItemIcon } from "../data/itemIcons";
-import OptionSelect from "./OptionSelect.vue";
+import { commitFreeText, setCellValue, typeCellValue } from "../stores/notebook";
+import { ui } from "../stores/ui";
+import ItemIcon from "./ItemIcon.vue";
+import OptionMenu from "./OptionMenu.vue";
 
 const props = defineProps<{ blockId: string; row: NoteRow; column: ColumnDefinition }>();
 
@@ -24,35 +22,29 @@ const kind = computed(() => {
 });
 const label = computed(() => props.column.label || props.column.key);
 const tooltip = computed(() => value.value || props.column.label);
-const address = computed(() => ({ blockId: props.blockId, rowId: props.row.id, columnKey: props.column.key }));
 
 function toggleItemPicker(event: MouseEvent) {
   const opened = ui.picker;
   const sameCell = opened && opened.rowId === props.row.id && opened.columnKey === props.column.key;
-  ui.picker = sameCell ? null : { ...address.value, anchor: event.currentTarget as HTMLElement };
+  ui.picker = sameCell ? null : { blockId: props.blockId, rowId: props.row.id, columnKey: props.column.key, anchor: event.currentTarget as HTMLElement };
 }
 
-function chooseFromMenu(choice: string) {
-  if (choice === FREE_TEXT_CHOICE) {
-    switchCellToFreeText(props.blockId, props.row.id, props.column.key);
-    focusCell(props.row.id, props.column.key);
-    return;
-  }
-  setCellValue(props.blockId, props.row.id, props.column.key, choice);
-}
+const inputValue = (event: Event) => (event.target as HTMLInputElement).value;
 </script>
 
 <template>
-  <button v-if="kind === 'item'" class="itb" data-pick :data-row-id="row.id" :data-column="column.key" :aria-label="label" :title="tooltip"
-    @click="toggleItemPicker">
+  <UButton v-if="kind === 'item'" data-pick :data-column="column.key" :aria-label="label" :title="tooltip" size="xs" color="neutral"
+    variant="outline" class="h-[30px] w-9 justify-center p-0" @click="toggleItemPicker">
     <ItemIcon v-if="value && hasItemIcon(value)" :item="value" />
-    <span v-else class="itx">{{ value || "—" }}</span>
-  </button>
-  <span v-else-if="kind === 'fixed'" class="fixed">{{ value }}</span>
-  <input v-else-if="kind === 'number'" :data-column="column.key" :aria-label="label" :title="tooltip" inputmode="numeric"
-    :value="value" :placeholder="column.label" @input="typeCellValue(blockId, row.id, column.key, ($event.target as HTMLInputElement).value)">
-  <input v-else-if="kind === 'freeText'" :data-column="column.key" :aria-label="label" :title="tooltip" :value="value" placeholder="Texte libre"
-    @input="typeCellValue(blockId, row.id, column.key, ($event.target as HTMLInputElement).value)"
-    @change="commitFreeText(blockId, row.id, column.key, column.source, ($event.target as HTMLInputElement).value)">
-  <OptionSelect v-else :data-column="column.key" :aria-label="label" :title="tooltip" :source="column.source" :value="value" @choose="chooseFromMenu" />
+    <span v-else class="max-w-[34px] truncate text-[11px] text-muted">{{ value || "—" }}</span>
+  </UButton>
+  <span v-else-if="kind === 'fixed'" class="px-0.5 font-semibold">{{ value }}</span>
+  <UInput v-else-if="kind === 'number'" :data-column="column.key" :aria-label="label" :title="tooltip" inputmode="numeric" size="xs"
+    :model-value="value" :placeholder="column.label" @input="typeCellValue(blockId, row.id, column.key, inputValue($event))" />
+  <UInput v-else-if="kind === 'freeText'" :data-column="column.key" :aria-label="label" :title="tooltip" size="xs" :model-value="value"
+    placeholder="Texte libre" @input="typeCellValue(blockId, row.id, column.key, inputValue($event))"
+    @change="commitFreeText(blockId, row.id, column.key, column.source, inputValue($event))" />
+  <OptionMenu v-else :data-column="column.key" :aria-label="label" :title="tooltip" :source="column.source" :value="value"
+    @choose="setCellValue(blockId, row.id, column.key, $event)"
+    @create="commitFreeText(blockId, row.id, column.key, column.source, $event)" />
 </template>

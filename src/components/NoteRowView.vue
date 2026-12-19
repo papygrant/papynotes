@@ -7,18 +7,22 @@ import { highlightedRowIds } from "../stores/ui";
 import RowCell from "./RowCell.vue";
 
 defineProps<{ block: BlockDefinition; row: NoteRow; gridColumns: string; twoPlayers: boolean }>();
+
+// un menu Nuxt UI n'accepte pas de valeur vide : « — » a sa propre valeur
+const NO_PLAYER = "none";
+const playerItems = [{ label: "—", value: NO_PLAYER }, ...PLAYERS.map(player => ({ label: player, value: player }))];
 </script>
 
 <template>
   <div class="r" :class="{ done: row.done, match: highlightedRowIds.has(row.id) }" :data-row="row.id" :style="{ gridTemplateColumns: gridColumns }">
     <RowCell v-for="column in block.columns" :key="column.key" :block-id="block.id" :row="row" :column="column" />
-    <select v-if="twoPlayers" data-column="player" aria-label="Joueur" @change="setRowPlayer(block.id, row.id, ($event.target as HTMLSelectElement).value as Player | '')">
-      <option value="">—</option>
-      <option v-for="player in PLAYERS" :key="player" :selected="row.player === player">{{ player }}</option>
-    </select>
-    <span class="act">
-      <button class="ic" :class="{ on: row.done }" aria-label="Fait" title="Fait" @click="toggleRowDone(block.id, row.id)">✓</button>
-      <button class="ic" aria-label="Supprimer la ligne" title="Supprimer la ligne" @click="deleteRow(block.id, row.id)">✕</button>
+    <USelect v-if="twoPlayers" data-column="player" aria-label="Joueur" size="xs" :items="playerItems" :model-value="row.player || NO_PLAYER"
+      @update:model-value="setRowPlayer(block.id, row.id, $event === NO_PLAYER ? '' : ($event as Player))" />
+    <span class="act flex gap-0.5">
+      <UButton icon="i-lucide-check" size="xs" square :color="row.done ? 'primary' : 'neutral'" :variant="row.done ? 'solid' : 'ghost'"
+        aria-label="Fait" title="Fait" @click="toggleRowDone(block.id, row.id)" />
+      <UButton icon="i-lucide-x" size="xs" square color="neutral" variant="ghost" aria-label="Supprimer la ligne" title="Supprimer la ligne"
+        @click="deleteRow(block.id, row.id)" />
     </span>
   </div>
 </template>
