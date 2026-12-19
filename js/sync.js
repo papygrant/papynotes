@@ -20,7 +20,7 @@ async function flush() {
     for (const id of ids) {
       await db.doc(docPath(id)).delete();
     }
-    if (tpl) await db.doc(docPath("_templates")).set({ kind: "templates", t: clone(S.templates), c: clone(S.custom), updated: S.tplUpdated });
+    if (tpl) await db.doc(docPath("_templates")).set({ kind: "templates", t: clone(S.templates), c: clone(S.custom), h: [...S.hidden], updated: S.tplUpdated });
     $("status").textContent = "Fiches enregistrées";
   } catch (e) {
     ids.forEach(i => pending.seeds.add(i));
@@ -55,7 +55,7 @@ async function pull() {
       if (!r) continue;
       if (r.kind === "templates") {
         if ((r.updated || 0) > (S.tplUpdated || 0)) {
-          S.templates = clone(r.t || {}); S.custom = clone(r.c || {});
+          S.templates = clone(r.t || {}); S.custom = clone(r.c || {}); S.hidden = [...(r.h || [])];
           clearOptionCache(); S.tplUpdated = r.updated; changed = true;
         } else if ((r.updated || 0) < (S.tplUpdated || 0)) pending.templates = true;
         remote.add("_templates");
@@ -64,7 +64,7 @@ async function pull() {
       // anciennes seeds enregistrées sur le compte : à effacer
       pending.seeds.add(doc.id || r.id);
     }
-    if (!remote.has("_templates") && (Object.keys(S.templates).length || Object.keys(S.custom).length)) pending.templates = true;
+    if (!remote.has("_templates") && (Object.keys(S.templates).length || Object.keys(S.custom).length || S.hidden.length)) pending.templates = true;
     if (changed) { saveLocal(); render() }
     flush();
   } catch (e) {}

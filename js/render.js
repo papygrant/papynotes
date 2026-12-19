@@ -1,7 +1,6 @@
 // Affichage : tout l'écran est reconstruit à partir de l'état à chaque changement.
 import { BLOCKS, SETTINGS } from "./data/blocks.js";
-import { PRESETS } from "./data/presets.js";
-import { S, cur } from "./store.js";
+import { S, cur, listFiches } from "./store.js";
 import { opts } from "./options.js";
 import { icon } from "./icons.js";
 import { $, esc } from "./util.js";
@@ -40,15 +39,14 @@ function blockHtml(b, s) {
 }
 
 function tplOptions() {
-  const custom = Object.keys(S.templates).filter(n => !PRESETS[n]).sort();
-  return [...Object.keys(PRESETS), ...custom].map(n => `<option value="${esc(n)}">${esc(n)}${S.templates[n] && PRESETS[n] ? " (modifiée)" : ""}</option>`).join("");
+  return listFiches().map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
 }
 
 export function render() {
   const s = cur(), on = new Set(s.on);
-  $("preset").innerHTML = tplOptions() + (PRESETS[s.preset] || S.templates[s.preset] ? "" : `<option value="${esc(s.preset)}">${esc(s.preset)}</option>`);
+  $("preset").innerHTML = tplOptions() + (listFiches().includes(s.preset) ? "" : `<option value="${esc(s.preset)}">${esc(s.preset)}</option>`);
   $("preset").value = s.preset;
-  $("dl-tpl").innerHTML = Object.keys({ ...PRESETS, ...S.templates }).map(n => `<option value="${esc(n)}">`).join("");
+  $("dl-tpl").innerHTML = listFiches().map(n => `<option value="${esc(n)}">`).join("");
   SETTINGS.forEach(([box, items]) => $(box).innerHTML = items.map(([id, l]) => `<label><input type="checkbox" data-set="${id}"${(id === "players" ? s.players : on.has(id)) ? " checked" : ""}> ${esc(l)}</label>`).join(""));
   $("playersBox").hidden = !s.players;
   const vis = BLOCKS.filter(b => on.has(b.id)), hidden = BLOCKS.filter(b => !on.has(b.id));

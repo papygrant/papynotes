@@ -7,7 +7,7 @@
 // disparaît quand on ferme l'onglet.
 // En mémoire :
 //   S = { sessions: {id: seed}, cur: id de la seed en cours,
-//         templates: {nom: fiche}, custom: {source: [saisies libres]}, tplUpdated }
+//         templates: {nom: fiche}, custom: {source: [saisies libres]}, hidden: [fiches d'origine supprimées], tplUpdated }
 //   seed  = { id, v: 3, name, preset, on: [blocs affichés], players, created, updated,
 //             stext, p1, p2, notes, b: {bloc: [lignes {id, done, pl, <champs>, _<champ>: texte libre}]} }
 //   fiche = { on, players, rows: {bloc: [lignes sans les réponses]} }
@@ -19,7 +19,7 @@ import { uid, today } from "./util.js";
 export const LS = "ootnotes.v1";
 export const SEED_VERSION = 3;
 
-export let S = { sessions: {}, cur: null, templates: {}, tplUpdated: 0 };
+export let S = { sessions: {}, cur: null, templates: {}, hidden: [], tplUpdated: 0 };
 // ce qui reste à envoyer au compte (voir sync.js)
 export const pending = { seeds: new Set(), templates: false };
 
@@ -29,6 +29,11 @@ export const row = (s, b, id) => (s.b[b] || []).find(r => r.id === id);
 const struct = k => BLOCK[k]?.struct || [];
 
 // ---------- fiches ----------
+// fiches proposées : celles d'origine non supprimées, puis les fiches créées
+export function listFiches() {
+  const own = Object.keys(S.templates).filter(n => !PRESETS[n]).sort();
+  return [...Object.keys(PRESETS).filter(n => !S.hidden.includes(n)), ...own];
+}
 export function getTpl(name) {
   const t = S.templates[name];
   if (t) return t;
@@ -100,7 +105,7 @@ export function migrate(s) {
 // remplace tout l'état (chargement, reprise par l'hôte)
 export function replaceState(next) {
   S = next;
-  S.sessions = S.sessions || {}; S.templates = S.templates || {}; S.custom = S.custom || {};
+  S.sessions = S.sessions || {}; S.templates = S.templates || {}; S.custom = S.custom || {}; S.hidden = S.hidden || [];
   Object.keys(S.sessions).forEach(k => S.sessions[k] = migrate(S.sessions[k]));
 }
 
@@ -111,7 +116,7 @@ export const onPersist = f => { afterPersist = f };
 
 export const SS = "ootnotes.seed";
 export function saveLocal() {
-  try { localStorage.setItem(LS, JSON.stringify({ templates: S.templates, custom: S.custom, tplUpdated: S.tplUpdated })) } catch (e) {}
+  try { localStorage.setItem(LS, JSON.stringify({ templates: S.templates, custom: S.custom, hidden: S.hidden, tplUpdated: S.tplUpdated })) } catch (e) {}
   try { sessionStorage.setItem(SS, JSON.stringify(cur())) } catch (e) {}
 }
 export function persist() {
@@ -126,8 +131,8 @@ export function touch() {
 }
 
 // ---------- chargement ----------
-try { const raw = localStorage.getItem(LS); if (raw) { const o = JSON.parse(raw); S.templates = o.templates || {}; S.custom = o.custom || {}; S.tplUpdated = o.tplUpdated || 0 } } catch (e) {}
-S.sessions = {}; S.templates = S.templates || {}; S.custom = S.custom || {};
+try { const raw = localStorage.getItem(LS); if (raw) { const o = JSON.parse(raw); S.templates = o.templates || {}; S.custom = o.custom || {}; S.hidden = o.hidden || []; S.tplUpdated = o.tplUpdated || 0 } } catch (e) {}
+S.sessions = {}; S.templates = S.templates || {}; S.custom = S.custom || {}; S.hidden = S.hidden || [];
 try { const raw = sessionStorage.getItem(SS); if (raw) { const s = migrate(JSON.parse(raw)); S.sessions[s.id] = s; S.cur = s.id } } catch (e) {}
 if (!S.cur || !S.sessions[S.cur]) { const s = blank("Standard"); S.sessions[s.id] = s; S.cur = s.id }
 // les anciennes versions gardaient les seeds dans localStorage : on les retire
