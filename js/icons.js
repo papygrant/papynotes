@@ -1,0 +1,127 @@
+// Icônes des objets.
+// 1. Sprites de l'utilisateur : icons/<nom-en-minuscules-avec-tirets>.png
+//    (ex. "Biggoron's Sword" -> icons/biggoron-s-sword.png). Pour en ajouter
+//    un, dépose le PNG dans icons/ et ajoute le nom de l'objet dans SPRITES.
+// 2. Sinon, pictogramme SVG : forme de SHAPES + couleur, dans ICON_SHAPE.
+import { SONGS } from "./data/lists.js";
+
+export const SPRITES = new Set([
+  "Biggoron's Sword",
+  "Big Poe",
+  "Boss Key",
+  "Bolero of Fire",
+  "Bomb Bag",
+  "Boomerang",
+  "Bottle",
+  "Fairy Bow",
+  "Claim Check",
+  "Compass",
+  "Deku Shield",
+  "Din's Fire",
+  "Epona's Song",
+  "Fire Arrows",
+  "Farore's Wind",
+  "Progressive Strength",
+  "Goron Tunic",
+  "Eyedrops",
+  "Megaton Hammer",
+  "Hover Boots",
+  "Progressive Hookshot",
+  "Hylian Shield",
+  "Ice Arrows",
+  "Iron Boots",
+  "Small Key",
+  "Kokiri Sword",
+  "Light Arrows",
+  "Lens of Truth",
+  "Magic Meter",
+  "Map",
+  "Minuet of Forest",
+  "Mirror Shield",
+  "Nocturne of Shadow",
+  "Ocarina",
+  "Prelude of Light",
+  "Prescription",
+  "Requiem of Spirit",
+  "Ruto's Letter",
+  "Saria's Song",
+  "Progressive Scale",
+  "Serenade of Water",
+  "Bombchus",
+  "Slingshot",
+  "Song of Storms",
+  "Song of Time",
+  "Sun's Song",
+  "Progressive Wallet",
+  "Nothing (junk)",
+  "Zelda's Lullaby",
+  "Zora Tunic",
+]);
+
+export const spriteFile = name => "icons/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+
+// Pictogrammes originaux (24x24). Chaque forme prend une couleur.
+export const SHAPES = {
+ x:c=>`<path d="M6 6l12 12M18 6L6 18" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+ sword:(c,big)=>`<path d="M${big?19:17} ${big?3:5}L8 14l2 2L${big?21:19} ${big?5:7}z" fill="${c}" stroke="#fff3" /><path d="M6 12l6 6M5 19l3-3" stroke="#a5723a" stroke-width="2.4" stroke-linecap="round"/>`,
+ sling:c=>`<path d="M12 21v-8M12 13L6 4M12 13l6-9" stroke="#a5723a" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M6 4q6 6 12 0" stroke="${c}" stroke-width="1.6" fill="none"/>`,
+ bow:c=>`<path d="M7 3q12 9 0 18" stroke="#a5723a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M7 3v18" stroke="#ddd" stroke-width="1"/><path d="M4 12h16l-3-2.5M20 12l-3 2.5" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ boom:c=>`<path d="M4 18L12 4l8 14-3 1-5-9-5 9z" fill="${c}" stroke="#0004"/>`,
+ bomb:c=>`<circle cx="11" cy="14" r="7" fill="${c}"/><circle cx="8.5" cy="11.5" r="2" fill="#fff5"/><path d="M15 8l3-3" stroke="#a5723a" stroke-width="2"/><circle cx="19" cy="4" r="1.8" fill="#f6b21b"/>`,
+ chu:c=>`<ellipse cx="12" cy="13" rx="8" ry="6" fill="${c}"/><circle cx="7" cy="20" r="2" fill="#444"/><circle cx="17" cy="20" r="2" fill="#444"/><path d="M20 12q3-4 0-7" stroke="${c}" stroke-width="2" fill="none"/><circle cx="9" cy="11" r="1.4" fill="#fff"/>`,
+ hook:c=>`<path d="M5 19l9-9" stroke="#999" stroke-width="2" stroke-dasharray="2 1.5"/><path d="M13 11l5-5m0 0l-1 4m1-4l-4 1" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="3" y="16" width="6" height="6" rx="1.5" fill="${c}"/>`,
+ hammer:c=>`<rect x="4" y="3" width="16" height="7" rx="2" fill="${c}"/><rect x="10.5" y="10" width="3" height="12" rx="1" fill="#a5723a"/>`,
+ lens:c=>`<circle cx="10" cy="10" r="6" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.4"/><path d="M14.5 14.5L20 20" stroke="#a5723a" stroke-width="3" stroke-linecap="round"/>`,
+ flame:c=>`<path d="M12 2c2 5 7 7 7 13a7 7 0 01-14 0c0-4 3-5 3-9 2 2 2 4 2 4s3-3 2-8z" fill="${c}"/><path d="M12 13c1 2 3 3 3 5a3 3 0 01-6 0c0-2 2-2 3-5z" fill="#fff6"/>`,
+ wind:c=>`<path d="M3 9h11a3 3 0 10-3-3M3 14h15a3 3 0 11-3 3M3 19h7" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+ gem:c=>`<path d="M12 2l8 8-8 12-8-12z" fill="${c}"/><path d="M12 2l3 8-3 12-3-12z" fill="#fff4"/>`,
+ arrow:c=>`<path d="M4 20L18 6" stroke="#a5723a" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4l-7 2 5 5z" fill="${c}"/><path d="M4 20l1-4M4 20l4-1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="6" r="4" fill="${c}" fill-opacity=".35"/>`,
+ bottle:c=>`<path d="M9 2h6v3l3 4v11a2 2 0 01-2 2H8a2 2 0 01-2-2V9l3-4z" fill="${c}" fill-opacity=".35" stroke="#ddd" stroke-width="1.6"/><rect x="8.5" y="1" width="7" height="3" rx="1" fill="#a5723a"/>`,
+ letter:c=>`<rect x="3" y="6" width="18" height="13" rx="1.5" fill="#eee"/><path d="M3 7l9 6 9-6" stroke="${c}" stroke-width="2" fill="none"/><circle cx="12" cy="13" r="2" fill="${c}"/>`,
+ ghost:c=>`<path d="M5 21V11a7 7 0 0114 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z" fill="${c}"/><circle cx="9.5" cy="11" r="1.6" fill="#111"/><circle cx="14.5" cy="11" r="1.6" fill="#111"/>`,
+ fist:c=>`<rect x="5" y="9" width="14" height="10" rx="3" fill="${c}"/><path d="M8 9V6M11 9V5M14 9V5M17 9V6" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><rect x="7" y="18" width="10" height="4" rx="1" fill="#0005"/>`,
+ scale:c=>`<path d="M12 2c5 4 7 9 4 15-1 2-3 4-4 5-1-1-3-3-4-5-3-6-1-11 4-15z" fill="${c}"/><path d="M12 6v13" stroke="#fff6" stroke-width="1.4"/>`,
+ wallet:c=>`<path d="M5 9h14l-1 12H6z" fill="${c}"/><path d="M8 9q4-7 8 0" stroke="${c}" stroke-width="2" fill="none"/><path d="M9 4h6" stroke="#a5723a" stroke-width="2"/>`,
+ jar:c=>`<path d="M8 3h8v3q4 3 4 8 0 7-8 7t-8-7q0-5 4-8z" fill="${c}"/><rect x="7" y="2" width="10" height="3" rx="1" fill="#a5723a"/>`,
+ heart:c=>`<path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z" fill="${c}" stroke="#fff" stroke-width="1.6"/>`,
+ shield:(c,s)=>`<path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z" fill="${c}" stroke="${s||"#0005"}" stroke-width="1.6"/><path d="M12 7l3 5h-6z" fill="${s||"#fff5"}"/>`,
+ tunic:c=>`<path d="M8 3l-5 4 3 4 2-2v12h8V9l2 2 3-4-5-4q-2 2-4 0-2 2-4 0z" fill="${c}"/>`,
+ boots:c=>`<path d="M7 3h7v11l6 3v4H5V14z" fill="${c}" stroke="#0005"/>`,
+ stone:c=>`<path d="M8 2h8l5 6v8l-5 6H8l-5-6V8z" fill="${c}"/><circle cx="12" cy="12" r="3" fill="#0004"/>`,
+ ocarina:c=>`<ellipse cx="12" cy="13" rx="9" ry="6" fill="${c}"/><path d="M19 10l3-3" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="12" r="1.2" fill="#0007"/><circle cx="13" cy="11" r="1.2" fill="#0007"/><circle cx="11" cy="15" r="1.2" fill="#0007"/>`,
+ egg:c=>`<path d="M12 2c5 0 8 9 8 13a8 8 0 01-16 0c0-4 3-13 8-13z" fill="${c}"/><circle cx="9" cy="10" r="1.5" fill="#0003"/><circle cx="14" cy="15" r="2" fill="#0003"/>`,
+ ticket:c=>`<path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z" fill="${c}"/><path d="M14 7v10" stroke="#0005" stroke-dasharray="1.5 1.5"/>`,
+ paper:c=>`<path d="M6 2h9l4 4v16H6z" fill="#eee"/><path d="M9 10h7M9 14h7M9 18h5" stroke="${c}" stroke-width="1.6"/>`,
+ drop:c=>`<path d="M12 2c4 6 7 9 7 13a7 7 0 01-14 0c0-4 3-7 7-13z" fill="${c}"/><path d="M9 15a3 3 0 003 3" stroke="#fff8" stroke-width="1.6" fill="none"/>`,
+ box:c=>`<path d="M3 8l9-4 9 4v10l-9 4-9-4z" fill="${c}"/><path d="M3 8l9 4 9-4M12 12v10" stroke="#0005" stroke-width="1.4" fill="none"/>`,
+ token:c=>`<circle cx="12" cy="12" r="9" fill="${c}"/><path d="M12 5l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="#0004"/>`,
+ key:c=>`<circle cx="7" cy="8" r="4.5" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M10 11l10 10M16 17l3-3M18 19l2-2" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+ bkey:c=>`<path d="M4 4h8v8H4z" fill="${c}"/><circle cx="8" cy="8" r="2" fill="#0006"/><path d="M11 11l9 9M15 15l3-3M18 18l2-2" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`,
+ map:c=>`<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="${c}"/><path d="M9 3v16M15 5v16" stroke="#0004"/>`,
+ compass:c=>`<circle cx="12" cy="12" r="9" fill="${c}" stroke="#ddd" stroke-width="1.6"/><path d="M12 4l3 8h-6z" fill="#d0434c"/><path d="M12 20l-3-8h6z" fill="#eee"/>`,
+ note:c=>`<path d="M9 18V5l11-2v12" stroke="${c}" stroke-width="2.6" fill="none"/><circle cx="6.5" cy="18" r="3.5" fill="${c}"/><circle cx="17.5" cy="15" r="3.5" fill="${c}"/>`,
+ warp:c=>`<circle cx="12" cy="12" r="10" fill="${c}" fill-opacity=".25"/><path d="M10 17V6l7-1.5v10" stroke="${c}" stroke-width="2.4" fill="none"/><circle cx="8" cy="17" r="3" fill="${c}"/><circle cx="15" cy="14.5" r="3" fill="${c}"/>`,
+ medal:c=>`<circle cx="12" cy="13" r="8" fill="${c}" stroke="#e2b93b" stroke-width="2"/><path d="M8 2l4 4 4-4" stroke="#e2b93b" stroke-width="2" fill="none"/>`,
+};
+
+// nom de l'objet -> [forme, couleur, option de la forme]
+export const ICON_SHAPE = {
+ "Nothing (junk)":["x","#9a9ca8"],"Kokiri Sword":["sword","#cfd3da"],"Biggoron's Sword":["sword","#8fc3ff",1],"Slingshot":["sling","#d9b37c"],"Fairy Bow":["bow","#e2b93b"],"Boomerang":["boom","#4f8fe0"],"Bomb Bag":["bomb","#3a63c9"],"Bombchus":["chu","#c84a4a"],"Progressive Hookshot":["hook","#c9ccd4"],"Megaton Hammer":["hammer","#8a8fa0"],"Lens of Truth":["lens","#c86bd0"],
+ "Din's Fire":["flame","#e0532f"],"Farore's Wind":["wind","#4ec07a"],"Nayru's Love":["gem","#4fa3e8"],"Fire Arrows":["arrow","#e0532f"],"Ice Arrows":["arrow","#6fc6f0"],"Light Arrows":["arrow","#f3e06b"],"Blue Fire Arrows":["arrow","#3fa9ff"],
+ "Bottle":["bottle","#7fc4e8"],"Ruto's Letter":["letter","#3e7fd0"],"Big Poe":["ghost","#9a7be0"],"Progressive Strength":["fist","#b88a4a"],"Progressive Scale":["scale","#c9ccd4"],"Progressive Wallet":["wallet","#5dbb63"],"Magic Meter":["jar","#4ec07a"],"Double Defense":["heart","#e0435a"],
+ "Deku Shield":["shield","#a5723a"],"Hylian Shield":["shield","#3e6fd0","#c9ccd4"],"Mirror Shield":["shield","#d0434c","#e2b93b"],"Goron Tunic":["tunic","#d0434c"],"Zora Tunic":["tunic","#3e7fd0"],"Iron Boots":["boots","#7d828f"],"Hover Boots":["boots","#e2b93b"],"Stone of Agony":["stone","#8a8fa0"],"Ocarina":["ocarina","#4f8fe0"],
+ "Zelda's Letter":["letter","#c86bd0"],"Weird Egg":["egg","#f0e2c0"],"Pocket Egg":["egg","#e8c9a0"],"Claim Check":["ticket","#e2b93b"],"Prescription":["paper","#d0434c"],"Eyedrops":["drop","#6fc6f0"],"Adult Trade Item":["box","#b88a4a"],"Child Trade Item":["box","#d9b37c"],
+ "Gold Skulltula Token":["token","#e2b93b"],"Small Key":["key","#c9ccd4"],"Boss Key":["bkey","#e2b93b"],"Map":["map","#d9b37c"],"Compass":["compass","#3a3d48"],
+ "Zelda's Lullaby":["note","#c86bd0"],"Saria's Song":["note","#4ec07a"],"Epona's Song":["note","#e8913a"],"Song of Time":["note","#4fa3e8"],"Sun's Song":["note","#f3e06b"],"Song of Storms":["note","#9aa0b0"],
+ "Minuet of Forest":["warp","#4ec07a"],"Bolero of Fire":["warp","#e0532f"],"Serenade of Water":["warp","#4fa3e8"],"Nocturne of Shadow":["warp","#a77be0"],"Requiem of Spirit":["warp","#e8913a"],"Prelude of Light":["warp","#f3e06b"]};
+
+export function icon(name) {
+  if (SPRITES.has(name)) return `<img src="${spriteFile(name)}" alt="" width="24" height="24" style="object-fit:contain">`;
+  const d = ICON_SHAPE[name];
+  if (!d) return "";
+  const [shape, color, opt] = d;
+  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${SHAPES[shape](color, opt)}</svg>`;
+}
+
+// Groupes du sélecteur d'objets
+export const ICON_GROUPS = [["Équipement",["Kokiri Sword","Biggoron's Sword","Deku Shield","Hylian Shield","Mirror Shield","Goron Tunic","Zora Tunic","Iron Boots","Hover Boots","Progressive Strength","Progressive Scale","Progressive Wallet","Magic Meter","Double Defense","Stone of Agony"]],["Objets",["Slingshot","Fairy Bow","Boomerang","Bomb Bag","Bombchus","Progressive Hookshot","Megaton Hammer","Lens of Truth","Din's Fire","Farore's Wind","Nayru's Love","Fire Arrows","Ice Arrows","Light Arrows","Blue Fire Arrows","Bottle","Ruto's Letter","Big Poe","Ocarina"]],["Chants",SONGS],["Quêtes et clés",["Zelda's Letter","Weird Egg","Pocket Egg","Child Trade Item","Adult Trade Item","Claim Check","Prescription","Eyedrops","Gold Skulltula Token","Small Key","Boss Key","Map","Compass","Nothing (junk)"]]];
