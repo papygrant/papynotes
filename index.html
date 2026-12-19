@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes de seed OoTR</title>
-<meta name="claude:search" content="Carnet de notes pour Ocarina of Time Randomizer : on y consigne les indices des pierres à potins pendant une seed. Une grille de régions se colore en Way of the Hero, Barren ou Path, avec Always, Sometimes, duals, spawns, objets, chants, récompenses, donjons ER et MQ, shops, toutes les entrées Mix Pool, clés et âmes. Les sections affichées dépendent du type de settings choisi, avec une colonne J1/J2 pour commenter ou jouer à plusieurs, comme un tracker d'indices.">
+<meta name="claude:search" content="Carnet de notes pour Ocarina of Time Randomizer : on y consigne les indices des pierres à potins pendant une seed. Une grille de régions se colore en Way of the Hero, Barren ou Path, avec Always, Sometimes, duals, spawns, objets, chants, récompenses, donjons ER et MQ, shops, toutes les entrées Mix Pool, clés et âmes. Les sections affichées dépendent du type de settings choisi, avec une colonne J1/J2 pour commenter ou jouer à plusieurs, comme un tracker d'indices, sur un fond sombre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f3f1e8,#0c1a14);--panel:light-dark(#ffffff,#13261d);--ink:light-dark(#13261d,#ece8d8);--mute:light-dark(#5b6a60,#9fae9f);
---line:light-dark(#d9d5c4,#284236);--band:#123526;--bandink:#f3edd5;--gold:#e2b93b;--goldink:#3a2a00;--red:#c8323c;--barren:light-dark(#d5d2c6,#2a3631);--field:light-dark(#faf9f4,#0f2019)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#14151a;--panel:#1d1f26;--ink:#ece9e0;--mute:#9a9ca8;
+--line:#2e313b;--band:#0d0e12;--bandink:#f1ede2;--gold:#e2b93b;--goldink:#2e2200;--red:#d0434c;--barren:#2a2c33;--field:#111217}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -26,10 +26,10 @@ textarea{min-height:120px;resize:vertical}
 header{background:var(--band);color:var(--bandink);padding-block:18px 14px}
 header .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 header .top{justify-content:space-between;margin-bottom:12px}
-header select,header input{background:#0b2419;border-color:#2d5442;color:var(--bandink)}
-header button{background:#1c4733;border-color:#2d5442;color:var(--bandink)}
+header select,header input{background:#16171d;border-color:#353844;color:var(--bandink)}
+header button{background:#23252d;border-color:#353844;color:var(--bandink)}
 header button.primary{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:600}
-#status{font-size:13px;color:#b9c9b5}
+#status{font-size:13px;color:#a9abb6}
 #sess{flex:1 1 220px;max-width:340px}
 #preset{flex:0 1 190px}
 #find{flex:1 1 200px}
@@ -95,7 +95,7 @@ dialog .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-
 .stepper output{font-size:22px;font-weight:700;min-width:2ch;text-align:center}
 .found{margin-top:8px;font-size:14px}
 .found:empty{display:none}
-.found div{padding:4px 0;border-top:1px solid #2d5442}
+.found div{padding:4px 0;border-top:1px solid #353844}
 .empty{color:var(--mute);font-size:14px;padding:6px 0}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
 .mods label{display:flex;gap:8px;align-items:center;min-height:40px}
