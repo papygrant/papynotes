@@ -196,7 +196,7 @@ dialog .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-
   <h2>Notes libres</h2>
   <textarea id="notes" style="margin-top:12px" placeholder="Tout le reste : routing, trucs à vérifier…"></textarea>
  </section>
- <p class="hint" style="padding-block:18px">Tes seeds sont enregistrées sur ton compte et restent privées.</p>
+ <p class="hint" id="where" style="padding-block:18px">Tes seeds sont enregistrées dans ce navigateur.</p>
 </main>
 
 <dialog id="dlg">
@@ -531,7 +531,7 @@ hot?.ready?.(d=>{if(d?.S?.sessions&&d.S.sessions[d.S.cur]){S=d.S;Object.values(S
   const [d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
   if(!d||!u)return;
   const id=await u.id();if(!id)return;
-  db=d;uidUser=id;
+  db=d;uidUser=id;$("where").textContent="Tes seeds sont enregistrées sur ton compte et restent privées.";
   const snap=await db.collection("data/users/"+id).get();
   if(snap.metadata?.fromCache&&!snap.docs.length)return;
   let changed=false;

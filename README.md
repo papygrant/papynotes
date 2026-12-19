@@ -1,5 +1,7 @@
 # papynotes
 
+En ligne : https://papygrant.github.io/papynotes/
+
 Carnet de notes pour les seeds d'Ocarina of Time Randomizer ([ootrandomizer.com](https://ootrandomizer.com)).
 
 Une seule page HTML (`index.html`) sans dépendance. Pendant une seed, on y note les indices des pierres à potins :
@@ -10,4 +12,4 @@ Une seule page HTML (`index.html`) sans dépendance. Pendant une seed, on y note
 - clés, âmes, notes d'ocarina, rubis d'argent, boss vaincus (Allsanity, RSL) ;
 - types de settings : Standard, Tournoi Fr, League, RSL, Mix Pool, Coop, Multi, Allsanity et versions « Com » avec colonne J1/J2.
 
-Les seeds sont gardées dans le navigateur (localStorage). Hébergée comme Artifact Claude, la page les enregistre aussi sur le compte de l'utilisateur.
+Sur GitHub Pages, les seeds sont gardées dans le navigateur (localStorage) : elles ne passent pas d'un appareil à l'autre. Hébergée comme Artifact Claude, la page les enregistre aussi sur le compte de l'utilisateur.
