@@ -47,12 +47,16 @@ export function createAccountSync(hooks: AccountSyncHooks) {
     }
   }
 
-  /** À appeler après chaque modification : envoi groupé un peu plus tard. */
-  function scheduleSend(libraryChanged: boolean): void {
+  /** À appeler après chaque modification : envoi groupé un peu plus tard (tout de suite si `now`). */
+  function scheduleSend(libraryChanged: boolean, now = false): void {
     if (libraryChanged) libraryToSend = true;
     clearTimeout(timer);
-    timer = setTimeout(send, SEND_DELAY_MS);
+    if (now) void send(); else timer = setTimeout(send, SEND_DELAY_MS);
   }
+
+  // la page se ferme ou passe en arrière-plan : envoyer ce qui attend
+  window.addEventListener("pagehide", () => { if (libraryToSend) { clearTimeout(timer); void send() } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && libraryToSend) { clearTimeout(timer); void send() } });
 
   /** Au chargement : récupère la bibliothèque du compte si elle est plus récente, puis envoie le reste. */
   async function start(): Promise<void> {

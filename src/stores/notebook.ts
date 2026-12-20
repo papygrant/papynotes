@@ -43,7 +43,8 @@ function save(libraryChanged = false): void {
   saveLibrary(notebook.library);
   saveSeed(notebook.seed);
   hot?.snapshot?.(() => ({ S: { ...writeLibrary(notebook.library), sessions: { [notebook.seed.id]: writeSeed(notebook.seed) }, cur: notebook.seed.id } }));
-  accountSync.scheduleSend(libraryChanged);
+  // une fiche enregistrée ou supprimée part tout de suite sur le compte
+  accountSync.scheduleSend(libraryChanged, libraryChanged);
 }
 
 function markLibraryChanged(): void {
@@ -209,7 +210,9 @@ export function startStorage(): void {
   hot?.ready?.(saved => {
     const stored = saved?.S;
     if (!stored?.sessions?.[stored.cur]) return;
-    notebook.library = readLibrary(stored);
+    // ne jamais revenir à des fiches plus anciennes que celles du navigateur
+    const savedLibrary = readLibrary(stored);
+    if (savedLibrary.updatedAt >= notebook.library.updatedAt) notebook.library = savedLibrary;
     notebook.seed = readSeed(stored.sessions[stored.cur], notebook.library);
     saveLibrary(notebook.library);
     saveSeed(notebook.seed);
