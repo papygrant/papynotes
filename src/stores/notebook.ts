@@ -17,9 +17,20 @@ const UNDO_LIMIT = 60;
 export const DEFAULT_STATUS = "Seed non enregistrée";
 const DEFAULT_STATUS_TOOLTIP = "Les fiches et les ajouts aux listes sont gardés dans ce navigateur. La seed en cours n'est pas enregistrée : elle disparaît quand tu fermes l'onglet.";
 
+/**
+ * Une fiche enregistrée après la dernière modification de la seed (dans un autre
+ * onglet, ou avant de rouvrir la page) remplace les blocs et leur emplacement de
+ * la seed. Les lignes déjà remplies sont gardées.
+ */
+function followNewerFiche(seed: Seed, library: SavedLibrary): void {
+  if (library.updatedAt > seed.updatedAt && listFicheNames(library).includes(seed.ficheName)) applyFiche(seed, library, seed.ficheName);
+}
+
 function initialState() {
   const library = loadLibrary();
-  const seed = loadSeed(library) || createSeed(library, DEFAULT_FICHE);
+  const loaded = loadSeed(library);
+  if (loaded) followNewerFiche(loaded, library);
+  const seed = loaded || createSeed(library, DEFAULT_FICHE);
   return { library, seed, status: DEFAULT_STATUS, statusTooltip: DEFAULT_STATUS_TOOLTIP };
 }
 
@@ -46,6 +57,14 @@ function save(libraryChanged = false): void {
   // une fiche enregistrée ou supprimée part tout de suite sur le compte
   accountSync.scheduleSend(libraryChanged, libraryChanged);
 }
+
+// Fiche enregistrée dans un autre onglet : cet onglet la reprend tout de suite.
+if (typeof window !== "undefined") window.addEventListener("storage", event => {
+  if (event.storageArea !== localStorage || event.key !== "ootnotes.v1") return;
+  notebook.library = loadLibrary();
+  followNewerFiche(notebook.seed, notebook.library);
+  saveSeed(notebook.seed);
+});
 
 function markLibraryChanged(): void {
   notebook.library.updatedAt = Date.now();
