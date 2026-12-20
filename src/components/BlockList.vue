@@ -3,7 +3,8 @@
 // la page (largeur maximale fixe, centrée). Quand la fenêtre devient trop étroite,
 // les deux colonnes s'empilent : d'abord les blocs de gauche, puis ceux de droite.
 // Un bloc placé à la main garde sa colonne (seed.blockColumns) ; les autres vont
-// dans la colonne la moins remplie.
+// dans la colonne la moins remplie. Si les blocs dépassent la hauteur de la
+// fenêtre, ils sont réduits (zoom) pour tout voir sans faire défiler.
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { BLOCKS, BLOCKS_BY_ID } from "../data/blocks";
 import { moveBlockToColumn, notebook, showBlock } from "../stores/notebook";
@@ -13,7 +14,13 @@ import NoteBlock from "./NoteBlock.vue";
 
 const COLUMNS = 2;
 /** En dessous de cette largeur (px), une seule colonne. */
-const ONE_COLUMN_BELOW = 1000;
+const ONE_COLUMN_BELOW = 760;
+/** Réduction la plus forte pour faire tenir les blocs en hauteur ; au-delà, on fait défiler. */
+const MIN_ZOOM = 0.5;
+/** Sous cette largeur de fenêtre (téléphone), pas de réduction : la page défile. */
+const NO_ZOOM_BELOW = 700;
+/** Largeur maximale de la zone des blocs (px), centrée. */
+const MAX_WIDTH = 1400;
 
 const shownBlocks = computed(() => notebook.seed.visibleBlocks.map(id => BLOCKS_BY_ID[id]).filter(Boolean));
 const hiddenBlockItems = computed(() =>
@@ -22,13 +29,48 @@ const hiddenBlockItems = computed(() =>
 // largeur de la fenêtre de travail
 const container = ref<HTMLElement | null>(null);
 const availableWidth = ref(window.innerWidth);
+const zoom = ref(1);
 let observer: ResizeObserver | null = null;
+let fitting = false;
+
+/** Cherche le zoom qui fait tenir les blocs dans la hauteur de la zone de travail. */
+function fitHeight(main: HTMLElement, blocks: HTMLElement): void {
+  if (fitting) return;
+  fitting = true;
+  const style = getComputedStyle(main);
+  // marge de sécurité : marges des derniers éléments, arrondis
+  const availableHeight = main.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 12;
+  const contentWidth = Math.min(MAX_WIDTH, main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+  // réduit d'un facteur z, le bloc doit être 1/z fois plus large pour garder la largeur de la page
+  const apply = (z: number) => { blocks.style.zoom = String(z); blocks.style.width = contentWidth / z + "px" };
+  let z = 1;
+  if (window.innerWidth >= NO_ZOOM_BELOW) {
+    // la hauteur dépend de la largeur (le texte se replie) : quelques essais suffisent
+    for (let attempt = 0; attempt < 6; attempt++) {
+      apply(z);
+      const height = blocks.getBoundingClientRect().height;
+      if (height <= availableHeight + 1 && (z >= 1 || height > availableHeight - 4)) break;
+      const next = Math.min(1, Math.max(MIN_ZOOM, z * availableHeight / height));
+      if (Math.abs(next - z) < 0.004) break;
+      z = next;
+    }
+  }
+  apply(z);
+  zoom.value = z;
+  fitting = false;
+}
+
 onMounted(() => {
-  const main = container.value?.parentElement;
-  if (!main) return;
-  const measure = () => { availableWidth.value = main.clientWidth };
+  const blocks = container.value, main = blocks?.parentElement;
+  if (!blocks || !main) return;
+  const measure = () => {
+    availableWidth.value = main.clientWidth;
+    fitHeight(main, blocks);
+  };
   observer = new ResizeObserver(measure);
   observer.observe(main);
+  // le contenu change aussi de hauteur (lignes ajoutées, blocs affichés)
+  observer.observe(blocks.querySelector(".block-columns") as HTMLElement);
   measure();
 });
 onBeforeUnmount(() => observer?.disconnect());

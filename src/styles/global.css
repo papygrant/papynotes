@@ -85,8 +85,8 @@ h2 {
 }
 
 /* deux colonnes de même largeur, centrées, qui s'empilent sur une fenêtre étroite */
+/* largeur et zoom réglés par BlockList (réduction pour tenir en hauteur) */
 .blocks {
-  max-width: 1400px;
   margin: 0 auto;
 }
 
