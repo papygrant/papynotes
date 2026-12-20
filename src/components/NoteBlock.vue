@@ -4,6 +4,7 @@ import { computed, ref } from "vue";
 import type { BlockDefinition, Seed } from "../domain/types";
 import { addRow, moveBlock, notebook, showBlock, typeSeedText } from "../stores/notebook";
 import { gridTemplate, naturalBlockWidth } from "../ui/blockLayout";
+import { accentOf, hasNumberedRows, hasTwoColumnRows } from "../ui/blockStyle";
 import { draggedBlockId, layoutColumns } from "../stores/ui";
 import { focusCell } from "../ui/focus";
 import NoteRowView from "./NoteRowView.vue";
@@ -11,8 +12,9 @@ import NoteRowView from "./NoteRowView.vue";
 const props = defineProps<{ block: BlockDefinition; seed: Seed }>();
 
 const rows = computed(() => props.seed.rowsByBlock[props.block.id] || []);
-const gridColumns = computed(() => gridTemplate(props.block, props.seed.twoPlayers, notebook.library.customOptions));
-const blockWidth = computed(() => props.block.fullWidth ? naturalBlockWidth(props.block, props.seed.twoPlayers, notebook.library.customOptions) + "px" : undefined);
+const gridColumns = computed(() => gridTemplate(props.block, props.seed.twoPlayers, notebook.library.customOptions, rows.value));
+const blockWidth = computed(() => props.block.fullWidth ? naturalBlockWidth(props.block, props.seed.twoPlayers, notebook.library.customOptions, rows.value) + "px" : undefined);
+const numbered = computed(() => hasNumberedRows(props.block));
 
 // déplacer un bloc : maintenir son titre et le lâcher sur un autre bloc
 const dropHere = ref(false);
@@ -42,24 +44,24 @@ function addRowAndFocus() {
 
 <template>
   <section class="note-block" :class="{ wide: block.fullWidth, 'drop-target': dropHere, dragging: draggedBlockId === block.id }" :id="'b-' + block.id"
-    :style="{ width: blockWidth }" @dragover="onDragOver" @dragleave="dropHere = false" @drop="onDrop">
-    <div class="mb-1 flex items-center gap-1.5">
-      <h2 class="block-handle flex-1 text-[17px]" draggable="true" title="Maintenir et glisser pour déplacer le bloc"
+    :style="{ width: blockWidth, '--accent': accentOf(block.id) }" @dragover="onDragOver" @dragleave="dropHere = false" @drop="onDrop">
+    <div class="block-head">
+      <h2 class="block-handle block-title" draggable="true" title="Maintenir et glisser pour déplacer le bloc"
         @dragstart="onDragStart" @dragend="draggedBlockId = ''">{{ block.title }}</h2>
-      <UButton v-if="!block.isFreeText" label="Ligne" icon="i-lucide-plus" size="xs" color="neutral" variant="soft" title="Ajouter une ligne"
-        @click="addRowAndFocus" />
-      <UButton icon="i-lucide-x" size="xs" color="neutral" variant="ghost" title="Retirer ce bloc" :aria-label="'Retirer le bloc ' + block.title"
-        @click="showBlock(block.id, false)" />
+      <!-- outils du bloc : visibles au survol -->
+      <span class="block-tools">
+        <UButton v-if="!block.isFreeText" icon="i-lucide-plus" size="xs" color="neutral" variant="ghost" title="Ajouter une ligne" aria-label="Ajouter une ligne"
+          @click="addRowAndFocus" />
+        <UButton icon="i-lucide-x" size="xs" color="neutral" variant="ghost" title="Retirer ce bloc" :aria-label="'Retirer le bloc ' + block.title"
+          @click="showBlock(block.id, false)" />
+      </span>
     </div>
     <UTextarea v-if="block.isFreeText" id="notes" :model-value="seed.freeNotes" placeholder="Routing, trucs à vérifier…" :rows="3" autoresize
       class="w-full" @update:model-value="typeSeedText('freeNotes', String($event))" />
     <template v-else>
-      <div v-if="rows.length" class="cols" :style="{ gridTemplateColumns: gridColumns }">
-        <span v-for="column in block.columns" :key="column.key">{{ column.label }}</span>
-        <span v-if="seed.twoPlayers">Joueur</span>
-      </div>
-      <div class="rows">
-        <NoteRowView v-for="row in rows" :key="row.id" :block="block" :row="row" :grid-columns="gridColumns" :two-players="seed.twoPlayers" />
+      <div class="rows" :class="{ 'two-columns': hasTwoColumnRows(block) }">
+        <NoteRowView v-for="(row, index) in rows" :key="row.id" :block="block" :row="row" :number="numbered ? index + 1 : 0" :grid-columns="gridColumns"
+          :two-players="seed.twoPlayers" />
         <p v-if="!rows.length" class="p-0.5 text-muted">Aucune ligne.</p>
       </div>
     </template>

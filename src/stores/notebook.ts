@@ -6,7 +6,7 @@ import { BLANK_FICHE, DEFAULT_FICHE, PRESETS } from "../data/presets";
 import { TWO_PLAYERS_SETTING } from "../data/blocks";
 import { ficheFromSeed, listFicheNames } from "../domain/fiche";
 import { addCustomOption } from "../domain/options";
-import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible, placeBlock } from "../domain/seed";
+import { applyFiche, createRow, createSeed, findRow, renameAfterFiche, setBlockVisible, placeBlock, keepEmptyLastRows } from "../domain/seed";
 import type { Player, SavedLibrary, Seed } from "../domain/types";
 import { createAccountSync } from "../storage/accountSync";
 import { loadLibrary, loadSeed, saveLibrary, saveSeed } from "../storage/browserStorage";
@@ -52,6 +52,7 @@ function markLibraryChanged(): void {
 
 /** La seed a changé : date de modification, puis enregistrement. */
 function seedChanged(): void {
+  keepEmptyLastRows(notebook.seed);
   notebook.seed.updatedAt = Date.now();
   save();
 }

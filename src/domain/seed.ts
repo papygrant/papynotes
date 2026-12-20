@@ -25,6 +25,20 @@ export function addStartRows(seed: Seed): void {
   }
 }
 
+/** Blocs à lignes libres : il reste toujours une ligne vide à la fin pour la note suivante. */
+const KEEPS_EMPTY_LAST_ROW = (blockId: string): boolean => {
+  const block = BLOCKS_BY_ID[blockId];
+  return !!block && !block.isFreeText && !block.fixedRows && blockId !== "always"; // Always : ses checks viennent de la fiche
+};
+export function keepEmptyLastRows(seed: Seed): void {
+  for (const blockId of seed.visibleBlocks) {
+    if (!KEEPS_EMPTY_LAST_ROW(blockId)) continue;
+    const rows = seed.rowsByBlock[blockId] || (seed.rowsByBlock[blockId] = []);
+    const last = rows[rows.length - 1];
+    if (!last || Object.values(last.values).some(Boolean)) rows.push(createRow());
+  }
+}
+
 /** Passe la seed sur une fiche. Les blocs qui ont déjà des réponses les gardent. */
 export function applyFiche(seed: Seed, library: SavedLibrary, ficheName: string): void {
   const fiche = getFiche(library, ficheName);

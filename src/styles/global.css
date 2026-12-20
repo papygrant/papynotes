@@ -117,10 +117,85 @@ h2 {
 .note-block {
   width: 100%;
   max-width: 100%;
-  padding: 8px 16px;
+  padding: 8px 16px 10px;
   border: 1px solid var(--ui-border);
+  border-left: 3px solid var(--accent, var(--ui-border-accented));
   border-radius: 12px;
   background: var(--ui-bg-elevated);
+}
+
+/* en-tête : petit titre en capitales ; les outils n'apparaissent qu'au survol */
+.block-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin-bottom: 4px;
+}
+
+.block-title {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+
+.block-tools {
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.note-block:hover .block-tools,
+.block-tools:focus-within {
+  opacity: 1;
+}
+
+/* numéro de ligne */
+.row-number {
+  font-size: 12px;
+  color: var(--ui-text-dimmed);
+  text-align: right;
+}
+
+/* lignes rangées sur deux colonnes (Barren, Always) */
+.rows.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 22px;
+  align-content: start;
+}
+
+/* cases plates : la flèche et l'effacement n'apparaissent qu'au survol ou au focus */
+.r [data-slot="trailing"] {
+  opacity: 0;
+}
+
+.r :hover > [data-slot="trailing"],
+.r :focus-within > [data-slot="trailing"] {
+  opacity: 1;
+}
+
+/* fond discret des cases, comme des plaques */
+.r [data-slot="base"],
+.r .cell-item {
+  background: color-mix(in srgb, var(--ui-text) 4%, transparent);
+  border-radius: 8px;
+}
+
+.r [data-slot="base"]:focus,
+.r .cell-item:hover {
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+}
+
+/* étiquette (check des Always) : texte discret, sans fond */
+.cell-label [data-slot="base"] {
+  background: transparent;
+  color: var(--ui-text-muted);
+  padding-inline: 0;
 }
 
 /* déplacer un bloc : on le saisit par son titre */

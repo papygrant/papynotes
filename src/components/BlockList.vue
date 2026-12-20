@@ -18,7 +18,7 @@ const hiddenBlockItems = computed(() =>
 
 // largeur commune : celle du plus large bloc en colonne
 const blockWidth = computed(() =>
-  Math.max(0, ...columnBlocks.value.map(block => naturalBlockWidth(block, notebook.seed.twoPlayers, notebook.library.customOptions))));
+  Math.max(0, ...columnBlocks.value.map(block => naturalBlockWidth(block, notebook.seed.twoPlayers, notebook.library.customOptions, notebook.seed.rowsByBlock[block.id] || []))));
 
 // nombre de colonnes qui tiennent dans la largeur disponible
 const container = ref<HTMLElement | null>(null);
