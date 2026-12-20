@@ -20,6 +20,6 @@ const items = computed<MenuItem[] | MenuItem[][]>(() => {
 </script>
 
 <template>
-  <UInputMenu :model-value="value || undefined" :items="items" size="xs" placeholder="—" variant="soft" :open-on-click="false" :open-on-focus="false"
+  <UInputMenu :model-value="value || undefined" :items="items" size="xs" placeholder="—" :open-on-click="false" :open-on-focus="false"
     :clear="{ 'aria-label': 'Effacer' }" create-item :ui="{ content: 'min-w-64' }" @update:model-value="emit('choose', ($event as string | null) || '')" @create="emit('create', $event)" />
 </template>

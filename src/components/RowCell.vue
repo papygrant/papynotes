@@ -4,8 +4,6 @@
 import { computed } from "vue";
 import type { ColumnDefinition, NoteRow } from "../domain/types";
 import { hasItemIcon, ICON_SOURCES } from "../data/itemIcons";
-import { BLOCKS_BY_ID } from "../data/blocks";
-import { isLabelColumn, showsItemNames } from "../ui/blockStyle";
 import { commitFreeText, setCellValue, typeCellValue } from "../stores/notebook";
 import { ui } from "../stores/ui";
 import ItemIcon from "./ItemIcon.vue";
@@ -23,9 +21,6 @@ const kind = computed(() => {
   return isFreeText.value ? "freeText" : "menu";
 });
 const label = computed(() => props.column.label || props.column.key);
-// pastille icône + nom quand le bloc n'a qu'une colonne objet
-const withName = computed(() => showsItemNames(BLOCKS_BY_ID[props.blockId]));
-const asLabel = computed(() => isLabelColumn(props.blockId, props.column.key));
 const tooltip = computed(() => value.value || props.column.label);
 
 function toggleItemPicker(event: MouseEvent) {
@@ -39,17 +34,17 @@ const inputValue = (event: Event) => (event.target as HTMLInputElement).value;
 
 <template>
   <UButton v-if="kind === 'item'" data-pick :data-column="column.key" :aria-label="label" :title="tooltip" size="xs" color="neutral"
-    variant="soft" class="cell-item h-[30px] p-0" :class="withName ? 'w-full justify-start gap-1.5 px-1' : 'w-9 justify-center'" @click="toggleItemPicker">
+    variant="outline" class="h-[30px] w-9 justify-center p-0" @click="toggleItemPicker">
     <ItemIcon v-if="value && hasItemIcon(value)" :item="value" />
-    <span v-if="withName || !(value && hasItemIcon(value))" class="truncate text-[12px]" :class="value ? '' : 'text-muted'">{{ value || "—" }}</span>
+    <span v-else class="max-w-[34px] truncate text-[11px] text-muted">{{ value || "—" }}</span>
   </UButton>
-  <span v-else-if="kind === 'fixed'" class="text-[12px] text-muted">{{ value }}</span>
+  <span v-else-if="kind === 'fixed'" class="px-0.5 font-semibold">{{ value }}</span>
   <UInput v-else-if="kind === 'number'" :data-column="column.key" :aria-label="label" :title="tooltip" inputmode="numeric" size="xs"
     :model-value="value" :placeholder="column.label" @input="typeCellValue(blockId, row.id, column.key, inputValue($event))" />
   <UInput v-else-if="kind === 'freeText'" :data-column="column.key" :aria-label="label" :title="tooltip" size="xs" :model-value="value"
     placeholder="Texte libre" @input="typeCellValue(blockId, row.id, column.key, inputValue($event))"
     @change="commitFreeText(blockId, row.id, column.key, column.source, inputValue($event))" />
-  <OptionMenu v-else :class="{ 'cell-label': asLabel }" :data-column="column.key" :aria-label="label" :title="tooltip" :source="column.source" :value="value"
+  <OptionMenu v-else :data-column="column.key" :aria-label="label" :title="tooltip" :source="column.source" :value="value"
     @choose="setCellValue(blockId, row.id, column.key, $event)"
     @create="commitFreeText(blockId, row.id, column.key, column.source, $event)" />
 </template>
