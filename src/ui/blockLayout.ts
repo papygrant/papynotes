@@ -1,15 +1,13 @@
-// Largeurs des blocs : chaque case prend la largeur du plus long nom qu'on peut y
-// choisir ; tous les blocs (sauf les blocs larges comme Path) prennent la largeur
-// du plus large d'entre eux.
+// Largeurs des cases : chaque case qui contient du texte reçoit une part de la
+// largeur du bloc en proportion du plus long nom qu'on peut y choisir ; elles
+// s'étirent et se resserrent avec la fenêtre. Les cases icône gardent leur taille.
 import type { BlockDefinition, ColumnDefinition, SavedLibrary } from "../domain/types";
 import { ICON_SOURCES } from "../data/itemIcons";
 import { isGrouped, optionsFor } from "../domain/options";
 import { textWidth } from "./textWidth";
 
 export const ICON_CELL_WIDTH = 36, NUMBER_CELL_WIDTH = 56, PLAYER_CELL_WIDTH = 72;
-export const CELL_GAP = 4, BLOCK_PADDING_X = 16, BLOCK_BORDER = 1, BLOCK_GAP = 10;
-const MENU_BUTTONS_WIDTH = 50, MAX_MENU_WIDTH = 340, MIN_BLOCK_WIDTH = 260;
-const HEADER_BUTTONS_WIDTH = 110, TITLE_FONT_SIZE = 17;
+const MENU_BUTTONS_WIDTH = 50, MAX_MENU_WIDTH = 340;
 
 /** Largeur (px) d'une case. `shrinks` : la case peut rétrécir sur un petit écran. */
 export function cellWidth(block: BlockDefinition, column: ColumnDefinition, customOptions: SavedLibrary["customOptions"]): { width: number; shrinks: boolean } {
@@ -29,19 +27,6 @@ export function cellWidth(block: BlockDefinition, column: ColumnDefinition, cust
 export function gridTemplate(block: BlockDefinition, twoPlayers: boolean, customOptions: SavedLibrary["customOptions"]): string {
   return block.columns.map(column => {
     const { width, shrinks } = cellWidth(block, column, customOptions);
-    return shrinks ? `minmax(0,${width}px)` : `${width}px`;
+    return shrinks ? `minmax(0,${width}fr)` : `${width}px`;
   }).join(" ") + (twoPlayers ? ` ${PLAYER_CELL_WIDTH}px` : "");
-}
-
-/** Largeur naturelle d'un bloc, bordures comprises. */
-export function naturalBlockWidth(block: BlockDefinition, twoPlayers: boolean, customOptions: SavedLibrary["customOptions"]): number {
-  const header = textWidth(block.title, TITLE_FONT_SIZE) + (block.isFreeText ? 40 : HEADER_BUTTONS_WIDTH);
-  let content = header;
-  if (!block.isFreeText) {
-    const cells = block.columns.map(column => cellWidth(block, column, customOptions).width);
-    if (twoPlayers) cells.push(PLAYER_CELL_WIDTH);
-    content = Math.max(header, cells.reduce((sum, width) => sum + width, 0) + CELL_GAP * (cells.length - 1));
-  }
-  const width = Math.ceil(content + 2 * BLOCK_PADDING_X + 2 * BLOCK_BORDER);
-  return block.fullWidth ? width : Math.max(width, MIN_BLOCK_WIDTH);
 }

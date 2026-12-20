@@ -11,7 +11,7 @@ const column = (key: string, storedKey: string, label: string, source: ColumnSou
 
 export const BLOCKS: BlockDefinition[] = [
   {
-    id: "path", title: "Path of Hero", fullWidth: true, startRows: 3,
+    id: "path", title: "Path of Hero", startRows: 3,
     columns: [
       column("zone", "z", "Zone", "ZONE", 1.4),
       column("goal", "g", "Boss", "GOAL", 1),

@@ -3,7 +3,7 @@
 import { computed, ref } from "vue";
 import type { BlockDefinition, Seed } from "../domain/types";
 import { addRow, moveBlock, notebook, showBlock, typeSeedText } from "../stores/notebook";
-import { gridTemplate, naturalBlockWidth } from "../ui/blockLayout";
+import { gridTemplate } from "../ui/blockLayout";
 import { draggedBlockId, layoutColumns } from "../stores/ui";
 import { focusCell } from "../ui/focus";
 import NoteRowView from "./NoteRowView.vue";
@@ -12,7 +12,6 @@ const props = defineProps<{ block: BlockDefinition; seed: Seed }>();
 
 const rows = computed(() => props.seed.rowsByBlock[props.block.id] || []);
 const gridColumns = computed(() => gridTemplate(props.block, props.seed.twoPlayers, notebook.library.customOptions));
-const blockWidth = computed(() => props.block.fullWidth ? naturalBlockWidth(props.block, props.seed.twoPlayers, notebook.library.customOptions) + "px" : undefined);
 
 // déplacer un bloc : maintenir son titre et le lâcher sur un autre bloc
 const dropHere = ref(false);
@@ -41,8 +40,8 @@ function addRowAndFocus() {
 </script>
 
 <template>
-  <section class="note-block" :class="{ wide: block.fullWidth, 'drop-target': dropHere, dragging: draggedBlockId === block.id }" :id="'b-' + block.id"
-    :style="{ width: blockWidth }" @dragover="onDragOver" @dragleave="dropHere = false" @drop="onDrop">
+  <section class="note-block" :class="{ 'drop-target': dropHere, dragging: draggedBlockId === block.id }" :id="'b-' + block.id"
+    @dragover="onDragOver" @dragleave="dropHere = false" @drop="onDrop">
     <div class="mb-1 flex items-center gap-1.5">
       <h2 class="block-handle flex-1 text-[17px]" draggable="true" title="Maintenir et glisser pour déplacer le bloc"
         @dragstart="onDragStart" @dragend="draggedBlockId = ''">{{ block.title }}</h2>

@@ -84,25 +84,26 @@ h2 {
   padding: 10px max(10px, 1.5vw);
 }
 
-/* blocs larges (Path) à la largeur de leur contenu, puis colonnes de blocs de même largeur */
+/* deux colonnes de même largeur, centrées, qui s'empilent sur une fenêtre étroite */
 .blocks {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .block-columns {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  align-items: stretch;
-  max-width: 100%;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.block-columns.stacked {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .block-column {
-  width: var(--block-width);
   min-width: 0;
-  max-width: 100%;
   min-height: 48px;
   display: flex;
   flex-direction: column;
@@ -154,9 +155,7 @@ h2 {
 .cols,
 .r {
   display: grid;
-  /* la ligne s'arrête à sa dernière case : le ✕ vient juste après */
-  width: max-content;
-  max-width: 100%;
+
   gap: 4px;
   align-items: center;
 }
@@ -224,21 +223,6 @@ h2 {
   .rows {
     max-height: none;
   }
-
-  .cols {
-    display: none;
-  }
-
-  .r {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    padding: 6px 0;
-    border-top: 1px solid var(--ui-border);
-  }
-
-  .r > :first-child {
-    grid-column: 1 / -1;
-  }
-
 
   .search-box {
     max-width: none;

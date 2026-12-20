@@ -33,7 +33,6 @@ export interface BlockDefinition {
   /** Nombre de lignes vides au départ. */
   startRows?: number;
   /** Le bloc prend toute la largeur. */
-  fullWidth?: boolean;
   /** Lignes fixes, une par libellé, rangé dans la première colonne. */
   fixedRows?: string[];
   /** Bloc de texte libre, sans lignes. */
